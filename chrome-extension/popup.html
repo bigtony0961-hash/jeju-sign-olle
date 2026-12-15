@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>설문지 → 구글 폼 입력기</title>
+<style>
+  body{width:340px;margin:0;padding:16px;font:14px/1.5 "Malgun Gothic","Noto Sans KR",system-ui,sans-serif;color:#202124}
+  h1{font-size:16px;margin:0 0 4px}
+  p{margin:4px 0;color:#5f6368}
+  .file{display:block;margin:12px 0 8px}
+  label.c{display:flex;gap:8px;align-items:center;min-height:32px}
+  button{width:100%;min-height:40px;border:0;border-radius:6px;background:#673ab7;color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:10px}
+  button:disabled{background:#c4b5e3;cursor:default}
+  #list{max-height:160px;overflow:auto;margin:8px 0;padding-left:20px;font-size:13px}
+  #msg{margin-top:8px;font-weight:700}
+  .err{color:#d93025}.ok{color:#188038}
+</style>
+</head>
+<body>
+<h1>설문지 → 구글 폼 입력기</h1>
+<p>구글 폼 <b>편집 화면</b>을 열어 둔 상태에서 설문지.md 파일을 올려 주세요.</p>
+<input class="file" id="file" type="file" accept=".md,.markdown,.txt">
+<div id="info"></div>
+<ol id="list"></ol>
+<label class="c"><input type="checkbox" id="header" checked> 폼 제목과 설명도 입력</label>
+<label class="c"><input type="checkbox" id="reqChoice" checked> 선택형 문항은 필수로</label>
+<label class="c"><input type="checkbox" id="reqText"> 자유 입력 문항도 필수로</label>
+<button id="go" disabled>폼에 입력하기</button>
+<div id="msg" role="status"></div>
+<script src="parser.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
