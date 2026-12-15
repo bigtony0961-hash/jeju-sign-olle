@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>손끝으로 만나는 제주 이용자 설문</title>
+<meta name="claude:search" content="손끝으로 만나는 제주 이용자 설문 10문항을 온라인 설문 폼 모양으로 보여주는 미리보기 페이지예요. 객관식 9문항과 자유 의견 1문항이 있고, 필수 문항 확인과 최대 선택 개수 제한이 동작해요. 제출해도 응답은 어디에도 전송되거나 저장되지 않아요.">
+<style>
+:root{color-scheme:light dark;--page:light-dark(#f0ebf8,#1b1824);--card:light-dark(#ffffff,#26232f);--ink:light-dark(#202124,#ece9f2);--soft:light-dark(#5f6368,#aaa6b6);--line:light-dark(#dadce0,#3d3a48);--pu:#673ab7;--pu-t:light-dark(#673ab7,#b69df0);--err:light-dark(#d93025,#f28b82)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,"Segoe UI",sans-serif}
+.w{max-width:640px;margin:0 auto;padding:12px 12px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 24px;margin:12px 0}
+.head{border-top:10px solid var(--pu);padding-top:20px}
+.head h1{font-size:28px;line-height:1.3;margin:0 0 10px;font-weight:400}
+.head p{margin:6px 0;color:var(--soft);font-size:14px}
+.req-note{color:var(--err);font-size:14px;margin-top:12px!important}
+.card.bad{border-color:var(--err)}
+.q{font-size:16px;margin:0 0 12px;font-weight:400}
+.q i{color:var(--err);font-style:normal;margin-left:4px}
+.hint{font-size:13px;color:var(--soft);margin:-6px 0 10px}
+label.o{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:8px 4px;cursor:pointer;font-size:15px}
+label.o input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--pu);flex:none}
+.oth{display:flex;align-items:center;gap:10px;min-height:44px}
+.oth input[type=text]{flex:1;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;padding:6px 2px}
+.oth input[type=text]:focus,textarea:focus{outline:none;border-bottom:2px solid var(--pu)}
+textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;padding:6px 2px;min-height:64px;resize:vertical}
+.err{display:none;color:var(--err);font-size:13px;margin-top:8px}
+.card.bad .err{display:block}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+button{font:inherit;cursor:pointer}
+.send{background:var(--pu);color:#fff;border:0;border-radius:4px;min-height:44px;padding:0 26px;font-weight:700}
+.clear{background:none;border:0;color:var(--pu-t);min-height:44px;padding:0 10px}
+:focus-visible{outline:3px solid #f28c1b;outline-offset:2px}
+.note{font-size:12px;color:var(--soft);text-align:center;margin-top:18px}
+.done h2{font-weight:400;font-size:24px;margin:0 0 8px}
+.tag{display:inline-block;background:var(--page);border-radius:12px;padding:2px 10px;font-size:12px;color:var(--soft);margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="w">
+<form id="f" novalidate>
+<div class="card head">
+<span class="tag">미리보기 · 응답은 저장되지 않아요</span>
+<h1>손끝으로 만나는 제주 이용자 설문</h1>
+<p>제주 올레길을 걷는 여행객이 이 서비스를 잘 쓸 수 있도록, 필요한 것과 불편한 점을 알아보는 설문이에요.</p>
+<p>이름, 연락처 같은 개인정보는 묻지 않아요. 걸리는 시간은 약 3분이에요.</p>
+<p class="req-note">* 필수 항목</p>
+</div>
+<div id="qs"></div>
+<div class="row"><button type="submit" class="send">제출</button><button type="button" class="clear" id="clr">양식 지우기</button></div>
+</form>
+<div class="card done" id="done" hidden><h2>응답이 기록되었습니다.</h2><p>참여해 주셔서 감사합니다. (미리보기라서 응답은 어디에도 전송되지 않았어요.)</p><button class="clear" id="again" style="padding:0">다른 응답 제출</button></div>
+<p class="note">이 페이지는 설문 구성을 보여 주는 미리보기예요. 실제 응답을 모으려면 구글 폼 등으로 만들어 사용해요.</p>
+</div>
+<script>
+{
+const Q=[
+{t:'어떤 분이신가요?',k:'one',r:1,c:['농인 또는 난청인','수어를 거의 모르는 청인','수어를 조금 아는 청인','수어 통역사 또는 수어를 가르치는 분']},
+{t:'평소 여행 정보를 볼 때 가장 편한 언어는 무엇인가요?',k:'one',r:1,o:1,c:['한국어','English','中文','日本語','Русский']},
+{t:'제주 올레길을 걸어 본 적이 있나요?',k:'one',r:1,c:['여러 코스를 걸어 봤어요','한두 코스만 걸어 봤어요','걸어 본 적은 없지만 걷고 싶어요','걸을 계획이 없어요']},
+{t:'올레길이나 제주를 여행할 때 가장 불편했던 점(또는 걱정되는 점)은 무엇인가요?',h:'최대 2개까지 고를 수 있어요.',k:'many',m:2,r:1,o:1,c:['코스마다 뭘 보면 좋을지 알기 어려워요','소리로만 나오는 안내가 많아요','한국어 외의 안내가 부족해요','장소에 얽힌 이야기를 알기 어려워요','걷는 중에 길과 거리 정보를 확인하기 어려워요','불편한 점이 없어요']},
+{t:'여행 중 휴대폰으로 정보를 볼 때 어떤 방식이 가장 편한가요?',k:'one',r:1,c:['링크나 QR 코드를 눌러 바로 열리는 웹페이지','앱스토어에서 설치하는 앱','홈 화면에 아이콘을 추가해서 쓰는 웹페이지','잘 모르겠어요']},
+{t:'한 곳(코스)에서 어떤 정보가 가장 도움이 될까요?',h:'최대 3개까지 고를 수 있어요.',k:'many',m:3,r:1,o:1,c:['대표 명소와 위치','그곳에 얽힌 제주 이야기','장소 이름의 수어 그림','수어 안내, 글자 안내판 같은 농인 이용 편의 정보','걷기 난이도와 소요 시간','주변 맛집과 쉴 곳']},
+{t:'귤손이가 알려주는 수어 그림은 어떤 형태가 가장 따라 하기 쉬울까요?',k:'one',r:1,c:['움직임 순서가 보이는 그림 (1단계, 2단계, 3단계)','짧은 영상','그림과 글 설명을 함께','잘 모르겠어요']},
+{t:'올레길에서 찍은 사진을 등록하면 제주 지도가 내 사진으로 채워지는 기능을 쓰시겠어요?',k:'one',r:1,c:['꼭 쓸 거예요','한두 번 써 볼 거예요','별로 쓰고 싶지 않아요','잘 모르겠어요']},
+{t:'사진을 등록할 때 가장 신경 쓰이는 점은 무엇인가요?',h:'해당되는 것을 모두 고르세요.',k:'many',r:1,c:['내 사진이 서버로 전송되거나 다른 사람에게 보이는 것','사진이 휴대폰에만 저장되어 다른 기기에서 못 보는 것','사진 위에 프레임과 글자가 자동으로 붙는 것','신경 쓰이는 점이 없어요']},
+{t:'이 서비스가 있다면 꼭 들어갔으면 하는 기능이나 하고 싶은 말을 자유롭게 적어 주세요.',k:'text',r:0}];
+const qs=document.getElementById('qs'),f=document.getElementById('f');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function build(){
+  qs.innerHTML=Q.map((q,i)=>{
+    const ty=q.k==='many'?'checkbox':'radio';
+    let b='';
+    if(q.k==='text')b=`<textarea name="q${i}" aria-label="${esc(q.t)}" placeholder="내 답변"></textarea>`;
+    else{
+      b=q.c.map(c=>`<label class="o"><input type="${ty}" name="q${i}" value="${esc(c)}"><span>${esc(c)}</span></label>`).join('');
+      if(q.o)b+=`<div class="oth"><input type="${ty}" name="q${i}" value="__o" aria-label="기타"><span>기타:</span><input type="text" data-o="${i}" aria-label="기타 내용"></div>`;
+    }
+    return `<div class="card" data-i="${i}" role="group" aria-label="${i+1}번 문항"><p class="q">${i+1}. ${esc(q.t)}${q.r?'<i>*</i>':''}</p>${q.h?`<p class="hint">${esc(q.h)}</p>`:''}${b}<p class="err" role="alert"></p></div>`}).join('');
+}
+function vals(i){return [...f.querySelectorAll(`[name=q${i}]`)].filter(e=>e.checked)}
+function check(i,show){
+  const q=Q[i],card=qs.children[i],er=card.querySelector('.err');let m='';
+  if(q.k==='text')return true;
+  const v=vals(i);
+  if(q.r&&!v.length)m='필수 질문입니다.';
+  else if(q.m&&v.length>q.m)m='최대 '+q.m+'개까지 고를 수 있어요.';
+  else if(v.some(e=>e.value==='__o')&&!card.querySelector('[data-o]').value.trim())m='기타 내용을 입력해 주세요.';
+  er.textContent=m;card.classList.toggle('bad',!!m&&show);return !m;
+}
+qs.addEventListener('change',e=>{const c=e.target.closest('.card');if(!c)return;const i=+c.dataset.i;if(Q[i].m&&vals(i).length>Q[i].m){e.target.checked=false;}check(i,c.classList.contains('bad'));});
+qs.addEventListener('input',e=>{if(e.target.dataset.o!==undefined){const i=+e.target.dataset.o,o=qs.children[i].querySelector('[value=__o]');if(e.target.value&&!o.checked&&Q[i].k==='one')o.checked=true;if(qs.children[i].classList.contains('bad'))check(i,true)}});
+f.addEventListener('submit',e=>{
+  e.preventDefault();let first=null;
+  Q.forEach((q,i)=>{if(!check(i,true)&&!first)first=qs.children[i]});
+  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return}
+  f.hidden=true;document.getElementById('done').hidden=false;window.scrollTo(0,0);
+});
+document.getElementById('clr').onclick=()=>{f.reset();build()};
+document.getElementById('again').onclick=()=>{f.reset();build();f.hidden=false;document.getElementById('done').hidden=true;window.scrollTo(0,0)};
+build();
+}
+</script>
+</body>
+</html>
