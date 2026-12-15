@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>손끝으로 만나는 제주 지도</title>
+<meta name="claude:search" content="제주 지도 위의 핀을 눌러 장소를 열고, 오늘의 수어 포즈로 찍은 사진을 올리면 지도가 내 사진으로 채워지는 모바일 웹 샘플이에요. 귤 캐릭터 귤손이가 안내하고, 인증 사진에는 귤빛 프레임과 장소·수어 단어·날짜가 들어가며, 한국어·영어·중국어·일본어·러시아어로 바꿔 볼 수 있어요. 여권이나 스탬프 랠리 같은 모으기 놀이예요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1d29);--ink:light-dark(#1b2329,#f3efe8);--soft:light-dark(#5b6670,#a9b6bf);
+--line:light-dark(#e6e1d8,#21384a);--panel:light-dark(#fff4e6,#132b3b);--sea:#0e4a6b;--sea-w:light-dark(#d9eef7,#123a52);--land:light-dark(#fff1d6,#1c4a3a);--land-s:light-dark(#e7b66a,#3d8a6a);
+--or:#f28c1b;--leaf:#3f8f3a;
+--sea-c:#1f6f9f;--oreum-c:#4f8a35;--food-c:#c4452c;--act-c:#c96a0a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.app{max-width:640px;margin:0 auto;padding-bottom:40px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--bg);border-bottom:1px solid var(--line)}
+header b{font-family:Jua,sans-serif;font-weight:400;font-size:20px;flex:1;color:var(--or)}
+.lang{position:relative}
+.lang>button{min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--bg);display:flex;align-items:center;gap:6px;font-weight:700}
+.menu{position:absolute;right:0;top:52px;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:6px;min-width:170px;box-shadow:0 10px 30px #0003;display:none;z-index:7}
+.menu.on{display:block}
+.menu button{display:block;width:100%;text-align:left;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:none}
+.menu button[aria-checked=true]{background:var(--panel);font-weight:700}
+main{padding:0 16px}
+.top{display:flex;align-items:flex-end;gap:10px;padding:16px 0 4px}
+.top svg.gg{width:96px;flex:none}
+.bubble{background:var(--panel);border-radius:18px 18px 18px 4px;padding:12px 14px;font-weight:700;margin-bottom:18px}
+.seasons{display:flex;gap:8px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.seasons button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--bg);font-weight:700}
+.seasons button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seasons button[disabled]{opacity:.55;cursor:default}
+.prog{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
+.prog b{font-family:Jua,sans-serif;font-weight:400;font-size:22px;white-space:nowrap}
+.bar{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or);border-radius:6px;transition:width .3s}
+.mapw{background:var(--sea-w);border-radius:20px;padding:6px;border:2px solid var(--line)}
+svg.map{display:block;width:100%;height:auto}
+.cell{cursor:pointer}
+.cell:focus-visible{outline:none}.cell:focus-visible polygon{stroke:#2a1300;stroke-width:4}
+.cell text{text-anchor:middle;pointer-events:none}.num{font-family:Jua,sans-serif;font-size:24px;fill:#fff}.nb{font-size:13px;font-weight:700}
+.hint{font-size:14px;color:var(--soft);margin:10px 0 0}
+.sec{margin:26px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sec h2{font-size:26px}
+.sec span{color:var(--soft);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.slot{border:0;border-radius:16px;padding:0;overflow:hidden;background:var(--panel);text-align:left;display:flex;flex-direction:column}
+.slot .im{aspect-ratio:1;display:grid;place-items:center;font-family:Jua,sans-serif;font-size:28px;color:#fff;background-size:cover;background-position:center}
+.slot .nm{padding:6px 8px 8px;font-size:13px;font-weight:700;line-height:1.3}
+.done{background:var(--leaf);color:#fff;border-radius:16px;padding:14px;font-weight:700;margin:10px 0}
+.note{font-size:13px;color:var(--soft);margin:16px 0}
+.back{position:fixed;inset:0;background:#0006;z-index:8;display:none}
+.back.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:9;max-width:640px;margin:0 auto;max-height:88vh;overflow-y:auto;background:var(--bg);border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .25s;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet.on{transform:none}
+@media(prefers-reduced-motion:reduce){.sheet,.bar i{transition:none}}
+.sh-top{padding:18px 16px 16px;color:#fff;border-radius:24px 24px 0 0}
+.sh-top .cat{font-size:14px;font-weight:700;opacity:.95}
+.sh-top h2{font-size:30px}
+.sh-top .pl{font-weight:700;margin-top:2px}
+.sh-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:22px;border:0;background:#0003;color:#fff;font-size:22px}
+.sh-b{padding:14px 16px 20px}
+.word{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border-radius:16px;padding:12px 14px}
+.word small{display:block;font-weight:700;color:var(--soft);font-size:13px}
+.word strong{font-family:Jua,sans-serif;font-weight:400;font-size:28px;line-height:1.1}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);white-space:nowrap}
+.chip.is{border-color:var(--sea-c);color:var(--sea-c)}.chip.ksl{border-color:var(--food-c);color:var(--food-c)}
+:root[data-theme=dark] .chip.is,:root[data-theme=dark] .chip.ksl{color:var(--ink)}
+.photo{margin:14px 0}
+.photo img{display:block;width:100%;max-width:360px;margin:0 auto;border-radius:12px}
+.btn{width:100%;min-height:52px;border:0;border-radius:26px;background:var(--or);color:#2a1300;font-weight:700;font-size:17px;margin-top:10px}
+.btn.alt{background:var(--panel);color:var(--ink)}
+.btn.ext{display:flex;align-items:center;justify-content:center;background:var(--sea);color:#fff;text-decoration:none;padding:0 16px;text-align:center;font-size:15px}
+.blk{margin-top:16px}.blk h3{font-size:20px;margin-bottom:4px}.blk p{margin:0}
+.warn{background:light-dark(#fde8e3,#3a1a14);border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-weight:700;display:none;z-index:20;max-width:90vw;text-align:center}
+.toast.on{display:block}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <b id="brand"></b>
+  <div class="lang">
+    <button id="langBtn" aria-haspopup="true" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+      <span id="langCur">KO</span>
+    </button>
+    <div class="menu" id="langMenu" role="menu"></div>
+  </div>
+</header>
+<main id="view"></main>
+</div>
+<div class="back" id="back"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const LANGS=[['ko','한국어','KO'],['en','English','EN'],['zh','中文','中'],['ja','日本語','日'],['ru','Русский','RU']];
+const T={
+ko:{brand:'손끝으로 만나는 제주',hi:'안녕! 지도에서 장소를 골라 수어 포즈로 사진을 찍어 봐. 지도가 네 사진으로 채워질 거야!',seasons:['봄','여름','가을','겨울'],soon:'곧 공개',prog:'채움',hint:'구역을 누르면 장소 이야기와 오늘의 수어가 열려요. 수어 포즈 사진을 올리면 그 구역이 내 사진으로 채워져요.',map:'제주 지도 (개념도)',olle:'올레길 (개념도)',hall:'한라산',today:'오늘의 수어',is:'국제 수어',ksl:'한국 수어',story:'제주 이야기',certify:'사진으로 인증하기',retake:'다른 사진으로 바꾸기',demo:'예시 사진으로 체험해 보기',poseTip:'오늘의 수어 포즈를 하고 사진을 찍어 올려 보세요.',drink:'술을 마신 날은 운전하지 마세요. 택시나 대리운전을 이용하세요.',adult:'19세 이상',link:'장소 이름 수어 사진 보기 (제주여행수어) ↗',passport:'겨울 제주 귤 여권',complete:'겨울 제주 귤 여권 완성! 12곳을 모두 채웠어요.',close:'닫기',sample:'예시 화면이에요. 지도는 실제 지형과 거리를 나타내지 않는 개념도이고, 올레길 선과 장소 위치는 대략적이에요. 사진은 이 휴대폰의 브라우저에만 저장돼요.',cats:['전체','바다','오름','음식·술','액티비티'],got:'사진을 담았어요!',saveTip:'사진을 길게 누르면 저장할 수 있어요.',name:'귤손이',tag:'손끝으로 만나는 제주',hand:'오늘의 수어'},
+en:{brand:'Meet Jeju at Your Fingertips',hi:"Hi! Pick a place on the map and take a photo with today's sign. The map will fill up with your photos!",seasons:['Spring','Summer','Autumn','Winter'],soon:'Coming soon',prog:'filled',hint:"Tap a zone to open the place's story and today's sign. Upload a photo of your sign pose and that whole zone fills with your picture.",map:'Map of Jeju (schematic)',olle:'Olle Trail (schematic)',hall:'Hallasan',today:"Today's sign",is:'International Sign',ksl:'Korean Sign Language',story:'Jeju story',certify:'Check in with a photo',retake:'Use a different photo',demo:'Try it with a sample photo',poseTip:"Strike today's sign pose and upload your photo.",drink:'Never drink and drive. Take a taxi or a designated driver service.',adult:'19+ only',link:'See the place name sign (Jeju Travel Sign) ↗',passport:'Winter Jeju tangerine passport',complete:'Winter passport complete! All 12 places filled.',close:'Close',sample:'Sample screen. The map is schematic: terrain, distances, Olle lines and place positions are approximate. Photos are saved only in this phone\'s browser.',cats:['All','Sea','Oreum','Food & drink','Activities'],got:'Photo added!',saveTip:'Press and hold the photo to save it.',name:'Gyulsoni',tag:'Meet Jeju at Your Fingertips',hand:"Today's sign"},
+zh:{brand:'指尖上的济州',hi:'你好！在地图上选一个地方，用今日手语姿势拍张照，地图就会被你的照片填满！',seasons:['春','夏','秋','冬'],soon:'即将推出',prog:'已完成',hint:'点按区域打开地点故事和今日手语。上传手语姿势的照片，整个区域就会填上你的照片。',map:'济州地图（示意图）',olle:'偶来小路（示意）',hall:'汉拿山',today:'今日手语',is:'国际手语',ksl:'韩国手语',story:'济州故事',certify:'拍照打卡',retake:'换一张照片',demo:'用示例照片体验',poseTip:'做出今日手语姿势，拍照上传吧。',drink:'饮酒后请勿驾车，请乘坐出租车或使用代驾。',adult:'仅限19岁以上',link:'查看地名手语照片（济州旅行手语）↗',passport:'冬季济州橘子护照',complete:'冬季护照完成！12个地点全部集齐。',close:'关闭',sample:'示例画面。地图为示意图，地形、距离、偶来小路和地点位置均为大致位置。照片只保存在这部手机的浏览器中。',cats:['全部','海洋','火山丘','美食·酒','体验'],got:'照片已添加！',saveTip:'长按照片即可保存。',name:'Gyulsoni',tag:'指尖上的济州',hand:'今日手语'},
+ja:{brand:'指先で出会う済州',hi:'こんにちは！地図で場所を選んで、今日の手話ポーズで写真を撮ってね。地図があなたの写真で埋まるよ！',seasons:['春','夏','秋','冬'],soon:'近日公開',prog:'達成',hint:'エリアをタップすると、場所のお話と今日の手話が開きます。手話ポーズの写真を投稿すると、そのエリア全体が写真で埋まります。',map:'済州地図（概念図）',olle:'オルレ（概念図）',hall:'漢拏山',today:'今日の手話',is:'国際手話',ksl:'韓国手話',story:'済州のお話',certify:'写真でチェックイン',retake:'別の写真に変える',demo:'サンプル写真で体験',poseTip:'今日の手話ポーズをして写真を撮り、投稿しましょう。',drink:'飲酒後は運転しないでください。タクシーや運転代行を利用しましょう。',adult:'19歳以上',link:'地名の手話の写真を見る（済州旅行手話）↗',passport:'冬の済州ミカンパスポート',complete:'冬のパスポート完成！12か所すべて埋まりました。',close:'閉じる',sample:'サンプル画面です。地図は概念図で、地形・距離・オルレの線・場所の位置は大まかです。写真はこの端末のブラウザにのみ保存されます。',cats:['すべて','海','オルム','食・お酒','アクティビティ'],got:'写真を追加しました！',saveTip:'写真を長押しすると保存できます。',name:'ギュルソニ',tag:'指先で出会う済州',hand:'今日の手話'},
+ru:{brand:'Чеджу на кончиках пальцев',hi:'Привет! Выбери место на карте и сфотографируйся с жестом дня. Карта заполнится твоими фото!',seasons:['Весна','Лето','Осень','Зима'],soon:'Скоро',prog:'заполнено',hint:'Нажмите на зону, чтобы открыть историю места и жест дня. Загрузите фото с жестом — и вся зона заполнится вашим снимком.',map:'Карта Чеджу (схема)',olle:'Тропа Олле (схема)',hall:'Халласан',today:'Жест дня',is:'Международный жестовый',ksl:'Корейский жестовый язык',story:'История Чеджу',certify:'Отметиться фото',retake:'Выбрать другое фото',demo:'Попробовать с примером',poseTip:'Покажите жест дня и загрузите фото.',drink:'Не садитесь за руль после алкоголя. Вызовите такси или трезвого водителя.',adult:'Только 19+',link:'Фото жеста с названием места ↗',passport:'Зимний мандариновый паспорт Чеджу',complete:'Зимний паспорт готов! Все 12 мест заполнены.',close:'Закрыть',sample:'Это пример. Карта — схема: рельеф, расстояния, линия Олле и положение мест приблизительны. Фото хранятся только в браузере этого телефона.',cats:['Все','Море','Орым','Еда и напитки','Активности'],got:'Фото добавлено!',saveTip:'Нажмите и удерживайте фото, чтобы сохранить.',name:'Гюльсони',tag:'Чеджу на кончиках пальцев',hand:'Жест дня'}};
+// [id, category 1-4, sign type, adult, place[5], title[5], story[5], word[5], Jeju Travel Sign page]
+const C=[
+['sea1',1,'is',0,['광치기해변','Gwangchigi Beach','光致岐海滩','広致岐海岸（クァンチギ）','Пляж Кванчхиги'],['용암 해안과 겨울 바다','Lava coast in winter','熔岩海岸与冬日大海','溶岩海岸と冬の海','Лавовый берег зимой'],['거인 여신 설문대할망이 흙을 날라 제주를 만들었다는 신화가 검은 용암 바위에 남아 있어요. 바위 너머로 성산일출봉이 보여요.','The black lava rocks recall the myth of Seolmundae Halmang, the giant goddess who carried earth to build Jeju. Seongsan Ilchulbong rises beyond them.','黑色熔岩礁石流传着巨人女神雪门台奶奶运土造济州的神话，远处可见城山日出峰。','黒い溶岩の岩には、巨人の女神ソルムンデハルマンが土を運んで済州を造った神話が残ります。その向こうに城山日出峰が見えます。','Чёрные лавовые скалы хранят миф о великанше Сольмундэ Хальман, создавшей Чеджу. За ними виден пик Сонсан Ильчхульбон.'],['바다','Sea','大海','海','Море'],'http://www.jejudeaf.com/travel2/21'],
+['sea2',1,'ksl',0,['우도등대','Udo Lighthouse','牛岛灯塔','牛島灯台','Маяк острова Удо'],['겨울 섬과 등대','Winter island and lighthouse','冬日小岛与灯塔','冬の島と灯台','Зимний остров и маяк'],['우도는 소가 누워 있는 모양이라 붙은 이름이에요. 섬 꼭대기 등대에서 제주 바다가 한눈에 보여요.','Udo is named for its shape, like a cow lying down. From the lighthouse on top, you see the sea all around.','牛岛因形似卧牛而得名。站在岛顶的灯塔，济州的大海尽收眼底。','牛島は牛が寝そべった形から名付けられました。島の頂の灯台から済州の海が一望できます。','Остров Удо назван так за форму лежащей коровы. С маяка на вершине видно всё море вокруг.'],['우도등대','Udo Lighthouse','牛岛灯塔','牛島灯台','Маяк Удо'],'http://www.jejudeaf.com/travel3/50'],
+['sea3',1,'ksl',0,['제주해녀박물관','Jeju Haenyeo Museum','济州海女博物馆','済州海女博物館','Музей хэнё Чеджу'],['해녀의 불턱','Haenyeo bulteok (fire shelter)','海女的取暖石屋','海女のプルトク（焚き火場）','Пультхок — очаг хэнё'],['해녀들은 물질을 마치면 돌담 쉼터 \'불턱\'에서 불을 쬐며 이야기를 나눴어요. 제주 해녀 문화는 2016년 유네스코 인류무형문화유산이 되었어요.','After diving, haenyeo warmed up by the fire in stone shelters called bulteok. Jeju haenyeo culture joined UNESCO\'s Intangible Cultural Heritage list in 2016.','海女们下海归来，会在石墙围成的取暖小屋里烤火聊天。济州海女文化于2016年列入联合国教科文组织人类非物质文化遗产。','海女たちは潜りを終えると、石垣の休み場「プルトク」で火にあたり語り合いました。済州海女文化は2016年にユネスコ無形文化遺産に登録されました。','После погружений хэнё грелись у огня в каменных укрытиях пультхок. В 2016 году культура хэнё внесена в список нематериального наследия ЮНЕСКО.'],['해녀','Haenyeo','海女','海女','Хэнё'],'http://www.jejudeaf.com/travel/50'],
+['or1',2,'is',0,['어승생오름','Eoseungsaeng Oreum','御乘生岳','御乗生岳（オスンセン）','Орым Осынсэн'],['한라산 설경','Snowy Hallasan','汉拿山雪景','漢拏山の雪景色','Заснеженная Халласан'],['한라산 자락의 짧은 오름이라, 겨울이면 눈꽃 덮인 한라산을 가까이에서 볼 수 있어요.','A short oreum on Hallasan\'s slopes where you can see snow-covered Hallasan up close in winter.','这是汉拿山脚下一座较短的火山丘，冬天可近距离欣赏白雪覆盖的汉拿山。','漢拏山のふもとにある短いオルムで、冬は雪に覆われた漢拏山を間近に見られます。','Небольшой орым на склоне Халласан, откуда зимой видно заснеженную гору совсем близко.'],['눈','Snow','雪','雪','Снег'],'http://www.jejudeaf.com/travel/86'],
+['or2',2,'is',0,['지미봉','Jimibong Peak','地尾峰','地尾峰（チミボン）','Пик Чимибон'],['새해 일출','New Year sunrise','新年日出','初日の出','Новогодний рассвет'],['새해가 되면 제주 사람들은 오름에 올라 첫 해를 맞으며 한 해를 빌어요. 지미봉 정상에서는 우도와 성산일출봉이 함께 보여요.','At New Year, Jeju people climb an oreum to greet the first sunrise. From the top of Jimibong you can see both Udo and Seongsan Ilchulbong.','新年时，济州人登上火山丘迎接第一缕阳光并许愿。在地尾峰顶可同时望见牛岛和城山日出峰。','新年、済州の人々はオルムに登って初日の出を迎え、一年を祈ります。地尾峰の頂上からは牛島と城山日出峰が見えます。','На Новый год жители Чеджу встречают первый рассвет на орыме. С вершины Чимибон видны и Удо, и пик Сонсан.'],['해','Sun','太阳','太陽','Солнце'],'http://www.jejudeaf.com/travel/89'],
+['or3',2,'ksl',0,['새별오름','Saebyeol Oreum','晓星岳','セビョルオルム','Орым Сэбёль'],['겨울 억새와 노을','Winter silver grass and sunset','冬日芒草与晚霞','冬のススキと夕焼け','Зимний мискантус и закат'],['샛별처럼 홀로 빛난다는 뜻의 이름을 가진 오름이에요. 겨울 억새 너머로 지는 노을이 아름다워요.','Its name means it shines alone like a bright star. The sunset over the winter silver grass is beautiful.','名字意为“像星星一样独自闪耀”。冬日芒草上的晚霞格外美丽。','「明けの明星のように一人輝く」という意味の名を持つオルムです。冬のススキ越しの夕焼けが美しいです。','Название означает «сияет одиноко, как звезда». Закат над зимним мискантусом прекрасен.'],['새별오름','Saebyeol Oreum','晓星岳','セビョルオルム','Орым Сэбёль'],'http://www.jejudeaf.com/travel/81'],
+['fd1',3,'is',0,['모슬포항 (하모리)','Moseulpo Port (Hamo-ri)','摹瑟浦港（下摹里）','摹瑟浦港（下摹里）','Порт Мосыльпхо (Хамо-ри)'],['겨울 방어','Winter yellowtail','冬季鰤鱼','冬のブリ','Зимний желтохвост'],['겨울 모슬포 바다에서 잡히는 방어는 찬 바람이 불수록 기름지고 맛있어져요.','Yellowtail caught off Moseulpo in winter gets richer as the cold winds blow.','冬天在摹瑟浦海域捕获的鰤鱼，天越冷越肥美。','冬の摹瑟浦（モスルポ）沖で獲れるブリは、寒くなるほど脂がのります。','Желтохвост у Мосыльпхо зимой становится жирнее с каждым холодным ветром.'],['물고기','Fish','鱼','魚','Рыба'],'http://www.jejudeaf.com/travel3/9'],
+['fd2',3,'ksl',1,['성읍민속마을 (성읍리)','Seongeup Folk Village','城邑民俗村','城邑民俗村','Фольклорная деревня Сонып'],['오메기술과 고소리술','Omegi-sul and gosori-sul','奥麦基酒与高索里酒','オメギ酒とゴソリ酒','Омеги-суль и госори-суль'],['쌀이 귀했던 제주에서는 좁쌀로 오메기술을 빚고, 이를 증류해 고소리술을 만들었어요.','In rice-poor Jeju, people brewed omegi-sul from millet and distilled it into gosori-sul.','在稻米稀缺的济州，人们用小米酿奥麦基酒，再蒸馏成高索里酒。','米が貴重だった済州では、粟でオメギ酒を造り、それを蒸留してゴソリ酒にしました。','На Чеджу, где рис был редкостью, из проса варили омеги-суль, а перегоняя его, получали госори-суль.'],['고소리술','Gosori-sul','高索里酒','ゴソリ酒','Госори-суль'],'http://www.jejudeaf.com/travel/34'],
+['fd3',3,'is',0,['서귀포감귤박물관','Seogwipo Citrus Museum','西归浦柑橘博物馆','西帰浦柑橘博物館','Музей цитрусовых Согвипхо'],['귤 이야기와 귤 맛보기','Tangerine stories and tasting','橘子故事与品尝','ミカンの話と味見','Мандарины: история и дегустация'],['귤나무는 한 그루로 자녀 대학 등록금을 낼 만큼 귀해 \'대학나무\'라고 불렸어요.','Tangerine trees were once called "university trees" because one tree could pay a child\'s tuition.','橘子树曾被称为“大学树”，因为一棵树就能供孩子上大学。','ミカンの木は一本で子どもの学費をまかなえるほど貴重で、「大学の木」と呼ばれました。','Мандариновые деревья называли «университетскими»: одно дерево оплачивало учёбу ребёнка.'],['귤','Tangerine','橘子','ミカン','Мандарин'],'http://www.jejudeaf.com/travel2/84'],
+['ac1',4,'is',0,['이호테우해수욕장','Iho Tewoo Beach','梨湖木筏海水浴场','梨湖テウ海水浴場','Пляж Ихо Тхеу'],['해안 러닝','Coastal run','海岸跑步','海岸ランニング','Пробежка по берегу'],['통나무 뗏목 \'테우\'로 고기를 잡던 바다예요. 말 모양 등대 두 개를 바라보며 해안을 달려요.','Fishermen once fished here from log rafts called tewoo. Run along the shore toward the two horse-shaped lighthouses.','这里曾是渔民乘木筏捕鱼的大海。沿着海岸，朝两座马形灯塔奔跑吧。','かつて丸太のいかだ「テウ」で漁をした海です。馬の形の灯台二つを眺めながら海岸を走ります。','Здесь рыбачили на бревенчатых плотах тхеу. Бегите вдоль берега к двум маякам в форме лошадей.'],['달리다','Run','跑','走る','Бежать'],'http://www.jejudeaf.com/travel2/29'],
+['ac2',4,'ksl',0,['올레 7코스 돔베낭길','Olle Trail 7, Dombenang-gil','偶来小路7号线','オルレ7コース','Олле, маршрут 7'],['올레길 걷기·러닝','Walk or run the Olle Trail','偶来小路徒步·跑步','オルレ歩き・ランニング','Прогулка и бег по Олле'],['\'올레\'는 큰길에서 집까지 이어지는 좁은 골목을 뜻하는 제주어예요. 7코스는 바다 절벽을 따라 걷는 길이에요.','"Olle" is Jeju dialect for the narrow lane from the main road to a house. Route 7 follows the seaside cliffs.','“偶来”在济州方言中指从大路通往家门的小巷。7号线沿着海边悬崖延伸。','「オルレ」は大通りから家へ続く細い路地を意味する済州の言葉です。7コースは海の断崖沿いの道です。','«Олле» на диалекте Чеджу — узкая тропинка от дороги к дому. Маршрут 7 идёт вдоль морских скал.'],['올레','Olle','偶来 (Olle)','オルレ','Олле'],'http://www.jejudeaf.com/travel2/65'],
+['ac3',4,'is',0,['가시리','Gasi-ri Village','加时里','加時里（カシリ）','Деревня Каси-ри'],['갑마장길 트레킹·승마','Gammajang trail and horse riding','甲马场路徒步·骑马','甲馬場道トレッキング・乗馬','Тропа Капмачжан и верховая езда'],['조선 시대에 나라에 바칠 가장 좋은 말을 기르던 마을이에요. 제주 조랑말이 사는 넓은 들판을 걸어요.','In the Joseon era, this village raised the finest horses for the royal court. Walk the open fields where Jeju ponies live.','朝鲜时代这里饲养进贡朝廷的上等马。漫步济州矮种马生活的辽阔原野吧。','朝鮮時代に朝廷へ献上する最高の馬を育てた村です。済州ポニーが暮らす広い野原を歩きます。','В эпоху Чосон здесь растили лучших лошадей для двора. Прогуляйтесь по полям, где живут чеджуские пони.'],['말','Horse','马','馬','Лошадь'],'http://www.jejudeaf.com/travel/28']
+];
+
+const POS={sea1:[300,134],sea2:[327,104],sea3:[252,80],or1:[170,100],or2:[286,98],or3:[92,114],fd1:[80,165],fd2:[254,120],fd3:[206,168],ac1:[112,74],ac2:[158,186],ac3:[226,148]};
+const CC=['','--sea-c','--oreum-c','--food-c','--act-c'];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+let lang=store.get('sk2-lang','ko');if(!T[lang])lang='ko';
+let photos=store.get('sk2-photos',{});
+let cur=null;
+const LI=()=>LANGS.findIndex(l=>l[0]===lang);
+const t=k=>T[lang][k];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const view=$('view');
+const count=()=>Object.keys(photos).length;
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2000)}
+function gg(){return `<svg class="gg" viewBox="0 0 200 220" role="img" aria-label="${esc(t('name'))}"><ellipse cx="100" cy="208" rx="58" ry="9" fill="#000" opacity=".15"/><path d="M74 186 l-4 18 h14z M126 186 l4 18 h-14z" fill="#c46a0a"/><circle cx="100" cy="122" r="70" fill="#f28c1b"/><circle cx="82" cy="98" r="26" fill="#ffb347" opacity=".6"/><path d="M100 54 q-4 -10 2 -18" stroke="#6b4a1f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M102 44 q26 -22 48 -6 q-24 18 -48 6z" fill="#4f9a3a"/><path d="M100 46 q-22 -20 -42 -4 q20 16 42 4z" fill="#3f8f3a"/><path d="M68 100 q10 -8 20 -2 M112 98 q10 -6 20 2" stroke="#3a2412" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="80" cy="118" rx="9" ry="11" fill="#fff"/><ellipse cx="122" cy="118" rx="9" ry="11" fill="#fff"/><circle cx="82" cy="120" r="5.5" fill="#1d1d1d"/><circle cx="124" cy="120" r="5.5" fill="#1d1d1d"/><circle cx="84" cy="117" r="1.8" fill="#fff"/><circle cx="126" cy="117" r="1.8" fill="#fff"/><ellipse cx="66" cy="138" rx="9" ry="6" fill="#ff7a6b" opacity=".55"/><ellipse cx="136" cy="138" rx="9" ry="6" fill="#ff7a6b" opacity=".55"/><path d="M90 140 q11 12 22 0" stroke="#3a2412" stroke-width="4" fill="#b8321f" stroke-linecap="round"/><path d="M40 156 q60 26 120 0 l2 16 q-62 26 -124 0z" fill="#d9472b"/><g transform="translate(176 90) rotate(18)"><ellipse rx="17" ry="15" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/>${[-11,-4,3,10].map(f=>`<rect x="${f-3.5}" y="-31" width="8" height="20" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/>`).join('')}</g></svg>`}
+const ISL='M20,128 C30,80 90,50 150,48 C210,42 270,58 320,90 C345,105 350,130 330,148 C300,175 240,198 180,198 C110,200 50,185 28,155 C20,145 18,136 20,128Z';
+let CELLS=null;
+function cut(poly,d,k){const o=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];const fa=a[0]*d[0]+a[1]*d[1]-k,fb=b[0]*d[0]+b[1]*d[1]-k;if(fa<=0)o.push(a);if((fa<0&&fb>0)||(fa>0&&fb<0)){const s=fa/(fa-fb);o.push([a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s])}}return o}
+function cells(){
+  if(CELLS)return CELLS;
+  CELLS=C.map((c,i)=>{const s=POS[c[0]];let p=[[0,0],[360,0],[360,230],[0,230]];
+    C.forEach((o,j)=>{if(j===i)return;const q=POS[o[0]];p=cut(p,[q[0]-s[0],q[1]-s[1]],(q[0]*q[0]+q[1]*q[1]-s[0]*s[0]-s[1]*s[1])/2)});
+    const xs=p.map(a=>a[0]),ys=p.map(a=>a[1]),x0=Math.min(...xs),y0=Math.min(...ys);
+    return {pts:p.map(a=>a[0].toFixed(1)+','+a[1].toFixed(1)).join(' '),x:x0,y:y0,w:Math.max(...xs)-x0,h:Math.max(...ys)-y0}});
+  return CELLS;
+}
+function mapSvg(){
+  const L=LI(),cl=cells();
+  const parts=C.map((c,i)=>{const [x,y]=POS[c[0]],p=photos[c[0]],g=cl[i],lab=`${i+1}. ${c[4][L]}`;
+    const base=`<g class="cell" data-id="${c[0]}" tabindex="0" role="button" aria-label="${esc(lab)}"><clipPath id="cl-${c[0]}"><polygon points="${g.pts}"/></clipPath>`;
+    if(p)return base+`<image href="${p.thumb}" x="${g.x.toFixed(1)}" y="${g.y.toFixed(1)}" width="${g.w.toFixed(1)}" height="${g.h.toFixed(1)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cl-${c[0]})"/><polygon points="${g.pts}" fill="none" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${y}" r="10" fill="#fff"/><text class="nb" x="${x}" y="${y+4}" style="fill:var(--leaf)">&#10003;</text></g>`;
+    return base+`<polygon points="${g.pts}" style="fill:var(${CC[c[1]]})" fill-opacity=".92" stroke="#fff" stroke-width="3"/><text class="num" x="${x}" y="${y+7}">${i+1}</text></g>`}).join('');
+  return `<svg class="map" viewBox="0 0 360 230" role="group" aria-label="${esc(t('map'))}">
+  <defs><clipPath id="isl"><path d="${ISL}"/></clipPath></defs>
+  <path d="${ISL}" fill="var(--land)"/>
+  <g clip-path="url(#isl)">${parts}</g>
+  <path d="${ISL}" fill="none" stroke="var(--land-s)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="${ISL}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" transform="translate(180 123) scale(.92) translate(-180 -123)" pointer-events="none"/>
+  <path d="M166 132 L180 108 L194 132Z" fill="#fff" fill-opacity=".85" pointer-events="none"/><text x="180" y="149" text-anchor="middle" font-size="11" font-weight="700" style="fill:#fff;paint-order:stroke;stroke:#0008;stroke-width:3" pointer-events="none">${esc(t('hall'))}</text>
+  <text x="180" y="222" text-anchor="middle" font-size="11" style="fill:var(--soft)">- - -  ${esc(t('olle'))}</text>
+  </svg>`}function slots(){
+  const L=LI();
+  return C.map((c,i)=>{const p=photos[c[0]];return `<button class="slot" data-id="${c[0]}"><div class="im" style="${p?`background-image:url(${p.thumb})`:`background:var(${CC[c[1]]})`}">${p?'':i+1}</div><div class="nm">${esc(c[4][L])}</div></button>`}).join('')}
+function render(){
+  const n=count();
+  document.documentElement.lang=lang;document.title=t('brand');
+  $('brand').textContent=t('brand');$('langCur').textContent=LANGS[LI()][2];
+  $('langMenu').innerHTML=LANGS.map(l=>`<button role="menuitemradio" aria-checked="${l[0]===lang}" data-l="${l[0]}">${l[1]}</button>`).join('');
+  $('langMenu').querySelectorAll('button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('sk2-lang',lang);closeMenu();render();if(cur)openSheet(cur,true)});
+  view.innerHTML=`<div class="top">${gg()}<div class="bubble">${esc(t('hi'))}</div></div>
+  <div class="seasons">${t('seasons').map((s,i)=>`<button ${i===3?'aria-pressed="true"':'disabled'}>${esc(s)}${i===3?'':' · '+esc(t('soon'))}</button>`).join('')}</div>
+  <div class="prog"><b>${n}/12 ${esc(t('prog'))}</b><div class="bar"><i style="width:${n/12*100}%"></i></div></div>
+  <div class="mapw">${mapSvg()}</div>
+  <p class="hint">${esc(t('hint'))}</p>
+  <div class="sec"><h2>${esc(t('passport'))}</h2><span>${n}/12</span></div>
+  ${n===12?`<div class="done">${esc(t('complete'))}</div>`:''}
+  <div class="grid">${slots()}</div>
+  <p class="note">${esc(t('sample'))}</p>`;
+  view.querySelectorAll('.cell,.slot').forEach(e=>{e.onclick=()=>openSheet(e.dataset.id);e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openSheet(e.dataset.id)}}});
+}
+function openSheet(id,keep){
+  const c=C.find(x=>x[0]===id);if(!c)return;cur=id;const L=LI(),p=photos[id];
+  $('sheet').innerHTML=`<div style="position:relative"><div class="sh-top" style="background:var(${CC[c[1]]})"><div class="cat">${esc(t('cats')[c[1]])}${c[3]?' · '+esc(t('adult')):''}</div><h2>${esc(c[5][L])}</h2><div class="pl">${esc(c[4][L])}</div></div><button class="sh-x" id="shx" aria-label="${esc(t('close'))}">×</button></div>
+  <div class="sh-b">
+  <div class="word"><div><small>${esc(t('today'))}</small><strong>${esc(c[7][L])}</strong></div><span class="chip ${c[2]}">${esc(t(c[2]))}</span></div>
+  ${p?`<div class="photo"><img src="${p.full}" alt="${esc(c[4][L])}"><p class="hint" style="text-align:center">${esc(t('saveTip'))}</p></div><button class="btn alt" id="again">${esc(t('retake'))}</button>`:`<p class="hint">${esc(t('poseTip'))}</p><button class="btn" id="cert">${esc(t('certify'))}</button><button class="btn alt" id="demo">${esc(t('demo'))}</button>`}
+  <div class="blk"><h3>${esc(t('story'))}</h3><p>${esc(c[6][L])}</p></div>
+  ${c[3]?`<div class="warn">${esc(t('drink'))}</div>`:''}
+  <a class="btn ext" href="${esc(c[8])}" target="_blank" rel="noopener" style="margin-top:16px">${esc(t('link'))}</a>
+  <button class="btn alt" id="shc">${esc(t('close'))}</button></div>`;
+  $('sheet').classList.add('on');$('back').classList.add('on');
+  const g=i=>$(i);
+  g('shx').onclick=g('shc').onclick=closeSheet;
+  if(g('cert'))g('cert').onclick=()=>$('file').click();
+  if(g('again'))g('again').onclick=()=>$('file').click();
+  if(g('demo'))g('demo').onclick=()=>makeDemo(c);
+  if(!keep)$('sheet').scrollTop=0;
+}
+function closeSheet(){cur=null;$('sheet').classList.remove('on');$('back').classList.remove('on')}
+$('back').onclick=closeSheet;
+function cover(ctx,img,x,y,w,h){const iw=img.width,ih=img.height,s=Math.max(w/iw,h/ih),sw=w/s,sh=h/s;ctx.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,x,y,w,h)}
+function compose(c,img){
+  const L=LI(),cv=document.createElement('canvas');cv.width=600;cv.height=760;const x=cv.getContext('2d');
+  x.fillStyle='#f28c1b';x.fillRect(0,0,600,760);x.fillStyle='#fff4e6';x.fillRect(14,14,572,732);
+  cover(x,img,30,30,540,540);
+  x.fillStyle='#fff';x.beginPath();x.arc(512,540,50,0,7);x.fill();
+  x.fillStyle='#f28c1b';x.beginPath();x.arc(512,544,42,0,7);x.fill();
+  x.fillStyle='#3f8f3a';x.beginPath();x.ellipse(528,490,18,9,-.5,0,7);x.fill();
+  x.fillStyle='#fff';x.beginPath();x.arc(497,538,8,0,7);x.arc(527,538,8,0,7);x.fill();
+  x.fillStyle='#1d1d1d';x.beginPath();x.arc(499,540,4,0,7);x.arc(529,540,4,0,7);x.fill();
+  x.strokeStyle='#3a2412';x.lineWidth=3;x.beginPath();x.arc(513,552,9,.2,2.9);x.stroke();
+  x.textBaseline='alphabetic';x.fillStyle='#1b2329';
+  x.font='700 36px Jua,"Noto Sans KR",sans-serif';
+  let name=c[4][L];while(x.measureText(name).width>540&&x.font.indexOf('px')>0){const m=/(\d+)px/.exec(x.font);x.font=x.font.replace(m[0],(m[1]-2)+'px')}
+  x.fillText(name,34,626);
+  x.font='700 24px "Noto Sans KR",sans-serif';
+  const label=t('hand')+': '+c[7][L];let bw=x.measureText(label).width+32;
+  x.fillStyle='#f28c1b';x.beginPath();x.roundRect?x.roundRect(34,642,bw,44,22):x.rect(34,642,bw,44);x.fill();
+  x.fillStyle='#2a1300';x.fillText(label,50,673);
+  const d=new Date(),ds=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+  x.fillStyle='#5b6670';x.font='400 22px "Noto Sans KR",sans-serif';x.fillText(ds+'  ·  '+t('tag'),34,722);
+  const th=document.createElement('canvas');th.width=th.height=240;cover(th.getContext('2d'),img,0,0,240,240);
+  return {full:cv.toDataURL('image/jpeg',.82),thumb:th.toDataURL('image/jpeg',.78)};
+}
+function savePhoto(c,img){
+  try{
+    const r=compose(c,img);photos[c[0]]=r;
+    if(!store.set('sk2-photos',photos)){toast(t('got')+' *')}else toast(count()===12?t('complete'):t('got'));
+    render();openSheet(c[0],true);
+  }catch(e){toast('Error')}
+}
+$('file').onchange=e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!cur)return;
+  const c=C.find(x=>x[0]===cur),u=URL.createObjectURL(f),img=new Image();
+  img.onload=()=>{URL.revokeObjectURL(u);savePhoto(c,img)};
+  img.onerror=()=>{URL.revokeObjectURL(u);toast('Error')};
+  img.src=u;
+};
+function makeDemo(c){
+  const cv=document.createElement('canvas');cv.width=cv.height=800;const x=cv.getContext('2d');
+  const hue={1:['#9fd6f2','#1f6f9f'],2:['#cfe8b0','#4f8a35'],3:['#ffd3a8','#c4452c'],4:['#ffe2a0','#c96a0a']}[c[1]];
+  const g=x.createLinearGradient(0,0,0,800);g.addColorStop(0,hue[0]);g.addColorStop(1,'#fff4e6');x.fillStyle=g;x.fillRect(0,0,800,800);
+  x.fillStyle=hue[1];x.globalAlpha=.85;x.beginPath();x.moveTo(0,640);x.quadraticCurveTo(200,470,420,600);x.quadraticCurveTo(620,480,800,620);x.lineTo(800,800);x.lineTo(0,800);x.fill();x.globalAlpha=1;
+  x.fillStyle='#fff';x.beginPath();x.arc(620,170,64,0,7);x.fill();
+  x.fillStyle='#1b2329';x.font='700 64px Jua,"Noto Sans KR",sans-serif';x.textAlign='center';x.fillText(c[4][LI()],400,380);
+  x.font='700 30px "Noto Sans KR",sans-serif';x.fillText('SAMPLE PHOTO',400,440);
+  const img=new Image();img.onload=()=>savePhoto(c,img);img.src=cv.toDataURL();
+}
+function closeMenu(){$('langMenu').classList.remove('on');$('langBtn').setAttribute('aria-expanded','false')}
+$('langBtn').onclick=e=>{e.stopPropagation();const on=$('langMenu').classList.toggle('on');$('langBtn').setAttribute('aria-expanded',String(on))};
+document.addEventListener('click',e=>{if(!e.target.closest('.lang'))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();closeSheet()}});
+render();
+}
+</script>
+</body>
+</html>

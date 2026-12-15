@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>손끝으로 만나는 제주 — 기획서</title>
+<meta name="claude:search" content="손끝으로 만나는 제주 기획서예요. 귤 캐릭터 귤손이가 제주올레 1~21코스와 섬 코스 3곳의 대표 명소 수어를 알려주고, 올레길에서 찍은 사진으로 제주 지도를 채우는 모바일 웹 서비스를 설명해요. 배경, 타깃, 콘셉트, 핵심 기능, 화면 흐름, 수어 원칙, 8일 일정, 확장 계획, 유의 사항이 들어 있어요.">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf9,#0e1b24);--ink:light-dark(#1b2329,#f1ede6);--soft:light-dark(#5b6670,#a9b6bf);--line:light-dark(#e8e2d6,#243b4b);--panel:light-dark(#fff4e6,#142c3b);--or:#f28c1b;--sea:#0e4a6b;--leaf:#3f8f3a;--head:light-dark(#fbe9cf,#1b3a4d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sea)}
+:root[data-x]{}
+@media (prefers-color-scheme:dark){a{color:#8fd0f2}}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 80px}
+.hero{padding:44px 0 20px;border-bottom:3px solid var(--or)}
+.hero small{color:var(--soft);font-weight:700}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.2}
+h1{font-size:clamp(32px,7vw,46px);margin:6px 0 8px;color:var(--or)}
+.sub{font-size:19px;font-weight:700;margin:0 0 10px}
+.meta{color:var(--soft);margin:0}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+nav.toc a{display:block;min-height:44px;padding:9px 14px;border-radius:22px;background:var(--panel);text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
+section{margin-top:44px}
+h2{font-size:28px;margin:0 0 12px;padding-left:12px;border-left:6px solid var(--or)}
+h3{font-size:20px;margin:22px 0 6px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:15px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--head);font-weight:700}
+tr:last-child td{border-bottom:0}
+.callout{background:var(--panel);border-radius:14px;padding:12px 16px;margin:14px 0;border-left:6px solid var(--or)}
+.chk{list-style:none;padding-left:0}
+.chk li::before{content:"☐ ";color:var(--soft)}
+footer{margin-top:50px;color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<small>1일차 기획서 · 2026년 12월 14일</small>
+<h1>손끝으로 만나는 제주</h1>
+<p class="sub">수어로 배우고 사진으로 채우는 제주 올레길 지도</p>
+<p class="meta">제주 개인 프로젝트 · 모바일 웹 서비스 · 최종 발표 2026년 12월 21일</p>
+<ul class="toc" style="display:none"></ul>
+<nav class="toc" aria-label="목차">
+<a href="#s1">1 개요</a><a href="#s2">2 배경</a><a href="#s3">3 타깃</a><a href="#s4">4 콘셉트</a><a href="#s5">5 콘텐츠</a><a href="#s6">6 기능</a><a href="#s7">7 화면·흐름</a><a href="#s8">8 접근성·수어</a><a href="#s9">9 실물 카드</a><a href="#s10">10 제작·도구</a><a href="#s11">11 일정</a><a href="#s12">12 기대 효과</a><a href="#s13">13 유의 사항</a>
+</nav>
+</header>
+
+<section id="s1"><h2>1. 프로젝트 개요</h2>
+<p>「손끝으로 만나는 제주」는 귤 캐릭터 '귤손이'가 올레길 명소의 수어를 알려주고, 올레길에서 찍은 사진으로 제주 지도를 채워 가는 모바일 웹 서비스예요. 농인과 청인, 외국인이 함께 올레길을 걸으며 수어를 배울 수 있어요.</p>
+<div class="tw"><table><tr><th>항목</th><th>내용</th></tr>
+<tr><td>제목</td><td>손끝으로 만나는 제주</td></tr>
+<tr><td>부제</td><td>수어로 배우고 사진으로 채우는 제주 올레길 지도</td></tr>
+<tr><td>형태</td><td>모바일 우선 웹페이지 (컴퓨터에서도 볼 수 있음)</td></tr>
+<tr><td>타깃</td><td>성인 여행객: 농인, 수어를 모르는 청인, 외국인</td></tr>
+<tr><td>캐릭터</td><td>귤손이 (제주 귤 모양 친구)</td></tr>
+<tr><td>수어</td><td>국제 수어 기본, 제주 고유명사는 한국 수어</td></tr>
+<tr><td>언어</td><td>한국어, 영어, 중국어, 일본어, 러시아어 (언어 변경 버튼)</td></tr>
+<tr><td>전체 구성</td><td>제주올레 1~21코스 + 섬 코스 3곳 = 24구역 (계절 구분 없음)</td></tr>
+<tr><td>발표 범위</td><td>올레 지도, 구역별 대표 명소 수어, 사진 등록 기능 완성</td></tr>
+<tr><td>실물 카드</td><td>발표 이후 제작</td></tr></table></div>
+<p>핵심 키워드: 올레길, 사진으로 채우는 지도, 제주 이야기, 수어, 접근성, 다국어</p></section>
+
+<section id="s2"><h2>2. 기획 배경과 문제 정의</h2>
+<p>이 서비스는 세 가지 문제를 하나의 올레 지도 여행으로 풀어요.</p>
+<ol>
+<li><b>올레길을 걸어도 코스마다 뭘 보고 즐길지 알기 어렵다.</b> 올레길은 널리 알려져 있지만, 코스별 명소와 이야기를 한눈에 볼 수 있는 곳이 없어요.</li>
+<li><b>제주 이야기가 잘 알려지지 않았다.</b> 오름, 해녀, 신화, 음식과 술에 담긴 이야기가 여행지 정보와 따로 흩어져 있어요.</li>
+<li><b>농인은 여행 정보를 얻기 어렵고, 청인과 외국인은 수어를 접할 기회가 적다.</b> 대부분의 여행 정보가 소리와 한국어 글 중심이에요.</li></ol>
+<h3>해결 방향</h3>
+<ul><li>올레 코스마다 대표 명소를 소개하고, 그곳의 수어 단어를 보여줘요.</li>
+<li>코스마다 그곳에 얽힌 제주 이야기를 담아요.</li>
+<li>귤손이가 수어 단어를 보여주고, 글과 자막은 5개 언어로 바꿔 볼 수 있어요. 걸은 코스에서 찍은 사진을 등록하면 제주 지도가 내 사진으로 채워져요.</li></ul></section>
+
+<section id="s3"><h2>3. 타깃 사용자</h2>
+<p>주 사용자는 휴대폰으로 여행 정보를 찾는 성인 여행객이에요. 성인 대상이라 술 이야기가 들어가는 명소에는 음주운전 금지 안내도 넣어요.</p>
+<div class="tw"><table><tr><th>사용자</th><th>필요한 것</th><th>서비스가 주는 것</th></tr>
+<tr><td>성인 농인 여행객</td><td>소리 없이 볼 수 있는 여행 정보, 편하게 갈 수 있는 장소</td><td>수어 그림, 자막, 농인 이용 편의 정보</td></tr>
+<tr><td>수어를 모르는 성인 청인 여행객</td><td>걷기 말고도 즐길 거리, 새로운 경험</td><td>올레 명소 소개, 제주 이야기, 따라 하는 수어 단어</td></tr>
+<tr><td>외국인 관광객</td><td>자기 언어로 된 정보, 제주만의 문화 경험</td><td>5개 언어 전환, 국제 수어</td></tr></table></div>
+<h3>페르소나 예시</h3>
+<ul><li><b>민지 (29세, 농인, 서울):</b> 휴가로 제주에 왔어요. 올레길을 걸으며 수어나 글로 된 정보가 있는 장소를 찾고 싶어요.</li>
+<li><b>준호 (34세, 청인, 대구):</b> 친구들과 올레길을 걸으러 왔어요. 걷는 길에 재미있는 이야기를 듣고 싶고, 수어에 관심이 생겼어요.</li>
+<li><b>Anna (31세, 러시아 관광객):</b> 제주에 처음 왔어요. 러시아어로 올레길과 제주 이야기를 보고 싶어요.</li></ul></section>
+
+<section id="s4"><h2>4. 서비스 콘셉트</h2>
+<p>여행자는 휴대폰으로 올레 지도를 열고, 걷고 싶은 코스를 골라요. 코스마다 귤손이가 대표 명소의 수어를 알려주고, 올레길에서 찍은 사진을 등록하면 그 구역이 내 사진으로 채워져요.</p>
+<h3>귤손이 캐릭터</h3>
+<div class="tw"><table><tr><th>항목</th><th>설정</th></tr>
+<tr><td>이름</td><td>귤손이 (귤 + 수어를 하는 '손')</td></tr>
+<tr><td>생김새</td><td>동그란 귤 몸통, 머리 위 초록 잎사귀 두 장, 큰 눈과 또렷한 눈썹</td></tr>
+<tr><td>손</td><td>크고 또렷한 하얀 장갑 손, 손가락 5개 (수어 손 모양이 잘 보이게)</td></tr>
+<tr><td>성격</td><td>제주 이야기를 좋아하는 토박이 이야기꾼, 수어로 대화하기를 좋아함</td></tr>
+<tr><td>소품</td><td>올레 리본, 걷기 모자, 해녀 물안경 (예정)</td></tr></table></div>
+<h3>기존 여행 서비스와 다른 점</h3>
+<ul><li>여행지 정보에 제주 이야기를 함께 담고, 걸은 올레길을 사진 지도로 남겨요.</li>
+<li>수어를 모르는 사람도 캐릭터를 따라 하며 수어를 배워요.</li>
+<li>농인 이용 편의 정보를 명소마다 알려줘요.</li>
+<li>한 화면에서 5개 언어로 바꿔 볼 수 있어요.</li></ul></section>
+
+<section id="s5"><h2>5. 콘텐츠 구성</h2>
+<p>계절 구분 없이 올레길로 통일해요. 지도는 제주올레 1~21코스와 섬 코스 3곳(우도, 가파도, 추자도)의 24구역으로 나뉘고, 구역마다 대표 명소와 그 명소의 수어가 들어가요.</p>
+<h3>구역(코스) 한 곳의 구성</h3>
+<div class="tw"><table><tr><th>요소</th><th>내용</th></tr>
+<tr><td>코스</td><td>올레 코스 번호와 이름, 동·남·서·북 구분</td></tr>
+<tr><td>여행지</td><td>대표 명소 이름, 위치(지도 연결)</td></tr>
+<tr><td>제주 이야기</td><td>그곳에 얽힌 신화, 역사, 생활 이야기</td></tr>
+<tr><td>오늘의 수어</td><td>귤손이의 수어 그림 + [국제 수어] 또는 [한국 수어] 라벨</td></tr>
+<tr><td>농인 이용 편의</td><td>수어 안내, 글자 안내판, 문자 예약, 진동벨 여부</td></tr>
+<tr><td>내 사진</td><td>사용자가 고른 사진. 귤손이 프레임, 코스 이름, 한 줄 메모, 날짜가 자동으로 들어가고 그 구역을 채워요.</td></tr></table></div>
+<h3>올레 24구역</h3>
+<p>지도는 코스별로 나뉘고, 사용자가 걸은 코스의 사진을 등록하면 그 구역이 사진으로 채워져요. 24구역을 모두 채울 필요는 없고, 올리고 싶은 코스만 채우면 돼요. 코스 이름·구간·대표 명소는 아직 임시이고, 제주올레 공식 자료와 제주여행수어로 확인해 확정해요. 명소별 수어는 담당자가 준비한 자료로 확정해요.</p>
+<div class="tw"><table><tr><th>구분</th><th>코스</th><th>대표 명소 (임시)</th><th>수어</th></tr>
+<tr><td>동부</td><td>1, 2, 3, 19, 20, 21코스, 우도(1-1)</td><td>광치기해변, 알오름, 대수산봉, 혼인지, 독자봉, 우도등대</td><td>자료 준비 중</td></tr>
+<tr><td>남부</td><td>4~9코스, 7-1코스</td><td>당케포구, 소천지, 돔베낭길, 속골, 약천사, 박수기정</td><td>자료 준비 중</td></tr>
+<tr><td>서부</td><td>10~14코스, 14-1코스, 가파도(10-1)</td><td>선정 필요</td><td>자료 준비 중</td></tr>
+<tr><td>북부</td><td>15~18코스, 추자도(18-1)</td><td>선정 필요</td><td>자료 준비 중</td></tr></table></div>
+<h3>2일차에 확인할 것</h3>
+<ul class="chk"><li>코스 이름과 구간, 대표 명소: 제주올레 공식 자료와 제주여행수어로 확인</li>
+<li>명소별 수어 자료: 준비할 자료의 범위, 국제·한국 수어 구분, 이용 허락</li>
+<li>농인 이용 편의: 명소의 수어 안내, 글자 안내판, 문자 예약</li>
+<li>걷기 안전: 코스 난이도, 겨울 일몰 시간, 바람 안내</li></ul>
+<p>수어는 국제 수어를 기본으로 하고, 제주 고유명사는 한국 수어로 보여줘요. 술 이야기가 들어가는 명소에는 음주운전 금지와 택시·대리운전 안내를 넣어요.</p></section>
+
+<section id="s6"><h2>6. 핵심 기능</h2>
+<p>모든 기능은 휴대폰 한 손 조작을 기준으로 만들고, 컴퓨터에서는 넓은 화면에 맞게 배치만 바꿔요.</p>
+<div class="tw"><table><tr><th>기능</th><th>내용</th><th>발표 버전</th></tr>
+<tr><td>올레 지도</td><td>제주를 올레 코스 구역으로 나눠 보여주고, 구역을 누르면 코스 정보가 열림</td><td>포함</td></tr>
+<tr><td>코스 보기</td><td>대표 명소, 오늘의 수어, 연결 코스, 제주 이야기</td><td>포함</td></tr>
+<tr><td>오늘의 수어</td><td>귤손이 수어 그림, 국제·한국 수어 라벨</td><td>수어 자료가 준비된 명소부터</td></tr>
+<tr><td>사진 등록</td><td>원하는 코스에 사진을 올리면 귤손이 프레임, 코스 이름, 메모, 날짜가 붙고 그 구역이 사진으로 채워짐</td><td>포함</td></tr>
+<tr><td>내 올레 여권</td><td>채운 구역 수와 진행 막대, 구역별 사진 모아 보기</td><td>포함</td></tr>
+<tr><td>언어 변경</td><td>화면 오른쪽 위 버튼으로 한국어, 영어, 중국어, 일본어, 러시아어 전환</td><td>한국어·영어 우선, 시간이 되면 5개 모두</td></tr>
+<tr><td>농인 이용 편의 정보</td><td>명소마다 아이콘으로 표시</td><td>포함</td></tr>
+<tr><td>지도 연결</td><td>장소 이름을 누르면 지도 앱으로 연결</td><td>포함</td></tr></table></div>
+<p>언어를 바꿔도 수어 그림은 그대로이고, 글과 자막만 바뀌어요. 고른 언어와 등록한 사진은 그 휴대폰의 브라우저에 저장돼서 다시 열어도 유지돼요. 다른 기기에서는 보이지 않아요.</p></section>
+
+<section id="s7"><h2>7. 화면 구성과 사용자 흐름</h2>
+<p>화면은 홈(올레 지도와 내 올레 여권)과 코스 상세 두 개이고, 코스 상세는 아래에서 올라오는 창으로 열려요. 언어 변경 버튼은 모든 화면 오른쪽 위에 있어요.</p>
+<div class="tw"><table><tr><th>화면</th><th>보여주는 것</th></tr>
+<tr><td>홈</td><td>귤손이 인사, 올레 지도(24구역), 채운 구역 수와 진행 막대, 내 올레 여권(구역 목록)</td></tr>
+<tr><td>코스 상세</td><td>코스 이름, 대표 명소와 오늘의 수어, 연결 코스, 사진 등록·변경, 제주여행수어 링크</td></tr></table></div>
+<h3>사용자 흐름</h3>
+<ol><li>링크나 QR로 홈을 열고, 필요하면 언어를 바꿔요.</li>
+<li>지도에서 걸었거나 걷고 싶은 코스 구역을 눌러요.</li>
+<li>코스 상세에서 대표 명소와 오늘의 수어를 보고, 귤손이의 수어를 따라 해요.</li>
+<li>올레길에서 찍은 사진 중 올리고 싶은 사진을 한 줄 메모와 함께 등록해요.</li>
+<li>그 구역이 내 사진으로 채워지고, 진행 막대와 내 올레 여권에도 반영돼요.</li>
+<li>원하는 만큼 코스를 채워요. 24구역을 모두 채우면 완성 메시지가 나와요.</li></ol></section>
+
+<section id="s8"><h2>8. 접근성 설계와 수어 원칙</h2>
+<p>이 서비스는 소리 없이도 모든 내용을 이해할 수 있게 만들어요. 수어는 국제 수어를 기본으로 하고, 제주 고유명사만 한국 수어로 보여줘요.</p>
+<h3>수어 사용 원칙</h3>
+<div class="tw"><table><tr><th>구분</th><th>사용 수어</th><th>예시</th></tr>
+<tr><td>일반 단어</td><td>국제 수어</td><td>바다, 눈, 해, 맛있다, 감사합니다</td></tr>
+<tr><td>제주 고유명사</td><td>한국 수어</td><td>해녀, 오름, 설문대할망, 고소리술</td></tr>
+<tr><td>한국 수어에도 없는 단어</td><td>지문자(손가락으로 글자 표현) + 그림 설명</td><td>사전에서 찾지 못한 지명, 음식 이름</td></tr></table></div>
+<h3>수어 그림 만드는 과정</h3>
+<ol><li>수어 사전의 수형 그림과 영상을 참고해요. (제주 지명: 제주특별자치도수어통역센터 '제주여행수어', 그 밖의 한국 수어: 국립국어원 한국수어사전, 국제 수어: 조사 후 확정)</li>
+<li>이미지 생성 AI로 귤손이를 그리고, 손 모양은 사전과 똑같이 고쳐요.</li>
+<li>농인 당사자에게 그림이 맞는지 검토를 요청해요. (제주특별자치도수어통역센터 064-743-3922~3, 한국농아인협회 제주특별자치도협회 064-743-3920에 문의)</li></ol>
+<h3>화면 접근성</h3>
+<ul><li>소리가 나는 요소는 넣지 않고, 영상이 있다면 자막을 꼭 넣어요.</li>
+<li>글씨는 크게, 버튼은 손가락으로 누르기 쉽게 크게 만들어요.</li>
+<li>글자와 배경의 색 대비를 충분히 줘요.</li>
+<li>이미지에는 화면 낭독기가 읽을 수 있는 설명을 달아요.</li></ul></section>
+
+<section id="s9"><h2>9. 실물 카드 연계</h2>
+<p>실물 카드는 최종 발표 이후에 만들어요. 모바일 웹에서 완성한 카드 내용과 그림을 그대로 인쇄용으로 쓰면 돼요.</p>
+<ul><li><b>앞면:</b> 귤손이 수어 그림, 여행지 이름, 짧은 제주 이야기 (한국어 + 영어)</li>
+<li><b>뒷면:</b> QR 코드. 찍으면 모바일 웹의 그 카드 화면이 바로 열리고, 다른 언어로 바꿔 볼 수 있어요.</li>
+<li><b>활용 예시:</b> 관광안내소나 숙소에 비치, 기념품 세트</li></ul>
+<p>이를 위해 웹에서는 처음부터 코스마다 고유한 주소(링크)를 만들어 두어요.</p></section>
+
+<section id="s10"><h2>10. 제작 방법과 사용 도구</h2>
+<p>서비스는 앱이 아닌 모바일 웹으로 만들고, Claude로 기획부터 웹페이지까지 이어서 작업해요.</p>
+<h3>앱 대신 모바일 웹을 고른 이유</h3>
+<ul><li>8일 안에 앱스토어 심사까지 마치기 어려워요.</li>
+<li>관광객은 앱 설치를 꺼려요. 웹은 링크나 QR로 바로 열려요.</li>
+<li>'홈 화면에 추가'를 지원하면 앱처럼 아이콘으로 열 수 있어요.</li>
+<li>같은 링크로 컴퓨터에서도 볼 수 있어요.</li></ul>
+<h3>사용 도구</h3>
+<div class="tw"><table><tr><th>작업</th><th>도구</th></tr>
+<tr><td>기획서, 제주 이야기 대본, 카드 문구</td><td>Claude</td></tr>
+<tr><td>여행지·수어 자료 조사</td><td>Claude (웹 검색), 공식 사이트</td></tr>
+<tr><td>5개 언어 번역</td><td>Claude로 미리 번역, 핵심 문장은 원어민에게 검토</td></tr>
+<tr><td>귤손이 캐릭터 그림</td><td>이미지 생성 AI (ChatGPT 또는 Gemini), 프롬프트는 Claude가 작성</td></tr>
+<tr><td>수어 손 모양</td><td>제주여행수어와 수어 사전 참고, 농인 검토</td></tr>
+<tr><td>모바일 웹 제작·공유</td><td>Claude (링크로 공유)</td></tr>
+<tr><td>발표 자료</td><td>Claude</td></tr></table></div></section>
+
+<section id="s11"><h2>11. 진행 일정</h2>
+<p>부트캠프는 2026년 12월 14일부터 21일까지 8일이고, 마지막 날에 최종 발표를 해요. 올레 지도 모바일 웹을 완성하는 것이 목표예요.</p>
+<div class="tw"><table><tr><th>날짜</th><th>단계</th><th>할 일</th></tr>
+<tr><td>D1 12/14 (월)</td><td>기획</td><td>기획서 확정, 수어 원칙·기능 범위 결정</td></tr>
+<tr><td>D2 12/15 (화)</td><td>조사</td><td>올레 코스별 대표 명소 선정, 명소 수어 자료 정리, 농인 이용 편의, 국제 수어 자료 조사 / 제주 이야기 대본</td></tr>
+<tr><td>D3 12/16 (수)</td><td>캐릭터·수어</td><td>귤손이 기준 그림, 명소 수어 확정, 제주 수어통역센터에 자료 이용과 그림 검토 문의</td></tr>
+<tr><td>D4 12/17 (목)</td><td>웹 1차</td><td>올레 지도, 코스 상세 화면</td></tr>
+<tr><td>D5 12/18 (금)</td><td>콘텐츠</td><td>코스별 명소·이야기와 귤손이 수어 그림 넣기</td></tr>
+<tr><td>D6 12/19 (토)</td><td>기능</td><td>사진 등록, 언어 변경, 홈 화면 추가, 휴대폰 테스트</td></tr>
+<tr><td>D7 12/20 (일)</td><td>다듬기</td><td>검토 의견 반영, 번역 추가, 발표 자료</td></tr>
+<tr><td>D8 12/21 (월)</td><td>발표</td><td>리허설, 최종 발표</td></tr></table></div>
+<p>시간이 부족하면 중국어·일본어·러시아어 번역을 발표 이후로 미루고, 한국어·영어로 발표해요.</p></section>
+
+<section id="s12"><h2>12. 기대 효과와 확장 계획</h2>
+<h3>기대 효과</h3>
+<ul><li><b>사회적 가치:</b> 농인이 제주를 더 편하게 여행하고, 청인은 수어를 자연스럽게 접해요.</li>
+<li><b>관광 효과:</b> 올레길 여행을 더 풍부하게 하고, 걷는 동안 지역 이야기를 알려요.</li>
+<li><b>문화 홍보:</b> 오름, 해녀, 신화, 전통주 같은 제주 이야기를 5개 언어로 전해요.</li></ul>
+<h3>확장 계획</h3>
+<ol><li>올레길 밖의 오름, 바다, 음식 명소와 계절별 추천 코스를 더해요.</li>
+<li>QR이 들어간 실물 카드를 만들어요.</li>
+<li>수어 통역사나 농인과 협력해 수어 영상을 더해요.</li>
+<li>이용자가 늘면 계정과 서버 저장을 더하고, 정식 앱으로 만들어요.</li>
+<li>다른 지역이나 다른 나라 수어로 넓혀요.</li></ol></section>
+
+<section id="s13"><h2>13. 유의 사항과 출처</h2>
+<ul><li>장소 정보는 공식 자료나 현장에서 확인한 것만 넣어요. 지도는 실제 지형과 거리를 나타내지 않는 개념도이고, 코스 이름·구간·대표 명소는 확인 전까지 임시예요. 사용자가 등록한 사진은 그 휴대폰에만 저장하고 서버로 보내지 않아요.</li>
+<li>수어 그림은 사전을 참고하고 농인 검토를 받아요. 검토를 받지 못한 그림은 '검토 중'으로 표시해요.</li>
+<li>국립국어원 자료는 공공누리 조건(출처 표시, 비상업적 이용, 변경 금지)을 확인하고 출처를 밝혀요.</li>
+<li>제주여행수어 사진은 저작권이 협회에 있어요(All rights reserved). 허락 없이 사진을 쓰지 않고, 참고하거나 링크로 연결해요. 사이트가 보안 연결(https)이 아니라 휴대폰에서 경고가 뜰 수 있어요.</li>
+<li>이미지 생성 AI의 이용 조건(상업적 이용 가능 여부)을 확인해요.</li>
+<li>술 이야기가 들어가는 명소는 성인용임을 표시하고, 음주운전 금지 안내를 넣어요.</li></ul>
+<h3>출처</h3>
+<ul><li><a href="http://www.jejudeaf.com/travel" target="_blank" rel="noopener">제주특별자치도수어통역센터 – 제주여행수어</a> (여행수어 Ⅰ~Ⅲ, 제주올레 1~21코스, 약 300곳의 제주 지명 수어)</li>
+<li><a href="https://www.data.go.kr/data/15172736/fileData.do" target="_blank" rel="noopener">공공데이터포털 – 국립국어원_한국수어누리사전_표제어</a></li></ul>
+<h3>협력·문의 기관</h3>
+<div class="tw"><table><tr><th>기관</th><th>연락처</th></tr>
+<tr><td>제주특별자치도수어통역센터</td><td>064-743-3922~3, 영상전화 010-3449-3920 / 010-3429-3922</td></tr>
+<tr><td>(사)한국농아인협회 제주특별자치도협회</td><td>064-743-3920</td></tr></table></div></section>
+
+<footer>이 페이지는 기획서 문서와 같은 내용이에요. 예시 웹 화면은 별도 아티팩트로 있어요.</footer>
+</div>
+</body>
+</html>

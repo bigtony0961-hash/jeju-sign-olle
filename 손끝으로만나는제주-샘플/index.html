@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>손끝으로 만나는 제주</title>
+<meta name="claude:search" content="제주 겨울 여행지를 카드로 모으며 수어 단어를 배우는 모바일 웹 샘플이에요. 귤 캐릭터가 안내하고, 카드마다 제주 이야기와 오늘의 수어가 있으며, 한국어·영어·중국어·일본어·러시아어로 바꿔 볼 수 있어요. 귤빛과 바다색의 앱 같은 화면에 카드북과 모으기 진행도가 있어요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1d29);--ink:light-dark(#1b2329,#f3efe8);--soft:light-dark(#5b6670,#a9b6bf);
+--line:light-dark(#e6e1d8,#21384a);--panel:light-dark(#fff4e6,#132b3b);
+--or:#f28c1b;--or2:#ffb347;--sea:light-dark(#0e4a6b,#0e4a6b);--leaf:#3f8f3a;--red:#d9472b;
+--sea-c:#1f6f9f;--oreum-c:#4f8a35;--food-c:#c4452c;--act-c:#e07b10}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+a{color:inherit}
+.app{max-width:640px;margin:0 auto;min-height:100%;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px max(16px,env(safe-area-inset-left,0px)) 10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--bg);border-bottom:1px solid var(--line)}
+header b{font-family:Jua,sans-serif;font-weight:400;font-size:20px;flex:1;color:var(--or)}
+.lang{position:relative}
+.lang>button{min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--bg);display:flex;align-items:center;gap:6px;font-weight:700}
+.menu{position:absolute;right:0;top:52px;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:6px;min-width:170px;box-shadow:0 10px 30px #0003;display:none}
+.menu.on{display:block}
+.menu button{display:block;width:100%;text-align:left;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:none}
+.menu button[aria-checked=true]{background:var(--panel);font-weight:700}
+main{padding:0 16px}
+.hero{margin:0 -16px;padding:24px 16px 28px;background:linear-gradient(180deg,#0e4a6b,#1b6a8f);color:#fff;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(32px,8vw,46px)}
+.hero p{margin:8px 0 0;opacity:.92;max-width:34ch}
+.hero .stage{display:flex;align-items:flex-end;gap:12px;margin-top:14px}
+.hero svg.gg{width:46%;max-width:230px;flex:none}
+.bubble{background:#fff;color:#1b2329;border-radius:20px 20px 20px 4px;padding:14px 16px;font-weight:700;margin-bottom:46%;position:relative}
+.snow{position:absolute;inset:0;pointer-events:none}
+.sec{margin:26px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sec h2{font-size:26px}
+.sec span{color:var(--soft);font-size:14px}
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pack{border:0;border-radius:20px;padding:16px;min-height:120px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;background:var(--panel)}
+.pack h3{font-size:24px}
+.pack small{color:var(--soft)}
+.pack.win{background:var(--or);color:#2a1300}
+.pack.win small{color:#4a2500}
+.pack[disabled]{cursor:default;opacity:.7}
+.bar{height:10px;background:#0002;border-radius:5px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--sea-c);border-radius:5px}
+.pack.win .bar i{background:#2a1300}
+.note{font-size:13px;color:var(--soft);margin:18px 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--bg);font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{border:0;border-radius:18px;padding:0;overflow:hidden;text-align:left;background:var(--panel);display:flex;flex-direction:column;position:relative}
+.tile .top{height:96px;display:grid;place-items:center;color:#fff}
+.tile .top svg{height:84px;width:auto}
+.tile div.b{padding:10px 12px 14px}
+.tile h3{font-size:18px}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line);margin-top:6px}
+.chip.is{border-color:var(--sea-c);color:var(--sea-c)}
+.chip.ksl{border-color:var(--food-c);color:var(--food-c)}
+:root[data-theme=dark] .chip.is,:root[data-theme=dark] .chip.ksl{color:var(--ink)}
+.stamp{position:absolute;top:8px;right:8px;background:#fff;color:var(--food-c);font-weight:700;font-size:13px;border-radius:12px;padding:2px 8px;border:2px solid var(--food-c)}
+.back{min-height:44px;border:0;background:none;padding:0;font-weight:700;color:var(--soft);margin-top:8px}
+.d-top{margin:8px -16px 0;padding:18px 16px 20px;color:#fff;position:relative}
+.d-top h1{font-size:clamp(30px,7.5vw,42px)}
+.d-top .cat{font-weight:700;opacity:.9;font-size:14px}
+.signbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;margin-top:14px}
+.signbox svg{width:100%;max-width:220px}
+.word{background:#fff;color:#1b2329;border-radius:18px;padding:14px}
+.word small{display:block;font-weight:700;color:#5b6670;font-size:13px}
+.word strong{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:clamp(26px,7vw,36px);line-height:1.1;margin:4px 0}
+.word .chip{background:#fff}
+.block{border-bottom:1px solid var(--line);padding:16px 0}
+.block h2{font-size:20px;margin-bottom:6px}
+.block p{margin:0}
+.warn{background:light-dark(#fde8e3,#3a1a14);border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:700}
+.follow{width:100%;min-height:56px;border:0;border-radius:28px;background:var(--or);color:#2a1300;font-weight:700;font-size:18px;margin:18px 0 8px}
+.follow.done{background:var(--leaf);color:#fff}
+.pn{display:flex;gap:10px}
+.pn button{flex:1;min-height:44px;border-radius:22px;border:2px solid var(--line);background:var(--bg);font-weight:700}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.badge{background:var(--panel);border-radius:16px;padding:12px 14px}
+.badge b{display:block}
+.badge.full{background:var(--leaf);color:#fff}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.words span{background:var(--panel);border-radius:14px;padding:6px 12px;font-weight:700}
+.empty{background:var(--panel);border-radius:18px;padding:18px;margin-top:14px}
+.pl{display:block;font-size:13px;font-weight:700;color:var(--soft)}
+.place{font-weight:700;margin-top:6px;opacity:.95}
+.ext{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:24px;background:var(--sea);color:#fff;font-weight:700;text-decoration:none;padding:0 16px;text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+nav a{min-height:64px;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:14px;color:var(--soft)}
+nav a[aria-current=page]{color:var(--or)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-weight:700;display:none;z-index:9;max-width:90vw;text-align:center}
+.toast.on{display:block}
+@media(prefers-reduced-motion:no-preference){.tile,.pack,.follow{transition:transform .15s}.tile:active,.pack:active,.follow:active{transform:scale(.97)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <b id="brand">손끝으로 만나는 제주</b>
+  <div class="lang">
+    <button id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="언어">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+      <span id="langCur">KO</span>
+    </button>
+    <div class="menu" id="langMenu" role="menu"></div>
+  </div>
+</header>
+<main id="view"></main>
+</div>
+<nav><div id="nav"></div></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const LANGS=[['ko','한국어','KO'],['en','English','EN'],['zh','中文','中'],['ja','日本語','日'],['ru','Русский','RU']];
+const T={
+ko:{brand:'손끝으로 만나는 제주',sub:'수어로 배우고 카드로 떠나는 사계절 제주 여행',hi:'안녕! 나는 귤손이야. 같이 손으로 제주를 만나 볼래?',packs:'계절 팩',seasons:['봄','여름','가을','겨울'],pack:'팩',soon:'곧 공개',open:'12장 · 지금 열기',got:'모음',cats:['전체','바다','오름','음식·술','액티비티'],today:'오늘의 수어',is:'국제 수어',ksl:'한국 수어',kslNote:'제주 고유명사는 현지 수어인 한국 수어로 배워요.',signNote:'손 모양 그림은 수어 사전을 참고해 그리고, 농인 검토를 거쳐 넣어요.',follow:'따라 해 봤어요',done:'모았어요 · 다시 누르면 취소',story:'제주 이야기',access:'농인 이용 편의',accessTodo:'장소를 확정한 뒤 확인해서 채워요: 수어 안내, 글자 안내판, 문자 예약, 진동벨',drink:'술을 마신 날은 운전하지 마세요. 택시나 대리운전을 이용하세요.',adult:'19세 이상',book:'내 카드북',learned:'배운 수어',empty:'아직 모은 카드가 없어요. 겨울 팩에서 첫 카드를 모아 보세요.',go:'겨울 팩 열기',complete:'완성',packDone:'겨울 팩 완성! 모든 카드를 모았어요.',sample:'예시 화면이에요. 장소, 이야기, 수어는 조사와 검토 후 확정돼요.',back:'← 겨울 팩',prev:'이전 카드',next:'다음 카드',home:'홈',winter:'겨울 팩',lang:'언어',gotToast:'카드를 모았어요!',name:'귤손이',signLink:'장소 이름 수어 사진 보기 (제주여행수어)',src:'장소 이름 수어 사진은 제주특별자치도수어통역센터 사이트에서 볼 수 있어요.'},
+en:{brand:'Meet Jeju at Your Fingertips',sub:'Learn sign language and travel Jeju through the seasons with cards',hi:"Hi! I'm Gyulsoni. Shall we meet Jeju with our hands?",packs:'Season packs',seasons:['Spring','Summer','Autumn','Winter'],pack:'pack',soon:'Coming soon',open:'12 cards · Open now',got:'collected',cats:['All','Sea','Oreum','Food & drink','Activities'],today:"Today's sign",is:'International Sign',ksl:'Korean Sign Language',kslNote:"Jeju's own names are taught in Korean Sign Language, the local sign language.",signNote:'The hand-shape drawing will be added after checking a sign dictionary and review by Deaf reviewers.',follow:'I tried it',done:'Collected · tap again to undo',story:'Jeju story',access:'Deaf-friendly info',accessTodo:'To be checked once the place is set: sign guide, written signs, text booking, vibrating pager',drink:'Never drink and drive. Take a taxi or a designated driver service.',adult:'19+ only',book:'My card book',learned:'Signs learned',empty:'No cards yet. Collect your first card in the Winter pack.',go:'Open Winter pack',complete:'complete',packDone:'Winter pack complete! You collected every card.',sample:'Sample screen. Places, stories and signs will be finalised after research and review.',back:'← Winter pack',prev:'Previous',next:'Next',home:'Home',winter:'Winter',lang:'Language',gotToast:'Card collected!',name:'Gyulsoni',signLink:'See the place name in Korean Sign Language (Jeju Travel Sign)',src:'Photos of the place-name sign are on the Jeju Sign Language Interpretation Center website (Korean).'},
+zh:{brand:'指尖上的济州',sub:'用手语学习，用卡片环游四季济州',hi:'你好！我是橘子朋友Gyulsoni。一起用手认识济州吧？',packs:'季节卡包',seasons:['春','夏','秋','冬'],pack:'卡包',soon:'即将推出',open:'12张 · 立即打开',got:'已收集',cats:['全部','海洋','火山丘','美食·酒','体验'],today:'今日手语',is:'国际手语',ksl:'韩国手语',kslNote:'济州专有名词用当地的韩国手语学习。',signNote:'手形插图将参考手语词典绘制，经聋人审核后加入。',follow:'我学会了',done:'已收集 · 再点一次取消',story:'济州故事',access:'聋人友好信息',accessTodo:'确定地点后核实：手语导览、文字指示牌、短信预约、振动取餐器',drink:'饮酒后请勿驾车，请乘坐出租车或使用代驾。',adult:'仅限19岁以上',book:'我的卡册',learned:'已学手语',empty:'还没有收集卡片。去冬季卡包收集第一张吧。',go:'打开冬季卡包',complete:'已完成',packDone:'冬季卡包完成！你收集了所有卡片。',sample:'示例画面。地点、故事和手语将在调研和审核后确定。',back:'← 冬季卡包',prev:'上一张',next:'下一张',home:'首页',winter:'冬季',lang:'语言',gotToast:'收集成功！',name:'Gyulsoni',signLink:'查看地名的韩国手语照片（济州旅行手语）',src:'地名手语照片可在济州特别自治道手语翻译中心网站查看（韩语）。'},
+ja:{brand:'指先で出会う済州',sub:'手話で学び、カードで巡る四季の済州旅',hi:'こんにちは！ミカンのギュルソニだよ。手で済州に会いに行こう！',packs:'季節パック',seasons:['春','夏','秋','冬'],pack:'パック',soon:'近日公開',open:'12枚 · 今すぐ開く',got:'ゲット',cats:['すべて','海','オルム','食・お酒','アクティビティ'],today:'今日の手話',is:'国際手話',ksl:'韓国手話',kslNote:'済州の固有名詞は、現地の韓国手話で学びます。',signNote:'手の形のイラストは手話辞典を参考に描き、ろう者の確認後に入れます。',follow:'やってみた',done:'ゲット済み · もう一度押すと取り消し',story:'済州のお話',access:'ろう者向け情報',accessTodo:'場所の確定後に確認：手話案内、文字の案内板、文字での予約、振動呼び出し',drink:'飲酒後は運転しないでください。タクシーや運転代行を利用しましょう。',adult:'19歳以上',book:'マイカードブック',learned:'覚えた手話',empty:'まだカードがありません。冬パックで最初のカードを集めましょう。',go:'冬パックを開く',complete:'完成',packDone:'冬パック完成！すべてのカードを集めました。',sample:'サンプル画面です。場所・お話・手話は調査と確認の後に確定します。',back:'← 冬パック',prev:'前のカード',next:'次のカード',home:'ホーム',winter:'冬',lang:'言語',gotToast:'カードをゲット！',name:'ギュルソニ',signLink:'地名の韓国手話の写真を見る（済州旅行手話）',src:'地名の手話の写真は済州特別自治道手話通訳センターのサイトで見られます（韓国語）。'},
+ru:{brand:'Чеджу на кончиках пальцев',sub:'Изучайте жесты и путешествуйте по Чеджу в любое время года',hi:'Привет! Я мандаринка Гюльсони. Давай познакомимся с Чеджу с помощью рук!',packs:'Сезонные наборы',seasons:['Весна','Лето','Осень','Зима'],pack:'',soon:'Скоро',open:'12 карточек · Открыть',got:'собрано',cats:['Все','Море','Орым','Еда и напитки','Активности'],today:'Жест дня',is:'Международный жестовый',ksl:'Корейский жестовый язык',kslNote:'Местные названия Чеджу показаны на корейском жестовом языке.',signNote:'Рисунок жеста добавим после сверки со словарём и проверки глухими экспертами.',follow:'Я повторил(а)',done:'Собрано · нажмите ещё раз, чтобы отменить',story:'История Чеджу',access:'Для глухих',accessTodo:'Проверим после выбора места: жестовый гид, письменные указатели, бронь по SMS, вибропейджер',drink:'Не садитесь за руль после алкоголя. Вызовите такси или трезвого водителя.',adult:'Только 19+',book:'Мой альбом',learned:'Выученные жесты',empty:'Карточек пока нет. Соберите первую в зимнем наборе.',go:'Открыть зимний набор',complete:'собрано',packDone:'Зимний набор собран полностью!',sample:'Это пример. Места, истории и жесты уточним после проверки.',back:'← Зимний набор',prev:'Назад',next:'Далее',home:'Главная',winter:'Зима',lang:'Язык',gotToast:'Карточка собрана!',name:'Гюльсони',signLink:'Название места на корейском жестовом (фото)',src:'Фото жестов с названиями мест — на сайте центра сурдоперевода Чеджу (на корейском).'}};
+const CC=['','--sea-c','--oreum-c','--food-c','--act-c'];
+// [id, category 1-4, sign type, adult, place[5], title[5], story[5], word[5], Jeju Travel Sign page]
+const C=[
+['sea1',1,'is',0,['광치기해변','Gwangchigi Beach','光致岐海滩','広致岐海岸（クァンチギ）','Пляж Кванчхиги'],['용암 해안과 겨울 바다','Lava coast in winter','熔岩海岸与冬日大海','溶岩海岸と冬の海','Лавовый берег зимой'],['거인 여신 설문대할망이 흙을 날라 제주를 만들었다는 신화가 검은 용암 바위에 남아 있어요. 바위 너머로 성산일출봉이 보여요.','The black lava rocks recall the myth of Seolmundae Halmang, the giant goddess who carried earth to build Jeju. Seongsan Ilchulbong rises beyond them.','黑色熔岩礁石流传着巨人女神雪门台奶奶运土造济州的神话，远处可见城山日出峰。','黒い溶岩の岩には、巨人の女神ソルムンデハルマンが土を運んで済州を造った神話が残ります。その向こうに城山日出峰が見えます。','Чёрные лавовые скалы хранят миф о великанше Сольмундэ Хальман, создавшей Чеджу. За ними виден пик Сонсан Ильчхульбон.'],['바다','Sea','大海','海','Море'],'http://www.jejudeaf.com/travel2/21'],
+['sea2',1,'ksl',0,['우도등대','Udo Lighthouse','牛岛灯塔','牛島灯台','Маяк острова Удо'],['겨울 섬과 등대','Winter island and lighthouse','冬日小岛与灯塔','冬の島と灯台','Зимний остров и маяк'],['우도는 소가 누워 있는 모양이라 붙은 이름이에요. 섬 꼭대기 등대에서 제주 바다가 한눈에 보여요.','Udo is named for its shape, like a cow lying down. From the lighthouse on top, you see the sea all around.','牛岛因形似卧牛而得名。站在岛顶的灯塔，济州的大海尽收眼底。','牛島は牛が寝そべった形から名付けられました。島の頂の灯台から済州の海が一望できます。','Остров Удо назван так за форму лежащей коровы. С маяка на вершине видно всё море вокруг.'],['우도등대','Udo Lighthouse','牛岛灯塔','牛島灯台','Маяк Удо'],'http://www.jejudeaf.com/travel3/50'],
+['sea3',1,'ksl',0,['제주해녀박물관','Jeju Haenyeo Museum','济州海女博物馆','済州海女博物館','Музей хэнё Чеджу'],['해녀의 불턱','Haenyeo bulteok (fire shelter)','海女的取暖石屋','海女のプルトク（焚き火場）','Пультхок — очаг хэнё'],['해녀들은 물질을 마치면 돌담 쉼터 \'불턱\'에서 불을 쬐며 이야기를 나눴어요. 제주 해녀 문화는 2016년 유네스코 인류무형문화유산이 되었어요.','After diving, haenyeo warmed up by the fire in stone shelters called bulteok. Jeju haenyeo culture joined UNESCO\'s Intangible Cultural Heritage list in 2016.','海女们下海归来，会在石墙围成的取暖小屋里烤火聊天。济州海女文化于2016年列入联合国教科文组织人类非物质文化遗产。','海女たちは潜りを終えると、石垣の休み場「プルトク」で火にあたり語り合いました。済州海女文化は2016年にユネスコ無形文化遺産に登録されました。','После погружений хэнё грелись у огня в каменных укрытиях пультхок. В 2016 году культура хэнё внесена в список нематериального наследия ЮНЕСКО.'],['해녀','Haenyeo','海女','海女','Хэнё'],'http://www.jejudeaf.com/travel/50'],
+['or1',2,'is',0,['어승생오름','Eoseungsaeng Oreum','御乘生岳','御乗生岳（オスンセン）','Орым Осынсэн'],['한라산 설경','Snowy Hallasan','汉拿山雪景','漢拏山の雪景色','Заснеженная Халласан'],['한라산 자락의 짧은 오름이라, 겨울이면 눈꽃 덮인 한라산을 가까이에서 볼 수 있어요.','A short oreum on Hallasan\'s slopes where you can see snow-covered Hallasan up close in winter.','这是汉拿山脚下一座较短的火山丘，冬天可近距离欣赏白雪覆盖的汉拿山。','漢拏山のふもとにある短いオルムで、冬は雪に覆われた漢拏山を間近に見られます。','Небольшой орым на склоне Халласан, откуда зимой видно заснеженную гору совсем близко.'],['눈','Snow','雪','雪','Снег'],'http://www.jejudeaf.com/travel/86'],
+['or2',2,'is',0,['지미봉','Jimibong Peak','地尾峰','地尾峰（チミボン）','Пик Чимибон'],['새해 일출','New Year sunrise','新年日出','初日の出','Новогодний рассвет'],['새해가 되면 제주 사람들은 오름에 올라 첫 해를 맞으며 한 해를 빌어요. 지미봉 정상에서는 우도와 성산일출봉이 함께 보여요.','At New Year, Jeju people climb an oreum to greet the first sunrise. From the top of Jimibong you can see both Udo and Seongsan Ilchulbong.','新年时，济州人登上火山丘迎接第一缕阳光并许愿。在地尾峰顶可同时望见牛岛和城山日出峰。','新年、済州の人々はオルムに登って初日の出を迎え、一年を祈ります。地尾峰の頂上からは牛島と城山日出峰が見えます。','На Новый год жители Чеджу встречают первый рассвет на орыме. С вершины Чимибон видны и Удо, и пик Сонсан.'],['해','Sun','太阳','太陽','Солнце'],'http://www.jejudeaf.com/travel/89'],
+['or3',2,'ksl',0,['새별오름','Saebyeol Oreum','晓星岳','セビョルオルム','Орым Сэбёль'],['겨울 억새와 노을','Winter silver grass and sunset','冬日芒草与晚霞','冬のススキと夕焼け','Зимний мискантус и закат'],['샛별처럼 홀로 빛난다는 뜻의 이름을 가진 오름이에요. 겨울 억새 너머로 지는 노을이 아름다워요.','Its name means it shines alone like a bright star. The sunset over the winter silver grass is beautiful.','名字意为“像星星一样独自闪耀”。冬日芒草上的晚霞格外美丽。','「明けの明星のように一人輝く」という意味の名を持つオルムです。冬のススキ越しの夕焼けが美しいです。','Название означает «сияет одиноко, как звезда». Закат над зимним мискантусом прекрасен.'],['새별오름','Saebyeol Oreum','晓星岳','セビョルオルム','Орым Сэбёль'],'http://www.jejudeaf.com/travel/81'],
+['fd1',3,'is',0,['모슬포항 (하모리)','Moseulpo Port (Hamo-ri)','摹瑟浦港（下摹里）','摹瑟浦港（下摹里）','Порт Мосыльпхо (Хамо-ри)'],['겨울 방어','Winter yellowtail','冬季鰤鱼','冬のブリ','Зимний желтохвост'],['겨울 모슬포 바다에서 잡히는 방어는 찬 바람이 불수록 기름지고 맛있어져요.','Yellowtail caught off Moseulpo in winter gets richer as the cold winds blow.','冬天在摹瑟浦海域捕获的鰤鱼，天越冷越肥美。','冬の摹瑟浦（モスルポ）沖で獲れるブリは、寒くなるほど脂がのります。','Желтохвост у Мосыльпхо зимой становится жирнее с каждым холодным ветром.'],['물고기','Fish','鱼','魚','Рыба'],'http://www.jejudeaf.com/travel3/9'],
+['fd2',3,'ksl',1,['성읍민속마을 (성읍리)','Seongeup Folk Village','城邑民俗村','城邑民俗村','Фольклорная деревня Сонып'],['오메기술과 고소리술','Omegi-sul and gosori-sul','奥麦基酒与高索里酒','オメギ酒とゴソリ酒','Омеги-суль и госори-суль'],['쌀이 귀했던 제주에서는 좁쌀로 오메기술을 빚고, 이를 증류해 고소리술을 만들었어요.','In rice-poor Jeju, people brewed omegi-sul from millet and distilled it into gosori-sul.','在稻米稀缺的济州，人们用小米酿奥麦基酒，再蒸馏成高索里酒。','米が貴重だった済州では、粟でオメギ酒を造り、それを蒸留してゴソリ酒にしました。','На Чеджу, где рис был редкостью, из проса варили омеги-суль, а перегоняя его, получали госори-суль.'],['고소리술','Gosori-sul','高索里酒','ゴソリ酒','Госори-суль'],'http://www.jejudeaf.com/travel/34'],
+['fd3',3,'is',0,['서귀포감귤박물관','Seogwipo Citrus Museum','西归浦柑橘博物馆','西帰浦柑橘博物館','Музей цитрусовых Согвипхо'],['귤 이야기와 귤 맛보기','Tangerine stories and tasting','橘子故事与品尝','ミカンの話と味見','Мандарины: история и дегустация'],['귤나무는 한 그루로 자녀 대학 등록금을 낼 만큼 귀해 \'대학나무\'라고 불렸어요.','Tangerine trees were once called "university trees" because one tree could pay a child\'s tuition.','橘子树曾被称为“大学树”，因为一棵树就能供孩子上大学。','ミカンの木は一本で子どもの学費をまかなえるほど貴重で、「大学の木」と呼ばれました。','Мандариновые деревья называли «университетскими»: одно дерево оплачивало учёбу ребёнка.'],['귤','Tangerine','橘子','ミカン','Мандарин'],'http://www.jejudeaf.com/travel2/84'],
+['ac1',4,'is',0,['이호테우해수욕장','Iho Tewoo Beach','梨湖木筏海水浴场','梨湖テウ海水浴場','Пляж Ихо Тхеу'],['해안 러닝','Coastal run','海岸跑步','海岸ランニング','Пробежка по берегу'],['통나무 뗏목 \'테우\'로 고기를 잡던 바다예요. 말 모양 등대 두 개를 바라보며 해안을 달려요.','Fishermen once fished here from log rafts called tewoo. Run along the shore toward the two horse-shaped lighthouses.','这里曾是渔民乘木筏捕鱼的大海。沿着海岸，朝两座马形灯塔奔跑吧。','かつて丸太のいかだ「テウ」で漁をした海です。馬の形の灯台二つを眺めながら海岸を走ります。','Здесь рыбачили на бревенчатых плотах тхеу. Бегите вдоль берега к двум маякам в форме лошадей.'],['달리다','Run','跑','走る','Бежать'],'http://www.jejudeaf.com/travel2/29'],
+['ac2',4,'ksl',0,['올레 7코스 돔베낭길','Olle Trail 7, Dombenang-gil','偶来小路7号线','オルレ7コース','Олле, маршрут 7'],['올레길 걷기·러닝','Walk or run the Olle Trail','偶来小路徒步·跑步','オルレ歩き・ランニング','Прогулка и бег по Олле'],['\'올레\'는 큰길에서 집까지 이어지는 좁은 골목을 뜻하는 제주어예요. 7코스는 바다 절벽을 따라 걷는 길이에요.','"Olle" is Jeju dialect for the narrow lane from the main road to a house. Route 7 follows the seaside cliffs.','“偶来”在济州方言中指从大路通往家门的小巷。7号线沿着海边悬崖延伸。','「オルレ」は大通りから家へ続く細い路地を意味する済州の言葉です。7コースは海の断崖沿いの道です。','«Олле» на диалекте Чеджу — узкая тропинка от дороги к дому. Маршрут 7 идёт вдоль морских скал.'],['올레','Olle','偶来 (Olle)','オルレ','Олле'],'http://www.jejudeaf.com/travel2/65'],
+['ac3',4,'is',0,['가시리','Gasi-ri Village','加时里','加時里（カシリ）','Деревня Каси-ри'],['갑마장길 트레킹·승마','Gammajang trail and horse riding','甲马场路徒步·骑马','甲馬場道トレッキング・乗馬','Тропа Капмачжан и верховая езда'],['조선 시대에 나라에 바칠 가장 좋은 말을 기르던 마을이에요. 제주 조랑말이 사는 넓은 들판을 걸어요.','In the Joseon era, this village raised the finest horses for the royal court. Walk the open fields where Jeju ponies live.','朝鲜时代这里饲养进贡朝廷的上等马。漫步济州矮种马生活的辽阔原野吧。','朝鮮時代に朝廷へ献上する最高の馬を育てた村です。済州ポニーが暮らす広い野原を歩きます。','В эпоху Чосон здесь растили лучших лошадей для двора. Прогуляйтесь по полям, где живут чеджуские пони.'],['말','Horse','马','馬','Лошадь'],'http://www.jejudeaf.com/travel/28']
+];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get('sk-lang','ko');if(!T[lang])lang='ko';
+let got=new Set(store.get('sk-got',[]));
+let cat=0;
+const LI=()=>LANGS.findIndex(l=>l[0]===lang);
+const t=k=>T[lang][k];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const view=$('view');
+
+// 귤손이 character
+function gg(o={}){
+  const up=o.up,scarf=o.scarf!==false;
+  const hand=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse cx="0" cy="0" rx="17" ry="15" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/>${[-11,-4,3,10].map(f=>`<rect x="${f-3.5}" y="-31" width="8" height="20" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/>`).join('')}<ellipse cx="-17" cy="-2" rx="6" ry="9" fill="#fff" stroke="#2b2b2b" stroke-width="2.5" transform="rotate(-30 -17 -2)"/></g>`;
+  return `<svg class="gg" viewBox="0 0 200 220" role="img" aria-label="${esc(t('name'))}">
+  <ellipse cx="100" cy="208" rx="58" ry="9" fill="#000" opacity=".18"/>
+  <path d="M74 186 l-4 18 h14z M126 186 l4 18 h-14z" fill="#c46a0a"/>
+  <defs><radialGradient id="gb" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ef7d0f"/></radialGradient></defs>
+  <circle cx="100" cy="122" r="70" fill="url(#gb)"/>
+  <path d="M42 140 a70 70 0 0 0 116 0 a76 60 0 0 1 -116 0z" fill="#d96a06" opacity=".35"/>
+  ${[[70,90],[132,98],[118,160],[78,165],[150,135],[52,120]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.2" fill="#c86208" opacity=".5"/>`).join('')}
+  <path d="M100 54 q-4 -10 2 -18" stroke="#6b4a1f" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M102 44 q26 -22 48 -6 q-24 18 -48 6z" fill="#4f9a3a"/><path d="M100 46 q-22 -20 -42 -4 q20 16 42 4z" fill="#3f8f3a"/>
+  <path d="M68 100 q10 -8 20 -2 M112 98 q10 -6 20 2" stroke="#3a2412" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="80" cy="118" rx="9" ry="11" fill="#fff"/><ellipse cx="122" cy="118" rx="9" ry="11" fill="#fff"/>
+  <circle cx="82" cy="120" r="5.5" fill="#1d1d1d"/><circle cx="124" cy="120" r="5.5" fill="#1d1d1d"/>
+  <circle cx="84" cy="117" r="1.8" fill="#fff"/><circle cx="126" cy="117" r="1.8" fill="#fff"/>
+  <ellipse cx="66" cy="138" rx="9" ry="6" fill="#ff7a6b" opacity=".55"/><ellipse cx="136" cy="138" rx="9" ry="6" fill="#ff7a6b" opacity=".55"/>
+  <path d="M90 140 q11 12 22 0" stroke="#3a2412" stroke-width="4" fill="#b8321f" stroke-linecap="round"/>
+  ${scarf?`<path d="M40 156 q60 26 120 0 l2 16 q-62 26 -124 0z" fill="#d9472b"/><path d="M138 168 l8 34 l14 -4 l-8 -32z" fill="#b83a22"/><path d="M48 160 q52 20 104 0" stroke="#fff" stroke-width="3" stroke-dasharray="6 6" fill="none" opacity=".7"/>`:''}
+  ${up?hand(26,92,-18)+hand(174,92,18):hand(28,150,-30)+hand(172,150,30)}
+  </svg>`;
+}
+function catIcon(c){
+  const s={1:'<path d="M0 30 q15 -14 30 0 t30 0 t30 0" stroke="#fff" stroke-width="5" fill="none"/><path d="M0 46 q15 -14 30 0 t30 0 t30 0" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/>',2:'<path d="M5 52 q40 -50 80 0z" fill="#fff" opacity=".9"/><path d="M30 26 q15 -14 30 0 q-15 6 -30 0z" fill="#fff"/>',3:'<path d="M12 30 h66 q-4 26 -33 26 q-29 0 -33 -26z" fill="#fff"/><path d="M30 22 q4 -10 0 -16 M45 22 q4 -10 0 -16 M60 22 q4 -10 0 -16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',4:'<circle cx="45" cy="34" r="20" fill="#fff"/><path d="M45 14 q10 -10 22 -4 q-10 10 -22 4z" fill="#fff"/>'};
+  return `<svg viewBox="0 0 90 60" aria-hidden="true">${s[c]}</svg>`;
+}
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)}
+function save(){store.set('sk-got',[...got])}
+
+function home(){
+  const n=got.size;
+  view.innerHTML=`<section class="hero"><h1>${esc(t('brand'))}</h1><p>${esc(t('sub'))}</p>
+  <div class="stage">${gg({up:true})}<div class="bubble">${esc(t('hi'))}</div></div></section>
+  <div class="sec"><h2>${esc(t('packs'))}</h2></div>
+  <div class="packs">
+  <button class="pack win" id="openWinter"><div><h3>${esc(t('seasons')[3])} ${esc(t('pack'))}</h3><small>${esc(t('open'))}</small></div><div><small>${n}/12 ${esc(t('got'))}</small><div class="bar"><i style="width:${n/12*100}%"></i></div></div></button>
+  ${[0,1,2].map(i=>`<button class="pack" disabled><div><h3>${esc(t('seasons')[i])} ${esc(t('pack'))}</h3></div><small>${esc(t('soon'))}</small></button>`).join('')}
+  </div><p class="note">${esc(t('sample'))}</p>`;
+  $('openWinter').onclick=()=>{location.hash='winter'};
+}
+function list(){
+  const items=C.filter(c=>!cat||c[1]===cat);
+  view.innerHTML=`<div class="sec"><h2>${esc(t('seasons')[3])} ${esc(t('pack'))}</h2><span>${got.size}/12 ${esc(t('got'))}</span></div>
+  <div class="tabs" role="toolbar">${t('cats').map((c,i)=>`<button data-c="${i}" aria-pressed="${i===cat}">${esc(c)}</button>`).join('')}</div>
+  <div class="grid">${items.map(c=>`<button class="tile" data-id="${c[0]}"><div class="top" style="background:var(${CC[c[1]]})">${catIcon(c[1])}</div>${got.has(c[0])?`<span class="stamp">✓</span>`:''}<div class="b"><small class="pl">${esc(c[4][LI()])}</small><h3>${esc(c[5][LI()])}</h3><span class="chip ${c[2]}">${esc(c[7][LI()])}</span></div></button>`).join('')}</div>
+  <p class="note">${esc(t('sample'))}</p>`;
+  view.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{cat=+b.dataset.c;list()});
+  view.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{location.hash='c-'+b.dataset.id});
+}
+function detail(id){
+  const i=C.findIndex(c=>c[0]===id);if(i<0){location.hash='winter';return}
+  const c=C[i],L=LI(),has=got.has(id);
+  view.innerHTML=`<button class="back" id="back">${esc(t('back'))}</button>
+  <section class="d-top" style="background:var(${CC[c[1]]})"><div class="cat">${esc(t('seasons')[3])} · ${esc(t('cats')[c[1]])}${c[3]?' · '+esc(t('adult')):''}</div><h1>${esc(c[5][L])}</h1><div class="place">${esc(c[4][L])}</div>
+  <div class="signbox">${gg({up:true})}<div class="word"><small>${esc(t('today'))}</small><strong>${esc(c[7][L])}</strong><span class="chip ${c[2]}">${esc(t(c[2]))}</span></div></div></section>
+  <div class="block"><a class="ext" href="${esc(c[8])}" target="_blank" rel="noopener">${esc(t('signLink'))} ↗</a><p class="note" style="margin:8px 0 0">${esc(t('src'))} ${esc(t('signNote'))}${c[2]==='ksl'?' '+esc(t('kslNote')):''}</p></div>
+  <div class="block"><h2>${esc(t('story'))}</h2><p>${esc(c[6][L])}</p>${c[3]?`<div class="warn">${esc(t('drink'))}</div>`:''}</div>
+  <div class="block"><h2>${esc(t('access'))}</h2><p>${esc(t('accessTodo'))}</p></div>
+  <button class="follow ${has?'done':''}" id="follow">${esc(has?t('done'):t('follow'))}</button>
+  <div class="pn"><button id="prev">${esc(t('prev'))}</button><button id="next">${esc(t('next'))}</button></div>
+  <p class="note">${esc(t('sample'))}</p>`;
+  $('back').onclick=()=>{location.hash='winter'};
+  $('prev').onclick=()=>{location.hash='c-'+C[(i+C.length-1)%C.length][0]};
+  $('next').onclick=()=>{location.hash='c-'+C[(i+1)%C.length][0]};
+  $('follow').onclick=()=>{if(got.has(id))got.delete(id);else{got.add(id);toast(got.size===12?t('packDone'):t('gotToast'))}save();detail(id)};
+}
+function book(){
+  const L=LI(),mine=C.filter(c=>got.has(c[0]));
+  view.innerHTML=`<div class="sec"><h2>${esc(t('book'))}</h2><span>${got.size}/12 ${esc(t('got'))}</span></div>
+  ${got.size===12?`<div class="empty"><b>${esc(t('packDone'))}</b></div>`:''}
+  <div class="badges">${[1,2,3,4].map(k=>{const n=C.filter(c=>c[1]===k&&got.has(c[0])).length;return `<div class="badge ${n===3?'full':''}"><b>${esc(t('cats')[k])}</b>${n}/3 ${n===3?esc(t('complete')):''}</div>`}).join('')}</div>
+  ${mine.length?`<div class="sec"><h2>${esc(t('learned'))}</h2></div><div class="words">${mine.map(c=>`<span>${esc(c[7][L])}</span>`).join('')}</div>
+  <div class="grid">${mine.map(c=>`<button class="tile" data-id="${c[0]}"><div class="top" style="background:var(${CC[c[1]]})">${catIcon(c[1])}</div><div class="b"><small class="pl">${esc(c[4][L])}</small><h3>${esc(c[5][L])}</h3></div></button>`).join('')}</div>`
+  :`<div class="empty">${gg({scarf:true})}<p>${esc(t('empty'))}</p><button class="follow" id="goW">${esc(t('go'))}</button></div>`}`;
+  view.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{location.hash='c-'+b.dataset.id});
+  const g=$('goW');if(g)g.onclick=()=>{location.hash='winter'};
+  const s=view.querySelector('.empty svg');if(s)s.style.cssText='width:140px;display:block;margin:0 auto';
+}
+function chrome(r){
+  document.documentElement.lang=lang;document.title=t('brand');
+  $('brand').textContent=t('brand');$('langCur').textContent=LANGS[LI()][2];$('langBtn').setAttribute('aria-label',t('lang'));
+  $('langMenu').innerHTML=LANGS.map(l=>`<button role="menuitemradio" aria-checked="${l[0]===lang}" data-l="${l[0]}">${l[1]}</button>`).join('');
+  $('langMenu').querySelectorAll('button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('sk-lang',lang);closeMenu();route()});
+  const cur=r==='winter'||r.startsWith('c-')?'winter':r==='book'?'book':'home';
+  $('nav').innerHTML=[['home',t('home')],['winter',t('winter')],['book',t('book')]].map(n=>`<a href="#${n[0]}" ${n[0]===cur?'aria-current="page"':''}>${esc(n[1])}</a>`).join('');
+}
+function closeMenu(){$('langMenu').classList.remove('on');$('langBtn').setAttribute('aria-expanded','false')}
+$('langBtn').onclick=e=>{e.stopPropagation();const m=$('langMenu');const on=m.classList.toggle('on');$('langBtn').setAttribute('aria-expanded',String(on))};
+document.addEventListener('click',e=>{if(!e.target.closest('.lang'))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+function route(){
+  const r=location.hash.slice(1);
+  chrome(r);
+  if(r==='winter')list();else if(r==='book')book();else if(r.startsWith('c-'))detail(r.slice(2));else home();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
