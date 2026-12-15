@@ -99,20 +99,17 @@
     if (kind === 'one') return; // 새 질문의 기본값이 객관식
     const lb = inCard(card, '질문 유형').find((e) => e.getAttribute('role') === 'listbox');
     if (!lb) throw new Error('질문 유형 선택칸을 찾지 못했어요.');
-    // 다른 질문의 닫힌 메뉴가 같이 잡히지 않게, 방금 연 목록(질문 유형 칸에서 가장 가까운 것)을 골라요.
-    const selectedText = () => (lb.innerText || '').trim();
+    // 메뉴 항목은 화면에 여러 벌 숨어 있어요. 이 질문 칸 안에서 보이는(열린) 항목만 골라요.
+    const options = () => [...card.querySelectorAll('[role=option]')]
+      .filter((o) => o.getAttribute('data-value') === TYPE_VALUE[kind]);
+    const isChosen = () => options().some((o) => o.getAttribute('aria-selected') === 'true');
     for (let attempt = 0; attempt < 3; attempt++) {
       click(lb);
-      await sleep(400);
-      const lr = lb.getBoundingClientRect();
-      const opt = [...document.querySelectorAll('[role=option]')]
-        .filter((o) => visible(o) && o.getAttribute('data-value') === TYPE_VALUE[kind])
-        .sort((a, b) => Math.abs(a.getBoundingClientRect().top - lr.top) - Math.abs(b.getBoundingClientRect().top - lr.top))[0];
+      const opt = await waitFor(() => options().find(visible), 2000);
       if (!opt) throw new Error('질문 유형 목록을 찾지 못했어요.');
       click(opt);
-      await sleep(600);
-      const want = { many: '체크박스', text: '장문형' }[kind];
-      if (selectedText().includes(want)) return;
+      await sleep(700);
+      if (isChosen()) return;
     }
     throw new Error('질문 유형을 바꾸지 못했어요.');
   }
