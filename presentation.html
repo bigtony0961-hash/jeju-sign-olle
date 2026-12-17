@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>손끝으로 만나는 제주 — 발표자료</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--or:#F28C1B;--sea:#0E4A6B;--leaf:#2E7D32;--cream:#FFF8EE;--ink:#1B2329;--sub:#5B6670;--bd:#E6DAC4}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#10222d;overflow:hidden;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;background:var(--cream);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.slide{position:absolute;inset:0;padding:56px 72px 64px;display:none;flex-direction:column}
+.slide.on{display:flex;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.slide.on{animation:none}}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.25}
+h2{font-size:46px;color:var(--sea);margin-bottom:6px}
+.kick{font-size:20px;font-weight:700;color:#B85C00;margin-bottom:4px;letter-spacing:.02em}
+.lead{font-size:24px;color:var(--ink);margin:6px 0 22px;line-height:1.55}
+.note{font-size:17px;color:var(--sub);margin-top:auto;padding-top:10px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1.5px solid var(--bd);border-radius:20px;padding:22px 24px;box-shadow:0 8px 24px -10px rgba(27,35,41,.2)}
+.card h3{font-size:28px;color:var(--ink);margin-bottom:8px}
+.card p,.card li{font-size:21px;line-height:1.5}
+.card ul{padding-left:22px}
+.big{font-family:Jua,sans-serif;font-size:64px;color:var(--sea);line-height:1}
+.pill{display:inline-block;border-radius:999px;padding:4px 16px;font-size:18px;font-weight:700;background:var(--or);color:var(--ink)}
+.pill.s{background:var(--sea);color:#fff}.pill.g{background:var(--leaf);color:#fff}
+.cover{background:linear-gradient(135deg,#0E4A6B,#115377 60%,#0B3A55);color:#fff;justify-content:center}
+.cover h1{font-size:84px;margin:8px 0 14px}
+.cover p{font-size:28px;line-height:1.6;max-width:760px}
+.cover .meta{margin-top:34px;font-size:20px;opacity:.9}
+.cover svg{position:absolute;right:90px;top:140px;width:300px}
+.shot{border:1.5px solid var(--bd);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 28px -10px rgba(27,35,41,.35)}
+.shot img{display:block;width:100%}
+.shot figcaption{font-size:16px;color:var(--sub);padding:6px 12px;border-top:1.5px solid var(--bd)}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:16px;overflow:hidden;font-size:19px}
+th,td{padding:10px 14px;border-bottom:1.5px solid var(--bd);text-align:left;vertical-align:top;line-height:1.4}
+th{background:var(--sea);color:#fff;font-weight:700}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.flow .b{background:#fff;border:2px solid var(--sea);border-radius:14px;padding:12px 18px;font-size:21px;font-weight:700;color:var(--sea)}
+.flow .b.m{background:var(--or);border-color:#C86F0A;color:var(--ink)}
+.flow .ar{font-size:26px;color:var(--sub)}
+.sw{display:flex;gap:14px;margin:12px 0}.sw div{flex:1;border-radius:16px;padding:18px 14px;font-weight:700;font-size:19px;line-height:1.4}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tl .card{border-top:8px solid var(--or)}
+.bars .row{display:flex;align-items:center;gap:14px;margin:9px 0;font-size:21px}
+.bars .row span:first-child{width:300px}
+.bars .bar{flex:1;height:22px;background:#EFE5D2;border-radius:99px;overflow:hidden}
+.bars .bar i{display:block;height:100%;background:var(--leaf);border-radius:99px}
+.bars b{width:64px;text-align:right;font-size:22px}
+#hud{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:8px 18px;color:#cfe3ee;font-size:14px;z-index:5;pointer-events:none}
+#prog{position:fixed;left:0;top:0;height:4px;background:var(--or);z-index:6;transition:width .3s}
+button.nv{pointer-events:auto;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:99px;min-width:44px;min-height:44px;font-size:18px;cursor:pointer}
+button.nv:focus-visible{outline:3px solid var(--or)}
+a{color:var(--sea)}
+@media print{html,body{overflow:visible;background:#fff}#stage{position:static;transform:none!important;box-shadow:none;height:auto}.slide{display:flex!important;position:relative;height:720px;page-break-after:always;animation:none}#hud,#prog{display:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="stage">
+
+<!-- 1 표지 -->
+<section class="slide cover" aria-label="표지">
+  <svg viewBox="0 0 96 106" aria-hidden="true"><ellipse cx="48" cy="100" rx="30" ry="5" fill="#0B3A55"/><path d="M48 24C44 12 52 6 66 8C64 20 56 26 48 24Z" fill="#3F8F3A"/><path d="M46 24C40 14 30 12 24 16C28 26 38 28 46 24Z" fill="#2E7D32"/><circle cx="48" cy="58" r="38" fill="#F28C1B"/><circle cx="32" cy="64" r="6" fill="#F8B070" opacity=".8"/><circle cx="64" cy="64" r="6" fill="#F8B070" opacity=".8"/><circle cx="38" cy="54" r="4" fill="#1B2329"/><circle cx="58" cy="54" r="4" fill="#1B2329"/><path d="M40 66Q48 74 56 66" stroke="#1B2329" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 82Q48 92 68 82L66 90Q48 98 30 90Z" fill="#D9482B"/><circle cx="82" cy="34" r="10" fill="#fff" stroke="#1B2329" stroke-width="2"/></svg>
+  <div class="kick" style="color:#FFC27A">제주 개인 프로젝트 · 최종 발표</div>
+  <h1>손끝으로 만나는 제주</h1>
+  <p>귤손이와 올레길을 걷고, 수어를 한 가지씩 배우고,<br>걸은 길의 사진으로 나만의 제주 지도를 채우는 웹사이트</p>
+  <div class="meta">제주 콘텐츠 AI 부트캠프 · 2026년 12월 21일</div>
+</section>
+
+<!-- 2 한눈에 -->
+<section class="slide" aria-label="한눈에 보기">
+  <div class="kick">ONE PAGE</div><h2>한눈에 보기</h2>
+  <p class="lead">제주 올레길 24구역을 <b>사진으로 채우는 나의 올레 수첩</b>이에요. 설치 없이 링크·QR로 열려요.</p>
+  <div class="grid g3">
+    <div class="card"><span class="pill">1</span><h3 style="margin-top:10px">올레 지도·코스 상세</h3><p>24구역 지도에서 코스를 고르고 대표 명소와 제주 이야기를 봐요.</p></div>
+    <div class="card"><span class="pill s">2</span><h3 style="margin-top:10px">오늘의 수어</h3><p>귤손이가 1·2·3단계 그림과 글로 수어를 알려 줘요.</p></div>
+    <div class="card"><span class="pill g">3</span><h3 style="margin-top:10px">사진으로 채우는 수첩</h3><p>걸은 코스의 사진을 올리면 지도의 그 칸이 내 사진으로 채워져요.</p></div>
+  </div>
+  <p class="note">대상: 농인·난청인, 수어를 모르는 청인, 외국인 여행자 · 언어 6개 (한·영·중·일·러·프)</p>
+</section>
+
+<!-- 3 문제 -->
+<section class="slide" aria-label="문제 정의">
+  <div class="kick">PROBLEM</div><h2>왜 만들었나요?</h2>
+  <p class="lead">올레길은 걷기만 해도 좋지만, 무엇을 보고 즐길지 알려 주는 안내는 부족해요.</p>
+  <div class="grid g3">
+    <div class="card"><div class="big">44%</div><h3>코스마다 뭘 볼지 몰라요</h3><p>가장 불편한 점 1위</p></div>
+    <div class="card"><div class="big">46%</div><h3>제주 이야기를 알고 싶어요</h3><p>코스에서 가장 도움이 될 정보 1위</p></div>
+    <div class="card"><div class="big">50%</div><h3>소리로만 나오는 안내가 불편해요</h3><p>농인·난청인 응답자 중</p></div>
+  </div>
+  <p class="note">※ 설문 숫자는 AI로 만든 가상의 응답 50건에서 나온 값이에요. 실제 이용자 조사 결과가 아니에요.</p>
+</section>
+
+<!-- 4 타깃 -->
+<section class="slide" aria-label="타깃과 페르소나">
+  <div class="kick">TARGET</div><h2>누구를 위한 서비스인가요?</h2>
+  <p class="lead">응답자 구성에서 가장 큰 그룹인 <b>수어를 거의 모르는 청인(42%)</b>을 핵심 사용자로 잡았어요.</p>
+  <div class="grid g4">
+    <div class="card" style="border-top:8px solid var(--or)"><h3>준호 ★</h3><p>수어를 거의 모르는 청인. 걷기 말고도 즐길 거리, 따라 하기 쉬운 수어가 필요해요.</p></div>
+    <div class="card"><h3>민지</h3><p>농인. 소리 없이 보는 정보와 이용 편의가 필요해요.</p></div>
+    <div class="card"><h3>Anna</h3><p>러시아 관광객. 자기 언어로 된 정보와 국제 수어가 필요해요.</p></div>
+    <div class="card"><h3>통역사·교육자</h3><p>수어 그림이 맞는지 검수하고 수업에 쓰고 싶어요.</p></div>
+  </div>
+  <p class="note">응답자: 수어 거의 모르는 청인 42% · 농인·난청인 32% · 통역사·교육자 18% · 조금 아는 청인 8% (가상 응답)</p>
+</section>
+
+<!-- 5 설문 -->
+<section class="slide" aria-label="설문 결과">
+  <div class="kick">SURVEY</div><h2>이용자 설문, 이렇게 반영했어요</h2>
+  <div class="bars" style="margin-top:6px">
+    <div class="row"><span>웹페이지 방식 선호</span><div class="bar"><i style="width:82%"></i></div><b>82%</b></div>
+    <div class="row"><span>사진 지도 사용 의향</span><div class="bar"><i style="width:76%"></i></div><b>76%</b></div>
+    <div class="row"><span>수어는 그림+글 설명(단계 그림 포함)</span><div class="bar"><i style="width:74%"></i></div><b>74%</b></div>
+    <div class="row"><span>가장 큰 불편: 뭘 볼지 모름</span><div class="bar"><i style="width:44%"></i></div><b>44%</b></div>
+    <div class="row"><span>걱정: 사진이 휴대폰에만 저장</span><div class="bar"><i style="width:58%"></i></div><b>58%</b></div>
+  </div>
+  <p class="lead" style="font-size:21px;margin-top:18px">구글 폼 10문항 → 크롬 확장프로그램으로 자동 입력 → 엑셀 정리 → 웹 리포트(그래프·인사이트 5가지·docx/xlsx 내보내기)</p>
+  <p class="note">※ AI가 만든 가상 응답 50건 기준이며 실제 조사 결과가 아니에요.</p>
+</section>
+
+<!-- 6 인사이트 -->
+<section class="slide" aria-label="인사이트 5가지">
+  <div class="kick">INSIGHTS</div><h2>설문에서 나온 5가지 결론</h2>
+  <table style="margin-top:12px">
+    <tr><th style="width:46px">#</th><th>결론</th><th>서비스에 반영한 곳</th></tr>
+    <tr><td>1</td><td>앱보다 링크·QR 웹 (웹 82%, 앱 14%)</td><td>모바일·PC 모두 되는 웹사이트</td></tr>
+    <tr><td>2</td><td>수어는 단계 그림+글 설명 먼저, 영상은 나중에</td><td>오늘의 수어 3단계 화면</td></tr>
+    <tr><td>3</td><td>코스 상세는 제주 이야기·대표 명소를 위에</td><td>코스 상세 구성</td></tr>
+    <tr><td>4</td><td>사진 지도는 핵심, 저장 위치는 크게 안내</td><td>"사진은 이 휴대폰에만 저장" 문구</td></tr>
+    <tr><td>5</td><td>글·그림 안내와 영어부터 다국어</td><td>소리 없는 안내, 언어 선택 6개</td></tr>
+  </table>
+</section>
+
+<!-- 7 콘셉트 -->
+<section class="slide" aria-label="콘셉트">
+  <div class="kick">CONCEPT</div><h2>귤손이와 함께 채우는 나의 올레 수첩</h2>
+  <p class="lead" style="margin-bottom:12px">귤 모양 친구 <b>귤손이</b>(하얀 장갑 손)가 옆에서 같이 걸어요. 말투는 짧고 다정한 해요체예요.</p>
+  <div class="sw">
+    <div style="background:#F28C1B;color:#1B2329">귤 주황<br>#F28C1B<br>버튼·강조 (잉크색 글자)</div>
+    <div style="background:#0E4A6B;color:#fff">바다 남색<br>#0E4A6B<br>메뉴·제목</div>
+    <div style="background:#2E7D32;color:#fff">잎 초록<br>#2E7D32<br>진행·완료</div>
+    <div style="background:#FFF8EE;color:#1B2329;border:2px solid #E6DAC4">크림<br>#FFF8EE<br>배경</div>
+  </div>
+  <div class="grid g2"><div class="card"><h3>말투 예시</h3><p>"오늘 걷는 코스를 골라 주세요."<br>"아직 비어 있어요. 첫 칸을 채워 볼까요?"</p></div>
+  <div class="card"><h3>수어 원칙</h3><p>일반 단어는 국제 수어, 제주 고유명사는 한국 수어. 확인 전 그림은 "검토 중"으로 표시해요.</p></div></div>
+</section>
+
+<!-- 8 기능 -->
+<section class="slide" aria-label="핵심 기능">
+  <div class="kick">FEATURES</div><h2>기능 10가지, 꼭 필요한 4가지</h2>
+  <div class="grid g4" style="margin:12px 0 18px">
+    <div class="card" style="border-top:8px solid var(--or)"><h3>올레 지도</h3><p>24구역 지도, 칸을 누르면 코스 정보</p></div>
+    <div class="card" style="border-top:8px solid var(--or)"><h3>코스 상세</h3><p>대표 명소, 제주 이야기, 연결 코스</p></div>
+    <div class="card" style="border-top:8px solid var(--or)"><h3>오늘의 수어</h3><p>귤손이 1·2·3단계 그림과 글</p></div>
+    <div class="card" style="border-top:8px solid var(--or)"><h3>사진 등록</h3><p>사진+한 줄 메모, 지도 칸 채우기</p></div>
+  </div>
+  <p class="lead" style="font-size:21px">그 밖의 기능: 내 올레 수첩(진행 막대) · 언어 선택 · 예시 사진 체험 · 코스 번호로 바로 가기 · 농인 이용 편의 · 완성 메시지</p>
+</section>
+
+<!-- 9 흐름 -->
+<section class="slide" aria-label="메뉴 구조와 사용 흐름">
+  <div class="kick">FLOW</div><h2>메뉴 구조와 사용 흐름</h2>
+  <p class="lead" style="margin-bottom:10px">위쪽 메뉴 3개로 어디서든 돌아올 수 있어요 (웹사이트 형태)</p>
+  <div class="flow"><div class="b m">올레 지도</div><div class="b m">코스 목록</div><div class="b m">내 올레 수첩</div></div>
+  <p class="lead" style="margin-bottom:10px">처음 쓰는 사람의 길</p>
+  <div class="flow"><div class="b">링크·QR로 열기</div><span class="ar">→</span><div class="b">코스 고르기</div><span class="ar">→</span><div class="b">명소·수어 보기</div><span class="ar">→</span><div class="b">사진 등록</div><span class="ar">→</span><div class="b">칸이 채워짐</div><span class="ar">→</span><div class="b">24구역 완성</div></div>
+  <p class="note">화면 5개: 홈(올레 지도) · 코스 상세 · 오늘의 수어 · 사진 등록 · 내 올레 수첩 (+ 코스 목록)</p>
+</section>
+
+<!-- 10 PC 화면 -->
+<section class="slide" aria-label="컴퓨터 화면">
+  <div class="kick">SCREENS · PC</div><h2>컴퓨터 화면</h2>
+  <div class="grid g2" style="margin-top:10px">
+    <figure class="shot"><img src="images/pc-home.png" alt="홈 화면: 올레 24구역 지도와 내 올레 수첩 카드"><figcaption>홈 — 24구역 지도, 수첩 진행 (예시 사진으로 채운 모습)</figcaption></figure>
+    <figure class="shot"><img src="images/pc-course.png" alt="코스 상세 화면: 7코스 대표 명소와 버튼"><figcaption>코스 상세 — 대표 명소, 수어·사진 버튼</figcaption></figure>
+  </div>
+  <p class="note">캡처는 화면 v3 기준이에요. 최신 v4는 아래 링크에서 확인할 수 있어요.</p>
+</section>
+
+<!-- 11 휴대폰 -->
+<section class="slide" aria-label="휴대폰 화면">
+  <div class="kick">SCREENS · PHONE</div><h2>휴대폰 화면</h2>
+  <div style="display:flex;gap:40px;align-items:flex-start;margin-top:6px">
+    <figure class="shot" style="width:215px"><img src="images/m-home.png" alt="휴대폰 홈 화면"><figcaption>홈 — 수첩 카드가 지도 위로</figcaption></figure>
+    <figure class="shot" style="width:215px"><img src="images/m-passport.png" alt="휴대폰 내 올레 수첩 화면"><figcaption>내 올레 수첩 — 채운 칸은 사진으로</figcaption></figure>
+    <div class="card" style="flex:1"><h3>휴대폰에서 달라진 점</h3><ul><li>수첩 카드를 지도 위로 올려 바로 보이게</li><li>메뉴는 위쪽 두 줄, 누르는 곳 44px 이상</li><li>지도 글자는 휴대폰에서도 읽히게 키움</li></ul></div>
+  </div>
+</section>
+
+<!-- 12 개선 -->
+<section class="slide" aria-label="UX UI 개선 과정">
+  <div class="kick">DESIGN PROCESS</div><h2>화면 v1에서 v4까지</h2>
+  <div class="tl" style="margin-top:14px">
+    <div class="card"><span class="pill">v1</span><h3 style="margin-top:8px">첫 제작</h3><p>화면 목록·콘셉트·스토리로 웹사이트 완성</p></div>
+    <div class="card"><span class="pill">v2</span><h3 style="margin-top:8px">UX 점검</h3><p>코스 번호로 바로 가기, 경로 표시, 사진 등록 뒤 다음 단계 안내</p></div>
+    <div class="card"><span class="pill">v3</span><h3 style="margin-top:8px">UI 점검</h3><p>글자 14px 이상, 터치 44px 이상, 색 대비 4.5 이상, 버튼 상태</p></div>
+    <div class="card"><span class="pill">v4</span><h3 style="margin-top:8px">세련되게</h3><p>부드러운 그림자·그라데이션, 말풍선 인사, 지도 글자 키움, 6개 언어</p></div>
+  </div>
+  <p class="note">모든 점검은 실제 화면에서 측정했어요(작은 글자 0개, 누르기 작은 곳 0개, 가로 넘침 0개).</p>
+</section>
+
+<!-- 13 Figma -->
+<section class="slide" aria-label="Figma 시안">
+  <div class="kick">FIGMA</div><h2>Figma로 다듬은 시안</h2>
+  <p class="lead">Figma에서 색을 변수로 만들고(귤 주황·바다 남색·잎 초록·크림 등) 홈(PC)·코스 상세(PC)·홈(휴대폰) 3개 화면을 편집 가능한 레이어로 그렸어요.</p>
+  <div class="grid g2"><div class="card"><h3>시안에서 찾은 것</h3><ul><li>휴대폰 지도 글자가 작아요 → 섬 번호·한라산 글자를 키움</li><li>수첩 카드를 지도보다 먼저 보여 주는 편이 좋아요</li></ul></div>
+  <div class="card"><h3>코드에 반영</h3><p>시안의 수정 사항을 <b>index.html</b>에 옮겨 v4로 저장했어요.</p></div></div>
+</section>
+
+<!-- 14 언어 -->
+<section class="slide" aria-label="다국어">
+  <div class="kick">LANGUAGES</div><h2>언어 6개</h2>
+  <p class="lead">위쪽 목록에서 고르면 글과 안내가 바뀌어요. 수어는 언어와 상관없이 그림으로 전해요.</p>
+  <div class="flow" style="gap:16px">
+    <div class="b">한국어</div><div class="b">English</div><div class="b">中文</div><div class="b">日本語</div><div class="b">Русский</div><div class="b">Français</div>
+  </div>
+  <p class="note">중·일·러·프 문구는 AI가 만든 초안이라 원어민 검수 전이에요. 코스 구간 이름은 영문 표기를 함께 써요.</p>
+</section>
+
+<!-- 15 접근성 -->
+<section class="slide" aria-label="접근성과 수어 원칙">
+  <div class="kick">ACCESSIBILITY</div><h2>접근성과 수어 원칙</h2>
+  <div class="grid g2" style="margin-top:10px">
+    <div class="card"><h3>화면</h3><ul><li>소리 없이 글·그림으로 이해</li><li>글자 14px 이상, 터치 44px 이상</li><li>색 대비 4.5 이상, 키보드로 조작</li><li>움직임 줄이기 설정 지원</li></ul></div>
+    <div class="card"><h3>수어</h3><ul><li>국제 수어 기본, 제주 고유명사는 한국 수어</li><li>확인 전 그림은 "검토 중" 표시</li><li>제주여행수어 사진은 저작권 때문에 넣지 않고 링크로 연결</li></ul></div>
+  </div>
+</section>
+
+<!-- 16 AI -->
+<section class="slide" aria-label="AI 활용 제안">
+  <div class="kick">NEXT · AI</div><h2>AI가 맡으면 좋은 곳 5가지</h2>
+  <table style="margin-top:8px;font-size:18px">
+    <tr><th>곳</th><th>AI가 돌려주는 것</th><th>지금</th></tr>
+    <tr><td>① 제주 이야기</td><td>공식 자료 안에서 쓴 3~4문장 이야기</td><td>"준비 중" 한 줄</td></tr>
+    <tr><td>② 귤손이에게 물어보기</td><td>상황에 맞는 코스 추천과 이유</td><td>없음</td></tr>
+    <tr><td>③ 한 줄 메모 제안</td><td>코스·기분에 맞는 메모 3개</td><td>빈 입력칸</td></tr>
+    <tr><td>④ 수어 글 설명</td><td>확인된 자료를 단계 글로 풀이</td><td>빈 틀</td></tr>
+    <tr><td>⑤ 내 여행 일기</td><td>채운 코스와 메모를 엮은 일기</td><td>숫자와 고정 문구</td></tr>
+  </table>
+  <p class="note">원칙: 수어 동작은 AI가 지어내지 않고, 사진은 서버로 보내지 않아요. AI가 쓴 글은 표시해요.</p>
+</section>
+
+<!-- 17 제작 -->
+<section class="slide" aria-label="제작 방법과 도구">
+  <div class="kick">HOW IT'S MADE</div><h2>제작 방법과 도구</h2>
+  <table style="margin-top:8px">
+    <tr><th>작업</th><th>도구</th></tr>
+    <tr><td>기획서·이야기·번역 초안·코드</td><td>Claude</td></tr>
+    <tr><td>설문</td><td>구글 폼 + 직접 만든 크롬 확장프로그램(v0.1.1) + Apps Script</td></tr>
+    <tr><td>설문 정리</td><td>엑셀 → 웹 리포트(report.html), docx·xlsx 내보내기</td></tr>
+    <tr><td>디자인</td><td>Figma (색 변수·화면 시안)</td></tr>
+    <tr><td>웹사이트</td><td>HTML·CSS·JavaScript 한 파일, GitHub Pages로 공개</td></tr>
+  </table>
+  <p class="note">앱 대신 웹을 고른 이유: 8일 안에 앱스토어 심사가 어렵고, 관광객은 설치를 꺼려 링크·QR로 바로 열려야 해요.</p>
+</section>
+
+<!-- 18 일정 -->
+<section class="slide" aria-label="진행 일정">
+  <div class="kick">SCHEDULE</div><h2>진행 일정 (D1~D8)</h2>
+  <table style="margin-top:8px;font-size:18px">
+    <tr><th>날짜</th><th>단계</th><th>현재</th></tr>
+    <tr><td>D1 12/14</td><td>기획</td><td>완료</td></tr>
+    <tr><td>D2 12/15</td><td>조사 (설문)</td><td>설문·리포트 완료</td></tr>
+    <tr><td>D3 12/16</td><td>캐릭터·수어</td><td>귤손이 완료, 수어 자료는 진행 중</td></tr>
+    <tr><td>D4 12/17</td><td>웹 1차</td><td>완료 (화면 v4, 소개 페이지)</td></tr>
+    <tr><td>D5~D6 12/18~19</td><td>콘텐츠·기능</td><td>예정</td></tr>
+    <tr><td>D7 12/20</td><td>다듬기·번역 검수</td><td>예정</td></tr>
+    <tr><td>D8 12/21</td><td>최종 발표</td><td>예정</td></tr>
+  </table>
+</section>
+
+<!-- 19 한계 -->
+<section class="slide" aria-label="한계와 앞으로">
+  <div class="kick">LIMITS & NEXT</div><h2>아직 남은 것과 앞으로</h2>
+  <div class="grid g2" style="margin-top:10px">
+    <div class="card"><h3>아직 준비 중</h3><ul><li>수어 그림과 농인·통역사 검수</li><li>코스별 제주 이야기, 코스 이름·명소 공식 확인</li><li>중·일·러·프 원어민 검수</li><li>설문은 가상 응답이라 실제 이용자 조사 필요</li></ul></div>
+    <div class="card"><h3>앞으로</h3><ul><li>AI 활용 5곳 (이야기·추천·메모·일기)</li><li>수어 영상(통역사·농인과 협력)</li><li>QR 실물 카드, 사진 내보내기</li><li>올레길 밖 명소, 다른 지역·다른 나라 수어</li></ul></div>
+  </div>
+</section>
+
+<!-- 20 링크 -->
+<section class="slide cover" aria-label="링크">
+  <div class="kick" style="color:#FFC27A">THANK YOU</div>
+  <h1 style="font-size:64px">감사합니다</h1>
+  <p style="font-size:24px;line-height:2">
+    서비스 · <a style="color:#fff" href="https://bigtony0961-hash.github.io/jeju-sign-olle/">bigtony0961-hash.github.io/jeju-sign-olle</a><br>
+    소개 페이지 · <a style="color:#fff" href="landing.html">landing.html</a><br>
+    설문 리포트 · <a style="color:#fff" href="docs/report.html">docs/report.html</a><br>
+    기획서 · <a style="color:#fff" href="https://github.com/bigtony0961-hash/jeju-sign-olle/blob/main/docs/기획서.md">GitHub docs/기획서.md</a>
+  </p>
+</section>
+
+</div>
+<div id="hud"><button class="nv" id="pv" aria-label="이전 슬라이드">‹</button><span id="pg"></span><button class="nv" id="nx" aria-label="다음 슬라이드">›</button></div>
+<script>
+const S=[...document.querySelectorAll('.slide')];let i=0;
+const st=document.getElementById('stage');
+function fit(){const k=Math.min(innerWidth/1280,(innerHeight-56)/720);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));document.getElementById('pg').textContent=(i+1)+' / '+S.length+'   ← → 키로 넘기기 · F 전체화면';document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1));document.title=(S[i].getAttribute('aria-label')||'')+' — 손끝으로 만나는 제주'}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+document.getElementById('nx').onclick=()=>go(i+1);document.getElementById('pv').onclick=()=>go(i-1);
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1));x0=null});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
