@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>손끝으로 만나는 제주 — 메뉴 구조도와 이용 흐름도</title>
+<style>
+  :root{--bg:#f6f3fb;--card:#fff;--ink:#202124;--sub:#5f6368;--line:#d9d3ea;--main:#673ab7;--soft:#ede7f6;--red:#c62828;--redbg:#fdecea;--add:#e65100;--addbg:#fff3e0}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+  header{background:var(--main);color:#fff;padding:24px 20px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px}
+  header .wrap{padding:0}
+  h1{margin:0 0 4px;font-size:22px}
+  header p{margin:0;opacity:.92;font-size:14px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+  h2{margin:0 0 6px;font-size:19px}
+  h3{margin:16px 0 4px;font-size:16px}
+  p{margin:6px 0}
+  .note{background:#fdecea;color:var(--red);border:1px solid #f1b9b4;border-radius:10px;padding:10px 14px;margin:14px 0;font-weight:700;font-size:14px}
+  .why{background:var(--soft);border-radius:10px;padding:10px 14px;margin:12px 0}
+  .why ul{margin:4px 0;padding-left:20px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;margin:10px 0}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{display:inline-block;width:26px;height:14px;border-radius:4px;border:2px solid var(--main);background:#fff}
+  .sw.dash{border-style:dashed}
+  .sw.add{border-color:var(--add);background:var(--addbg)}
+  .sw.red{border-color:var(--red);background:var(--redbg)}
+  svg{width:100%;height:auto;display:block}
+  svg text{font-family:"Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+  .scroll{overflow-x:auto}
+  /* 이용 흐름도 */
+  .flow{list-style:none;margin:12px 0;padding:0}
+  .step{position:relative;border:2px solid var(--main);background:#fff;border-radius:12px;padding:10px 14px;margin:0 0 26px}
+  .step:not(:last-child)::after{content:"▼";position:absolute;left:24px;bottom:-24px;color:var(--main);font-size:16px}
+  .step b.n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:13px;background:var(--main);color:#fff;font-size:13px;margin-right:8px}
+  .step .scr{color:var(--sub);font-size:13px}
+  .step.red{border-color:var(--red);background:var(--redbg)}
+  .step.red b.n{background:var(--red)}
+  .step.red:not(:last-child)::after{color:var(--red)}
+  .step .warn{margin:6px 0 0;color:var(--red);font-weight:700;font-size:14px}
+  .step .fix{margin:2px 0 0;font-size:14px;color:var(--ink)}
+  table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  .tag{display:inline-block;border-radius:10px;padding:0 8px;font-size:12px;font-weight:700;background:var(--addbg);color:var(--add);border:1px solid var(--add)}
+  footer{color:var(--sub);font-size:13px;padding:6px 0 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>「손끝으로 만나는 제주」 메뉴 구조도와 이용 흐름도</h1>
+  <p>근거: docs/기능목록.md(꼭 필요 4개) · docs/페르소나.md(핵심 페르소나 준호) · 설문 리포트(가상의 응답 50건)</p>
+</div></header>
+<main class="wrap">
+  <div class="note" role="note">숫자는 AI로 만든 가상의 응답 50건에서 나온 값이에요. 실제 이용자 조사 결과가 아니에요.</div>
+
+  <section aria-labelledby="h-menu">
+    <h2 id="h-menu">1. 메뉴 구조도</h2>
+    <p>'꼭 필요' 4개(올레 지도 · 코스 상세 · 오늘의 수어 · 사진 등록)를 가운데 줄기로 두고, '있으면 좋음'은 점선으로 그렸어요.</p>
+    <div class="why">
+      <b>이 구성을 고른 이유</b>
+      <ul>
+        <li><b>지도 한 장에서 시작하는 나무 모양(위에서 아래로 갈라짐)</b>이에요. 설문에서 앱보다 링크·QR로 바로 여는 웹이 82%였고, 핵심 페르소나 준호는 QR로 열어 코스를 하나씩 고르기 때문에 "지도 → 코스 → 수어 → 사진"이 한 줄로 이어져요.</li>
+        <li><b>하단 탭 없이 코스 상세를 아래에서 올라오는 창으로</b> 열어요. 한 손으로 걷는 중에 쓰고, 화면 이동 없이 지도로 돌아올 수 있어요(기획서의 화면 2개 구성과 같아요).</li>
+        <li><b>언어 버튼은 모든 화면 오른쪽 위</b>에 둬요. 한국어 외 응답자의 64%가 안내 부족을 꼽았고, 이용 순서와 상관없이 바로 바꿀 수 있어야 해요.</li>
+      </ul>
+    </div>
+    <div class="legend" aria-label="범례">
+      <span><i class="sw"></i>꼭 필요</span>
+      <span><i class="sw dash"></i>있으면 좋음 (점선)</span>
+      <span><i class="sw add"></i>다른 페르소나 점검으로 추가한 메뉴</span>
+    </div>
+    <div class="scroll">
+    <svg viewBox="0 0 760 520" role="img" aria-label="메뉴 구조도: 홈(올레 지도)에서 코스 상세로, 코스 상세에서 오늘의 수어와 사진 등록으로 이어지고, 점선은 있으면 좋은 메뉴">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#673ab7"/></marker></defs>
+      <!-- 공통 상단 -->
+      <rect x="20" y="10" width="720" height="38" rx="10" fill="#fff" stroke="#e65100" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="380" y="34" text-anchor="middle" font-size="14" fill="#202124">모든 화면 오른쪽 위 · 언어 변경 버튼 (KO · EN · 中 · 日 · RU)</text>
+      <rect x="22" y="12" width="58" height="16" rx="8" fill="#fff3e0" stroke="#e65100"/><text x="51" y="24" text-anchor="middle" font-size="11" fill="#e65100" font-weight="700">점검 추가</text>
+      <!-- 연결선 -->
+      <g stroke="#673ab7" stroke-width="2" fill="none" marker-end="url(#ar)">
+        <path d="M380 130 V150 H105 V168"/>
+        <path d="M380 130 V168"/>
+        <path d="M380 130 V150 H655 V168"/>
+        <path d="M490 100 H560" />
+        <path d="M380 232 V252 H145 V288"/>
+        <path d="M380 232 V288"/>
+        <path d="M380 232 V252 H620 V288"/>
+        <path d="M145 340 V388"/>
+        <path d="M380 340 V388"/>
+      </g>
+      <!-- 홈 -->
+      <rect x="270" y="70" width="220" height="60" rx="12" fill="#ede7f6" stroke="#673ab7" stroke-width="3"/>
+      <text x="380" y="96" text-anchor="middle" font-size="16" font-weight="700" fill="#202124">홈 · 올레 지도</text>
+      <text x="380" y="116" text-anchor="middle" font-size="12.5" fill="#5f6368">24구역 · 채운 구역 수</text>
+      <!-- 홈 화면 추가 안내 (점선) -->
+      <rect x="560" y="76" width="180" height="48" rx="10" fill="#fff" stroke="#673ab7" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="650" y="96" text-anchor="middle" font-size="13.5" fill="#202124">홈 화면 추가 안내</text>
+      <text x="650" y="113" text-anchor="middle" font-size="11.5" fill="#5f6368">안내 문구 한 줄</text>
+      <!-- 홈의 하위 -->
+      <rect x="20" y="168" width="170" height="64" rx="12" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+      <text x="105" y="194" text-anchor="middle" font-size="14.5" font-weight="700" fill="#202124">코스 목록 (번호순)</text>
+      <text x="105" y="213" text-anchor="middle" font-size="11.5" fill="#5f6368">지도에서 내 코스 찾기</text>
+      <rect x="283" y="168" width="194" height="64" rx="12" fill="#ede7f6" stroke="#673ab7" stroke-width="3"/>
+      <text x="380" y="194" text-anchor="middle" font-size="16" font-weight="700" fill="#202124">코스 상세</text>
+      <text x="380" y="213" text-anchor="middle" font-size="12" fill="#5f6368">대표 명소 · 제주 이야기</text>
+      <rect x="565" y="168" width="180" height="64" rx="12" fill="#fff" stroke="#673ab7" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="655" y="194" text-anchor="middle" font-size="14.5" font-weight="700" fill="#202124">내 올레 여권</text>
+      <text x="655" y="213" text-anchor="middle" font-size="11.5" fill="#5f6368">진행 막대 · 구역 목록</text>
+      <!-- 코스 상세의 하위 -->
+      <rect x="60" y="288" width="170" height="52" rx="12" fill="#ede7f6" stroke="#673ab7" stroke-width="3"/>
+      <text x="145" y="312" text-anchor="middle" font-size="15" font-weight="700" fill="#202124">오늘의 수어</text>
+      <text x="145" y="330" text-anchor="middle" font-size="11.5" fill="#5f6368">단계 그림 + 글 설명</text>
+      <rect x="295" y="288" width="170" height="52" rx="12" fill="#ede7f6" stroke="#673ab7" stroke-width="3"/>
+      <text x="380" y="312" text-anchor="middle" font-size="15" font-weight="700" fill="#202124">사진 등록</text>
+      <text x="380" y="330" text-anchor="middle" font-size="11.5" fill="#5f6368">메모 · 구역 채우기</text>
+      <rect x="525" y="288" width="190" height="52" rx="12" fill="#fff" stroke="#673ab7" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="620" y="312" text-anchor="middle" font-size="14.5" font-weight="700" fill="#202124">농인 이용 편의 정보</text>
+      <text x="620" y="330" text-anchor="middle" font-size="11.5" fill="#5f6368">아이콘 · 안내판 · 문자 예약</text>
+      <!-- 맨 아래 -->
+      <rect x="40" y="388" width="210" height="52" rx="12" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+      <text x="145" y="412" text-anchor="middle" font-size="14" font-weight="700" fill="#202124">수어 검수 상태 표시</text>
+      <text x="145" y="430" text-anchor="middle" font-size="11.5" fill="#5f6368">'검토 중' · '농인 검토 완료'</text>
+      <rect x="275" y="388" width="210" height="52" rx="12" fill="#ede7f6" stroke="#673ab7" stroke-width="3"/>
+      <text x="380" y="412" text-anchor="middle" font-size="14" font-weight="700" fill="#202124">저장 위치 안내</text>
+      <text x="380" y="430" text-anchor="middle" font-size="11.5" fill="#5f6368">"이 휴대폰에만 저장돼요"</text>
+      <text x="380" y="480" text-anchor="middle" font-size="13" fill="#5f6368">나중에: 수어 영상 · 사진 내보내기(다른 기기)  — 발표 범위 밖이라 그리지 않았어요</text>
+    </svg>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-flow">
+    <h2 id="h-flow">2. 핵심 페르소나의 이용 흐름도</h2>
+    <p><b>상황 (준호, 34세, 수어를 거의 모르는 청인):</b> 토요일 오후, 친구 둘과 올레 7코스를 걷다가 안내판의 QR 코드를 발견해요. 수어는 거의 몰라서, 걷는 길에 재미있는 이야기를 듣고 처음 보는 수어를 따라 해 보고 싶어요. (코스·명소 이름은 임시예요.)</p>
+    <div class="legend"><span><i class="sw"></i>자연스럽게 이어지는 단계</span><span><i class="sw red"></i>헤맬 만한 지점 (빨간색)</span></div>
+    <ol class="flow">
+      <li class="step"><b class="n">1</b><b>안내판의 QR을 찍어요</b> <span class="scr">· 휴대폰 카메라</span><p class="fix">앱 설치 없이 링크로 열려요 (웹페이지 방식 선호 90%).</p></li>
+      <li class="step"><b class="n">2</b><b>홈에서 올레 지도를 봐요</b> <span class="scr">· 홈</span></li>
+      <li class="step red"><b class="n">3</b><b>24구역 중 내가 걷는 7코스를 찾아요</b> <span class="scr">· 홈</span><p class="warn">▲ 헤맬 지점: 지도에서 7코스가 어디인지 바로 안 보여요.</p><p class="fix">→ 보완: '코스 목록(번호순)'을 홈에 추가.</p></li>
+      <li class="step"><b class="n">4</b><b>7코스를 눌러 코스 상세를 열어요</b> <span class="scr">· 코스 상세 (아래에서 올라오는 창)</span></li>
+      <li class="step"><b class="n">5</b><b>대표 명소와 제주 이야기를 읽어요</b> <span class="scr">· 코스 상세</span><p class="fix">이야기 46%, 대표 명소 44%를 위에 두었어요.</p></li>
+      <li class="step red"><b class="n">6</b><b>'오늘의 수어'를 열어 따라 해요</b> <span class="scr">· 오늘의 수어</span><p class="warn">▲ 헤맬 지점: 이 명소의 수어가 '준비 중'이면 막히고, [국제 수어]/[한국 수어] 라벨이 무슨 뜻인지 몰라요.</p><p class="fix">→ 보완: 라벨 옆에 한 줄 설명, 준비 중이면 같은 코스의 다른 명소로 안내, 수어 검수 상태 표시.</p></li>
+      <li class="step"><b class="n">7</b><b>오늘 찍은 사진 중 한 장을 골라 메모와 함께 올려요</b> <span class="scr">· 사진 등록</span></li>
+      <li class="step"><b class="n">8</b><b>7코스 구역이 내 사진으로 채워져요</b> <span class="scr">· 홈 지도</span><p class="fix">사진 지도 사용 의향 71%.</p></li>
+      <li class="step red"><b class="n">9</b><b>친구에게 보여 주려고 사진을 저장하고 싶어요. 다음 날 다른 폰에서도 보고 싶어요.</b> <span class="scr">· 사진 등록 / 홈</span><p class="warn">▲ 헤맬 지점: 저장 방법을 모르고, 다른 기기에서는 사진이 안 보여요.</p><p class="fix">→ 보완: '이 휴대폰에만 저장돼요' 안내와 '길게 눌러 저장' 문구. 다른 기기 이동은 나중에.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-check">
+    <h2 id="h-check">3. 다른 페르소나로 점검하고 추가한 메뉴</h2>
+    <p>같은 흐름을 다른 페르소나로 걸어 보고, 막히는 곳에 메뉴를 더했어요. 더한 메뉴는 위 구조도에 주황색으로 표시했어요.</p>
+    <div class="scroll"><table>
+      <tr><th>페르소나</th><th>흐름을 걸어 보니</th><th>추가·보완한 메뉴</th></tr>
+      <tr><td>민지 (농인·난청인, 32%)</td><td>6단계에서 수어는 보이지만, 이 명소에 수어 안내나 글자 안내판이 있는지 알 수 없어요. 사진 저장은 서버 전송을 걱정해요(69%).</td><td>코스 상세 안의 <b>농인 이용 편의 정보</b>(이미 점선 메뉴)를 6단계 바로 위에 두기로 했어요. 저장 위치 안내는 9단계 보완 그대로.</td></tr>
+      <tr><td>Anna (한국어 외, 22%)</td><td>2단계에서 한국어 화면을 보고 바로 막혀요(한국어 외 안내 부족 64%). 언어 버튼이 안 보이면 이후 단계를 못 가요.</td><td><span class="tag">추가</span> <b>언어 변경 버튼을 모든 화면 오른쪽 위에 상시 노출</b>(있으면 좋음이던 메뉴를 공통 위치로).</td></tr>
+      <tr><td>하은 (통역사·교육자, 18%)</td><td>6단계에서 이 수어 그림이 검수를 받았는지 알 수 없어서 믿고 가르칠 수 없어요.</td><td><span class="tag">추가</span> <b>수어 검수 상태 표시</b>('검토 중' / '농인 검토 완료')를 '오늘의 수어' 아래에 추가.</td></tr>
+      <tr><td>준호 (핵심)</td><td>3단계에서 7코스를 찾느라 헤맸어요.</td><td><span class="tag">추가</span> <b>코스 목록(번호순)</b>을 홈에 추가.</td></tr>
+    </table></div>
+  </section>
+  <footer>작성일 2026-12-17 · 이 문서의 메뉴·화면은 기획 단계의 안이며, 코스 이름과 명소는 임시예요.</footer>
+</main>
+</body>
+</html>
