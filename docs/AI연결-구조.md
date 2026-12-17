@@ -125,7 +125,7 @@ flowchart LR
 → 아래 그림과 설명은 `docs/AI연결-구조.md`의 이 부분과 같아요. **지금은 시스템 프롬프트를 읽어서 보내는 코드가 없어요**(서버를 만들지 않았기 때문).
 
 ```
-[prompts/system-prompt.md 9~60줄]  ──┐  (고정 지시: 매번 똑같음)
+[prompts/system-prompt.md 9~68줄]  ──┐  (고정 지시: 매번 똑같음)
                                       ├─▶ 서버(중간 다리, 아직 없음) ──▶ AI
 [storyai.js 26~38줄 buildRequest]   ──┘  (사용자 메시지: 코스·언어·재료, 매번 다름)
                 ▲
