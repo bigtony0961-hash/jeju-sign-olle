@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>손끝으로 만나는 제주 — 소개</title>
+<meta name="description" content="귤손이와 올레길을 걷고, 수어를 배우고, 사진으로 나만의 제주 지도를 채워 보세요.">
+<style>
+:root{--or:#F28C1B;--sea:#0E4A6B;--leaf:#2E7D32;--cream:#FFF8EE;--ink:#1B2329;--sub:#5B6670}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 "Noto Sans KR","Malgun Gothic",sans-serif}
+.in{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:var(--sea);color:#fff}
+header .in{display:flex;justify-content:space-between;align-items:center;min-height:60px;gap:12px;flex-wrap:wrap}
+header b{font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:28px;border:2px solid var(--ink);background:var(--or);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{background:#ffa13a}.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn.line{background:#fff;color:var(--sea);border-color:var(--sea);box-shadow:none}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;padding:40px 0 28px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.25;margin:0 0 12px}
+.hero p{font-size:18px;margin:0 0 18px}
+.shot{border:2px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--or);background:#fff;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:8px 14px;font-size:14px;color:var(--sub);border-top:2px solid var(--ink)}
+h2{font-size:26px;margin:0 0 6px}
+section{padding:28px 0}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;box-shadow:4px 4px 0 var(--or)}
+.card h3{margin:6px 0}
+.card .no{display:inline-block;background:var(--sea);color:#fff;border-radius:50%;width:32px;height:32px;line-height:32px;text-align:center;font-weight:700}
+.card small{display:block;color:var(--sub);font-size:14px;margin-top:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:520px;margin:0 auto}
+.cta{text-align:center;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:30px 18px;margin:20px 0 10px;box-shadow:5px 5px 0 var(--or)}
+.note{font-size:14px;color:var(--sub);padding:18px 0 40px;border-top:2px solid #E6DCCB;margin-top:24px}
+@media(max-width:800px){.hero,.row{grid-template-columns:1fr}.feat{grid-template-columns:1fr}.hero{padding-top:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in"><b>손끝으로 만나는 제주</b><a class="btn line" style="min-height:44px;font-size:16px" href="index.html">서비스 열어 보기</a></div></header>
+<main class="in" id="main">
+<div class="hero">
+  <div>
+    <h1>귤손이와 함께 채우는<br>나의 올레 수첩</h1>
+    <p>올레길을 걷고, 수어를 한 가지씩 배우고, 걸은 길의 사진으로 나만의 제주 지도를 채워 보세요.</p>
+    <a class="btn" href="index.html">서비스 열어 보기</a>
+    <a class="btn line" style="margin-left:6px" href="#feat">기능 먼저 보기</a>
+  </div>
+  <figure class="shot" style="margin:0"><img src="images/pc-home.png" alt="올레 24구역 지도에 사진이 일부 채워진 홈 화면. 오른쪽에 8/24칸을 채웠다는 수첩 카드가 있어요." width="1280" height="800"><figcaption>컴퓨터 화면 · 홈 (예시 사진으로 채운 모습)</figcaption></figure>
+</div>
+
+<section id="feat" aria-labelledby="ft">
+  <h2 id="ft">이런 걸 할 수 있어요</h2>
+  <div class="feat">
+    <div class="card"><span class="no">1</span><h3>올레 지도와 코스 상세</h3><p>24구역 지도에서 코스를 고르면 대표 명소와 제주 이야기를 볼 수 있어요.</p><small>설문(가상 50건): 제주 이야기 46%, 대표 명소 44%</small></div>
+    <div class="card"><span class="no">2</span><h3>오늘의 수어</h3><p>귤손이가 1·2·3단계 그림과 글로 수어를 알려 줘요. 소리 없이도 따라 할 수 있어요.</p><small>설문(가상 50건): 단계 그림+글 설명 74%</small></div>
+    <div class="card"><span class="no">3</span><h3>사진으로 채우는 수첩</h3><p>걸은 코스의 사진을 올리면 지도의 그 칸이 내 사진으로 채워져요. 사진은 내 휴대폰에만 저장돼요.</p><small>설문(가상 50건): 사용 의향 76%</small></div>
+  </div>
+</section>
+
+<section aria-labelledby="sc">
+  <h2 id="sc">화면 미리 보기</h2>
+  <div class="row">
+    <figure class="shot" style="margin:0"><img src="images/pc-course.png" alt="올레 7코스 상세 화면. 코스 구간, 오늘의 수어 배우기와 내 사진 올리기 버튼, 대표 명소 목록이 보여요." width="1280" height="800"><figcaption>컴퓨터 화면 · 코스 상세</figcaption></figure>
+    <div class="phones">
+      <figure class="shot" style="margin:0"><img src="images/m-home.png" alt="휴대폰 홈 화면. 위쪽 메뉴와 수첩 카드, 지도가 세로로 쌓여 있어요." width="780" height="1688"><figcaption>휴대폰 · 홈</figcaption></figure>
+      <figure class="shot" style="margin:0"><img src="images/m-passport.png" alt="휴대폰 내 올레 수첩 화면. 채운 칸은 사진으로, 빈 칸은 번호로 보여요." width="780" height="1688"><figcaption>휴대폰 · 내 올레 수첩</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>지금 한 칸 채워 볼까요?</h2>
+  <p>설치 없이 링크만 열면 돼요. 예시 사진으로 먼저 해 볼 수도 있어요.</p>
+  <a class="btn" href="index.html">서비스 열어 보기</a>
+</div>
+
+<p class="note">이 소개 페이지의 화면은 시험 버전이고, 지도의 사진은 예시 그림이에요. 설문 숫자는 AI로 만든 가상의 응답 50건에서 나온 값이며 실제 조사 결과가 아니에요. 코스 이름과 명소는 공식 자료로 확인하기 전까지 임시예요.</p>
+</main>
+</body>
+</html>
