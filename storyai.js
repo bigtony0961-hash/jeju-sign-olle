@@ -64,6 +64,8 @@
       var f = byId[ids[i]];
       if (!f) return null;
       digitsOf(f.text).forEach(function (d) { allowed[d] = 1; });
+      /* 다른 언어에서 단위를 바꿔 쓸 때(150만 → 1.5 million, 5천 → 5,000)를 위해 사실마다 적어 둔 표기 */
+      digitsOf((f.numAlt || []).join(' ')).forEach(function (d) { allowed[d] = 1; });
     }
     var nums = digitsOf(text);
     for (var j = 0; j < nums.length; j++) { if (!allowed[nums[j]]) return null; }
