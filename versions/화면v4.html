@@ -151,6 +151,9 @@ h1{letter-spacing:-.01em}
 .slotart .ghost svg{width:100%;height:auto;display:block}
 .slotart .hand{position:absolute;right:12%;top:14%;width:34%;aspect-ratio:1;border-radius:50%;border:2.5px dashed var(--sea);background:rgba(255,255,255,.7)}
 .step.fr .cap{font-size:14px;color:var(--sub);margin:0;text-align:center;line-height:1.4}
+.storybox{background:#fff7e6;border:1.5px solid #f0d9a8;border-radius:16px;padding:12px 14px}
+.storybox p{margin:6px 0}.storybox .note{font-size:14px;color:var(--sub)}.storybox a{color:var(--sea)}
+#storyOut{margin-top:10px;font-size:15px}
 .photo img{border:1.5px solid var(--bd);border-radius:16px;box-shadow:var(--shadow)}
 .memo,.jump select{border:1.5px solid #c9bda6;border-radius:14px;background:#fff;transition:border-color .15s,box-shadow .15s}
 .memo:focus,.jump select:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 4px rgba(14,74,107,.18)}
@@ -177,6 +180,10 @@ footer{border-top:1.5px solid var(--bd);margin-top:8px}
 <footer id="foot"></footer>
 <input type="file" id="file" accept="image/*" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script src="data/story-cards.js"></script>
+<script src="data/stories.js"></script>
+<script src="storyai.js"></script>
 <script>
 {
 const T={
@@ -192,7 +199,7 @@ ko:{brand:'손끝으로 만나는 제주',mMap:'올레 지도',mList:'코스 목
  goSign:'오늘의 수어 배우기',goPhoto:'내 사진 올리기',backList:'코스 목록으로',prev:n=>`← ${n}코스`,next:n=>`${n}코스 →`,
  signT:'오늘의 수어',signHi:'1단계, 2단계, 3단계를 차례로 따라 해 보세요. 그림 아래에 글 설명도 있어요.',
  labelT:'수어 라벨',labelBody:'[국제 수어] 여러 나라에서 쓰는 수어예요. [한국 수어] 제주의 이름은 한국 수어로 보여 줘요.',
- signWait:'이 명소의 수어는 아직 준비 중이에요. 같은 코스의 다른 명소를 먼저 만나 볼까요?',stepN:n=>`${n}단계`,stepWait:'그림과 글 설명이 여기에 들어가요',review:'검토 중',reviewed:'검수 완료',artSlot:'수어 그림이 들어갈 자리예요',signSoon:'수어 준비 중',
+ signWait:'이 명소의 수어는 아직 준비 중이에요. 같은 코스의 다른 명소를 먼저 만나 볼까요?',stepN:n=>`${n}단계`,stepWait:'그림과 글 설명이 여기에 들어가요',review:'검토 중',reviewed:'검수 완료',artSlot:'수어 그림이 들어갈 자리예요',signSoon:'수어 준비 중',storyBtn:'이야기 보기',storyLoad:'귤손이가 이야기를 가져오는 중이에요…',aiLabel:'AI가 쓴 글이에요',srcT:'출처',
  photoT:'오늘 걸은 길을 수첩에 남겨요',photoHi:'이 코스에서 찍은 사진 중 올리고 싶은 한 장을 골라 주세요. 사진은 이 휴대폰에만 저장되고 서버로 보내지 않아요.',
  memoPh:'한 줄 메모 (선택) 예: 바람이 시원했어요',pickPhoto:'사진 고르기',demo:'예시 사진으로 해 보기',change:'다른 사진으로 바꾸기',
  got:n=>`한 칸 채웠어요! 지금까지 ${n}/24칸이에요.`,saveTip:'사진을 길게 누르면 저장할 수 있어요.',fail:'사진을 불러오지 못했어요. 다른 사진으로 다시 해 볼까요?',done:'올레 수첩 완성! 24칸을 모두 채웠어요. 정말 멋진 걸음이었어요.',noStore:'이 브라우저에서는 사진을 저장하지 못했어요.',
@@ -213,7 +220,7 @@ en:{brand:'Meet Jeju at Your Fingertips',mMap:'Olle map',mList:'Routes',mPass:'M
  goSign:"Learn today's sign",goPhoto:'Add my photo',backList:'Back to routes',prev:n=>`← Route ${n}`,next:n=>`Route ${n} →`,
  signT:"Today's sign",signHi:'Follow step 1, 2 and 3 in order. Each picture has a text description below it.',
  labelT:'Sign labels',labelBody:'[International Sign] is used in many countries. [Korean Sign] is used for Jeju place names.',
- signWait:"This spot's sign is still being prepared. Shall we meet another spot on this route first?",stepN:n=>`Step ${n}`,stepWait:'Picture and description go here',review:'Under review',reviewed:'Reviewed',artSlot:'The sign picture will go here',signSoon:'Sign coming soon',
+ signWait:"This spot's sign is still being prepared. Shall we meet another spot on this route first?",stepN:n=>`Step ${n}`,stepWait:'Picture and description go here',review:'Under review',reviewed:'Reviewed',artSlot:'The sign picture will go here',signSoon:'Sign coming soon',storyBtn:'Read the story',storyLoad:'Gyulsoni is fetching the story…',aiLabel:'Written by AI',srcT:'Source',
  photoT:"Keep today's walk in your notebook",photoHi:"Choose one photo you took on this route. It stays on this phone only and isn't sent to a server.",
  memoPh:'One-line note (optional), e.g. The wind felt great',pickPhoto:'Choose a photo',demo:'Try with a sample photo',change:'Use a different photo',
  got:n=>`One more square! ${n}/24 so far.`,saveTip:'Press and hold the photo to save it.',fail:"Couldn't load the photo. Shall we try another one?",done:"Olle notebook complete! All 24 squares are filled. What a walk.",noStore:"This browser couldn't save the photo.",
@@ -234,7 +241,7 @@ zh:{brand:'指尖上的济州',mMap:'偶来地图',mList:'路线列表',mPass:'�
  goSign:'学今天的手语',goPhoto:'上传我的照片',backList:'返回路线列表',prev:n=>`← ${n}号路线`,next:n=>`${n}号路线 →`,
  signT:'今天的手语',signHi:'请按第1步、第2步、第3步依次跟着做。图片下方还有文字说明。',
  labelT:'手语标签',labelBody:'[国际手语]是许多国家通用的手语。[韩国手语]用来表示济州的地名。',
- signWait:'这个景点的手语还在准备中。先去看看同一路线的其他景点好吗?',stepN:n=>`第${n}步`,stepWait:'图片和文字说明会放在这里',review:'审核中',reviewed:'已审核',artSlot:'手语图片将放在这里',signSoon:'手语准备中',
+ signWait:'这个景点的手语还在准备中。先去看看同一路线的其他景点好吗?',stepN:n=>`第${n}步`,stepWait:'图片和文字说明会放在这里',review:'审核中',reviewed:'已审核',artSlot:'手语图片将放在这里',signSoon:'手语准备中',storyBtn:'查看故事',storyLoad:'Gyulsoni正在准备故事…',aiLabel:'由AI撰写',srcT:'来源',
  photoT:'把今天走过的路留在手册里',photoHi:'请从这条路线拍的照片中选一张上传。照片只保存在这部手机里,不会发送到服务器。',
  memoPh:'一句话备注(可选),例如:风很舒服',pickPhoto:'选择照片',demo:'用示例照片试试',change:'换一张照片',
  got:n=>`又填了一格!目前 ${n}/24 格。`,saveTip:'长按照片即可保存。',fail:'无法载入照片。要换一张再试试吗?',done:'偶来手册完成!24 格全部填满。真是一段精彩的旅程。',noStore:'这个浏览器无法保存照片。',
@@ -255,7 +262,7 @@ ja:{brand:'指先で出会う済州',mMap:'オルレ地図',mList:'コース一�
  goSign:'今日の手話を学ぶ',goPhoto:'自分の写真をのせる',backList:'コース一覧へ',prev:n=>`← ${n}コース`,next:n=>`${n}コース →`,
  signT:'今日の手話',signHi:'ステップ1、2、3の順にまねしてみましょう。絵の下に文章の説明もあります。',
  labelT:'手話ラベル',labelBody:'[国際手話]は多くの国で使われる手話です。[韓国手話]は済州の地名に使います。',
- signWait:'この見どころの手話はまだ準備中です。同じコースの別の見どころを先に見てみませんか?',stepN:n=>`ステップ${n}`,stepWait:'ここに絵と文章の説明が入ります',review:'確認中',reviewed:'確認済み',artSlot:'手話の絵がここに入ります',signSoon:'手話は準備中',
+ signWait:'この見どころの手話はまだ準備中です。同じコースの別の見どころを先に見てみませんか?',stepN:n=>`ステップ${n}`,stepWait:'ここに絵と文章の説明が入ります',review:'確認中',reviewed:'確認済み',artSlot:'手話の絵がここに入ります',signSoon:'手話は準備中',storyBtn:'お話を見る',storyLoad:'Gyulsoniがお話を取ってきています…',aiLabel:'AIが書いた文章です',srcT:'出典',
  photoT:'今日歩いた道を手帳に残しましょう',photoHi:'このコースで撮った写真から1枚選んでください。写真はこのスマートフォンにだけ保存され、サーバーには送られません。',
  memoPh:'ひとことメモ(任意) 例:風が気持ちよかった',pickPhoto:'写真を選ぶ',demo:'サンプル写真で試す',change:'別の写真に変える',
  got:n=>`1マス埋まりました!これまでに${n}/24マスです。`,saveTip:'写真を長押しすると保存できます。',fail:'写真を読み込めませんでした。別の写真で試してみませんか?',done:'オルレ手帳が完成!24マスすべて埋まりました。素敵な旅でした。',noStore:'このブラウザでは写真を保存できませんでした。',
@@ -276,7 +283,7 @@ ru:{brand:'Чеджу на кончиках пальцев',mMap:'Карта О�
  goSign:'Выучить жест дня',goPhoto:'Добавить моё фото',backList:'К списку маршрутов',prev:n=>`← Маршрут ${n}`,next:n=>`Маршрут ${n} →`,
  signT:'Жест дня',signHi:'Повторяйте шаги 1, 2 и 3 по порядку. Под каждой картинкой есть текстовое описание.',
  labelT:'Метки жестов',labelBody:'[Международный жестовый язык] используется во многих странах. [Корейский жестовый язык] — для географических названий Чеджу.',
- signWait:'Жест для этого места ещё готовится. Может, сначала посмотрим другое место на этом маршруте?',stepN:n=>`Шаг ${n}`,stepWait:'Здесь будут картинка и описание',review:'На проверке',reviewed:'Проверено',artSlot:'Здесь будет картинка жеста',signSoon:'Жест скоро',
+ signWait:'Жест для этого места ещё готовится. Может, сначала посмотрим другое место на этом маршруте?',stepN:n=>`Шаг ${n}`,stepWait:'Здесь будут картинка и описание',review:'На проверке',reviewed:'Проверено',artSlot:'Здесь будет картинка жеста',signSoon:'Жест скоро',storyBtn:'Читать историю',storyLoad:'Gyulsoni загружает историю…',aiLabel:'Текст написан ИИ',srcT:'Источник',
  photoT:'Сохраните сегодняшнюю прогулку в блокноте',photoHi:'Выберите одно фото, сделанное на этом маршруте. Оно хранится только на этом телефоне и не отправляется на сервер.',
  memoPh:'Короткая заметка (необязательно), например: приятный ветер',pickPhoto:'Выбрать фото',demo:'Попробовать с примером фото',change:'Заменить фото',
  got:n=>`Ещё одна клетка! Пока ${n} из 24.`,saveTip:'Чтобы сохранить фото, нажмите на него и удерживайте.',fail:'Не удалось загрузить фото. Попробуем другое?',done:'Блокнот Олле готов! Все 24 клетки заполнены. Отличная прогулка.',noStore:'Этот браузер не смог сохранить фото.',
@@ -297,7 +304,7 @@ fr:{brand:'Jeju du bout des doigts',mMap:'Carte Olle',mList:'Parcours',mPass:'Mo
  goSign:"Apprendre le signe du jour",goPhoto:'Ajouter ma photo',backList:'Retour aux parcours',prev:n=>`← Parcours ${n}`,next:n=>`Parcours ${n} →`,
  signT:'Le signe du jour',signHi:"Suivez les étapes 1, 2 et 3 dans l'ordre. Chaque image est accompagnée d'une description écrite.",
  labelT:'Étiquettes de signes',labelBody:'[Langue des signes internationale] est utilisée dans de nombreux pays. [Langue des signes coréenne] sert pour les noms de lieux de Jeju.',
- signWait:"Le signe de ce site est encore en préparation. Et si on découvrait d'abord un autre site du parcours ?",stepN:n=>`Étape ${n}`,stepWait:"L'image et la description viendront ici",review:'En relecture',reviewed:'Relu',artSlot:"L'image du signe sera ici",signSoon:'Signe bientôt disponible',
+ signWait:"Le signe de ce site est encore en préparation. Et si on découvrait d'abord un autre site du parcours ?",stepN:n=>`Étape ${n}`,stepWait:"L'image et la description viendront ici",review:'En relecture',reviewed:'Relu',artSlot:"L'image du signe sera ici",signSoon:'Signe bientôt disponible',storyBtn:"Lire l'histoire",storyLoad:"Gyulsoni va chercher l'histoire…",aiLabel:"Texte écrit par l'IA",srcT:'Source',
  photoT:"Gardez la marche du jour dans votre carnet",photoHi:"Choisissez une photo prise sur ce parcours. Elle reste uniquement sur ce téléphone et n'est pas envoyée à un serveur.",
  memoPh:'Une ligne de note (facultatif), p. ex. : le vent était agréable',pickPhoto:'Choisir une photo',demo:'Essayer avec une photo exemple',change:'Utiliser une autre photo',
  got:n=>`Une case de plus ! ${n}/24 pour l'instant.`,saveTip:'Appuyez longuement sur la photo pour l’enregistrer.',fail:"Impossible de charger la photo. On en essaie une autre ?",done:'Carnet Olle terminé ! Les 24 cases sont remplies. Quelle belle marche.',noStore:"Ce navigateur n'a pas pu enregistrer la photo.",
@@ -390,6 +397,28 @@ function courses(){
   return crumbs([[t('mMap'),'#/'],[t('listT'),'#/courses']])+`<h1>${esc(t('listT'))}</h1><p>${esc(t('listHi'))}</p>`+AI.map(a=>`<h2 style="margin:18px 0 8px">${esc(t('areas')[a])}</h2><div class="cards">${Z.filter(z=>z.a===a).map(z=>{const p=photos[z.id];return `<a class="card" href="#/course/${slug(z)}"><span class="tagc" style="background:${AREA[a].c};color:${AREA[a].t}">${esc(t('areas')[a])}</span>${p?` <span class="tagc" style="background:#2E7D32;color:#fff">✓</span>`:''}<h3>${esc(lab(z.n))}</h3><p>${esc(route(z))}</p></a>`}).join('')}</div>`).join('');
 }
 function spotsList(s){return s.length?s.map(x=>`<div class="spot"><span>${esc(x)}</span><span class="chip">${esc(t('signSoon'))}</span></div>`).join(''):`<p>${esc(t('noSpots'))}</p>`}
+/* ---- 제주 이야기(AI 자리): 연결 안 함·실패·자료 없음이면 예전 고정 문구를 그대로 보여 줘요 ---- */
+const SA=window.StoryAI||{available:()=>false,get:()=>Promise.resolve({ok:false})};
+function storyPanel(z){
+  const wait=`<p id="storyMsg">${esc(t('storyWait'))}</p>`;
+  if(!SA.available(z.n,lang))return wait;
+  return wait+`<button class="btn sea" id="storyBtn" type="button" data-c="${esc(z.n)}">${esc(t('storyBtn'))}</button><div id="storyOut" aria-live="polite"></div>`;
+}
+function storyOk(r){
+  const src=(r.sources||[]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(' · ');
+  return `<div class="storybox"><p>${esc(r.text)}</p><p class="note"><span class="chip">${esc(t('aiLabel'))}</span> <span class="chip">${esc(r.reviewed?t('reviewed'):t('review'))}</span></p><p class="note">${esc(t('srcT'))}: ${src}</p></div>`;
+}
+function bindStory(){
+  const b=$('storyBtn');if(!b)return;
+  b.onclick=async()=>{
+    const c=b.dataset.c,l=lang,h=location.hash,out=$('storyOut');
+    b.disabled=true;out.textContent=t('storyLoad');
+    let r;try{r=await SA.get(c,l)}catch(e){r={ok:false}}
+    if(l!==lang||h!==location.hash||!$('storyOut'))return; /* 그 사이 화면이 바뀌었으면 쓰지 않아요 */
+    if(r&&r.ok){$('storyMsg').hidden=true;b.style.display='none';$('storyOut').innerHTML=storyOk(r)}
+    else{$('storyOut').textContent='';b.disabled=false} /* 실패: 고정 문구가 그대로 보이고, 다시 눌러 볼 수 있어요 */
+  };
+}
 function course(z){
   const A=AREA[z.a],i=Z.indexOf(z),p=photos[z.id];
   const mains=Z.filter(x=>!x.isle),k=mains.indexOf(z),pv=k>0?mains[k-1]:null,nx=k>=0&&k<mains.length-1?mains[k+1]:null;
@@ -398,7 +427,7 @@ function course(z){
   <p>${esc(t('detailHi'))}</p>
   <p><a class="btn main" href="#/course/${slug(z)}/sign">${esc(t('goSign'))}</a><a class="btn sea" href="#/course/${slug(z)}/photo">${esc(t('goPhoto'))}</a></p>
   <div class="two"><div class="panel"><h2>${esc(t('spotsT'))}</h2>${spotsList(z.s)}</div>
-  <div class="panel"><h2>${esc(t('storyT'))}</h2><p>${esc(t('storyWait'))}</p><h2 style="margin-top:14px">${esc(t('accT'))}</h2><p>${esc(t('accWait'))}</p></div></div>
+  <div class="panel"><h2>${esc(t('storyT'))}</h2>${storyPanel(z)}<h2 style="margin-top:14px">${esc(t('accT'))}</h2><p>${esc(t('accWait'))}</p></div></div>
   ${subs?`<div class="panel" style="margin-top:14px"><h2>${esc(t('subT'))}</h2>${subs}</div>`:''}
   ${p?`<div class="panel photo" style="margin-top:14px"><img src="${p.full}" alt="${esc(lab(z.n))}"><p class="note">${esc(t('saveTip'))}</p></div>`:''}
   <p style="margin-top:14px"><a class="btn line" href="#/courses">${esc(t('backList'))}</a></p>
@@ -498,6 +527,7 @@ function render(){
   if($('jump'))$('jump').onchange=e=>{if(e.target.value)location.hash='#/course/'+e.target.value};
   if($('cert'))$('cert').onclick=()=>$('file').click();
   if($('demo'))$('demo').onclick=()=>{const z=cz();if(z)makeDemo(z)};
+  bindStory();
 }
 let last=null;
 function route_(){const k=location.hash;render();if(last!==k){window.scrollTo(0,0);if(last!==null)view.focus({preventScroll:true})}last=k}
