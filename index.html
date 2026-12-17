@@ -30,7 +30,12 @@ p{margin:6px 0}
 .lang{display:flex;gap:2px;border:2px solid #fff;border-radius:20px;padding:2px}
 .lang button{font:700 14px "Noto Sans KR",sans-serif;border:0;background:transparent;color:#fff;border-radius:16px;padding:4px 10px;cursor:pointer}
 .lang button[aria-pressed=true]{background:#fff;color:var(--sea)}
-@media(max-width:700px){.nav{order:3;width:100%;overflow-x:auto}.nav a{white-space:nowrap}}
+.nav a,.lang button{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:700px){.nav{order:3;width:100%;overflow-x:auto}.nav a{white-space:nowrap}.hero svg{width:64px;height:70px}.home .side{order:-1}.top .in{padding:6px 12px}}
+.crumb{font-size:14px;margin:0 0 10px}.crumb a{display:inline-block;padding:10px 0}.crumb span[aria-current]{font-weight:700}
+.jump{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 2px}
+.jump select{min-height:44px;border:2px solid var(--ink);border-radius:12px;padding:0 10px;font:inherit;background:#fff;max-width:100%}
+.ok{background:#fff;border:3px solid var(--leaf);border-radius:16px;padding:14px 16px;margin:12px 0}
 main{max-width:1100px;margin:0 auto;padding:20px 16px 40px;outline:none}
 .hero{display:flex;gap:16px;align-items:center;margin-bottom:14px}
 .hero svg{width:96px;height:106px;flex:none}
@@ -111,6 +116,8 @@ ko:{brand:'손끝으로 만나는 제주',mMap:'올레 지도',mList:'코스 목
  memoPh:'한 줄 메모 (선택) 예: 바람이 시원했어요',pickPhoto:'사진 고르기',demo:'예시 사진으로 해 보기',change:'다른 사진으로 바꾸기',
  got:n=>`한 칸 채웠어요! 지금까지 ${n}/24칸이에요.`,saveTip:'사진을 길게 누르면 저장할 수 있어요.',fail:'사진을 불러오지 못했어요. 다른 사진으로 다시 해 볼까요?',done:'올레 수첩 완성! 24칸을 모두 채웠어요. 정말 멋진 걸음이었어요.',noStore:'이 브라우저에서는 사진을 저장하지 못했어요.',
  passT:'내 올레 수첩',passHi:'채운 칸은 내 사진으로, 비어 있는 칸은 번호로 보여요. 모든 칸을 채울 필요는 없어요. 걷고 싶은 코스만 채워도 좋아요.',passEmpty:'아직 채운 칸이 없어요. 첫 코스를 골라 볼까요?',pickCourse:'코스 고르기',
+ jumpT:'코스 번호로 바로 가기',jumpPh:'코스를 고르세요',crumbT:'현재 위치',signPreviewT:'수어는 이렇게 보여 드려요',signPreview:'아래 3단계 그림과 글 설명이 명소마다 채워져요.',signList:'수어를 준비 중인 명소',
+ nextStep:'다음엔 뭘 할까요?',toMap:'지도에서 보기',toPass:'내 올레 수첩 보기',toNext:n=>`${n}코스 열어 보기`,
  close:'닫기',ext:'제주여행수어에서 올레 수어 보기 ↗',
  foot:'이 화면은 시험 버전이에요. 코스 이름·명소·수어는 확인 중이고, 사진은 이 브라우저에만 저장돼요. 중국어·일본어·러시아어는 준비 중이에요.',tag:'손끝으로 만나는 제주',skipped:'본문으로 바로 가기'},
 en:{brand:'Meet Jeju at Your Fingertips',mMap:'Olle map',mList:'Routes',mPass:'My Olle notebook',
@@ -130,6 +137,8 @@ en:{brand:'Meet Jeju at Your Fingertips',mMap:'Olle map',mList:'Routes',mPass:'M
  memoPh:'One-line note (optional), e.g. The wind felt great',pickPhoto:'Choose a photo',demo:'Try with a sample photo',change:'Use a different photo',
  got:n=>`One more square! ${n}/24 so far.`,saveTip:'Press and hold the photo to save it.',fail:"Couldn't load the photo. Shall we try another one?",done:"Olle notebook complete! All 24 squares are filled. What a walk.",noStore:"This browser couldn't save the photo.",
  passT:'My Olle notebook',passHi:"Filled squares show your photo; empty ones show a number. You don't need to fill them all — just the routes you want to walk.",passEmpty:'Nothing filled yet. Shall we pick your first route?',pickCourse:'Choose a route',
+ jumpT:'Jump to a route number',jumpPh:'Choose a route',crumbT:'You are here',signPreviewT:'How signs will look',signPreview:'These 3 steps with a picture and text will be filled in for each spot.',signList:'Spots with signs in preparation',
+ nextStep:'What next?',toMap:'See it on the map',toPass:'See my notebook',toNext:n=>`Open Route ${n}`,
  close:'Close',ext:'See Olle signs on Jeju Travel Sign ↗',
  foot:'This is a test version. Route names, spots and signs are being checked, and photos are saved only in this browser. Chinese, Japanese and Russian are coming soon.',tag:'Meet Jeju at Your Fingertips',skipped:'Skip to content'}};
 const LAB={ko:n=>`올레 ${n}코스`,en:n=>`Olle Route ${n}`};
@@ -201,49 +210,56 @@ function mapSvg(){
 function legend(){return `<div class="legend">${AI.map(a=>`<span><i style="background:${AREA[a].c}"></i>${esc(t('areas')[a])}</span>`).join('')}</div>`}
 function slots(){return Z.map(z=>{const p=photos[z.id],A=AREA[z.a];return `<a class="slot" href="#/course/${slug(z)}" aria-label="${esc(lab(z.n))}"><div class="im" style="${p?`background-image:url(${p.thumb})`:`background:${A.c};color:${A.t}`}">${p?'':z.n}</div><div class="nm">${esc(route(z))}</div></a>`}).join('')}
 /* ---- 화면 ---- */
+function crumbs(items){return `<nav class="crumb" aria-label="${esc(t('crumbT'))}">`+items.map((x,i)=>i<items.length-1?`<a href="${x[1]}">${esc(x[0])}</a> › `:`<span aria-current="page">${esc(x[0])}</span>`).join('')+`</nav>`}
+function jump(){return `<div class="jump"><label for="jump">${esc(t('jumpT'))}</label><select id="jump"><option value="">${esc(t('jumpPh'))}</option>${Z.map(z=>`<option value="${slug(z)}">${esc(lab(z.n))} · ${esc(route(z))}</option>`).join('')}</select></div>`}
 function home(){
   const n=count();
   return `<div class="hero">${gg()}<div class="bubble"><h1>${esc(t('hiT'))}</h1><p>${esc(t('hi'))}</p></div></div>
-  <div class="home"><div class="panel"><div class="mapw">${mapSvg()}</div>${legend()}<p class="note">${esc(t('mapNote'))}</p></div>
-  <div class="panel"><h2>${esc(t('mPass'))}</h2><p><b>${n===0?esc(t('empty0')):esc(t('filled')(n))}</b></p><div class="bar" aria-hidden="true"><i style="width:${n/24*100}%"></i></div>
+  <div class="home"><div class="panel"><div class="mapw">${mapSvg()}</div>${legend()}${jump()}<p class="note">${esc(t('mapNote'))}</p></div>
+  <div class="panel side"><h2>${esc(t('mPass'))}</h2><p><b>${n===0?esc(t('empty0')):esc(t('filled')(n))}</b></p><div class="bar" aria-hidden="true"><i style="width:${n/24*100}%"></i></div>
   ${n===24?`<p>${esc(t('done'))}</p>`:''}
   <a class="btn main" href="#/courses">${esc(t('pick'))}</a><a class="btn line" href="#/passport">${esc(t('seePass'))}</a></div></div>`;
 }
 function courses(){
-  return `<h1>${esc(t('listT'))}</h1><p>${esc(t('listHi'))}</p>`+AI.map(a=>`<h2 style="margin:18px 0 8px">${esc(t('areas')[a])}</h2><div class="cards">${Z.filter(z=>z.a===a).map(z=>{const p=photos[z.id];return `<a class="card" href="#/course/${slug(z)}"><span class="tagc" style="background:${AREA[a].c};color:${AREA[a].t}">${esc(t('areas')[a])}</span>${p?` <span class="tagc" style="background:#2E7D32;color:#fff">✓</span>`:''}<h3>${esc(lab(z.n))}</h3><p>${esc(route(z))}</p></a>`}).join('')}</div>`).join('');
+  return crumbs([[t('mMap'),'#/'],[t('listT'),'#/courses']])+`<h1>${esc(t('listT'))}</h1><p>${esc(t('listHi'))}</p>`+AI.map(a=>`<h2 style="margin:18px 0 8px">${esc(t('areas')[a])}</h2><div class="cards">${Z.filter(z=>z.a===a).map(z=>{const p=photos[z.id];return `<a class="card" href="#/course/${slug(z)}"><span class="tagc" style="background:${AREA[a].c};color:${AREA[a].t}">${esc(t('areas')[a])}</span>${p?` <span class="tagc" style="background:#2E7D32;color:#fff">✓</span>`:''}<h3>${esc(lab(z.n))}</h3><p>${esc(route(z))}</p></a>`}).join('')}</div>`).join('');
 }
 function spotsList(s){return s.length?s.map(x=>`<div class="spot"><span>${esc(x)}</span><span class="chip">${esc(t('signSoon'))}</span></div>`).join(''):`<p>${esc(t('noSpots'))}</p>`}
 function course(z){
   const A=AREA[z.a],i=Z.indexOf(z),p=photos[z.id];
   const mains=Z.filter(x=>!x.isle),k=mains.indexOf(z),pv=k>0?mains[k-1]:null,nx=k>=0&&k<mains.length-1?mains[k+1]:null;
   const subs=(z.sub||[]).map(s=>`<div style="margin-top:8px"><b>${esc(lab(s.n))}</b> ${esc(route(s))}${spotsList(s.s)}</div>`).join('');
-  return `<div class="band" style="background:${A.c};color:${A.t}"><div class="cat">${esc(t('areas')[z.a])}</div><h1>${esc(lab(z.n))}</h1><p>${esc(route(z))}</p></div>
+  return crumbs([[t('mMap'),'#/'],[t('listT'),'#/courses'],[lab(z.n),'']])+`<div class="band" style="background:${A.c};color:${A.t}"><div class="cat">${esc(t('areas')[z.a])}</div><h1>${esc(lab(z.n))}</h1><p>${esc(route(z))}</p></div>
   <p>${esc(t('detailHi'))}</p>
+  <p><a class="btn main" href="#/course/${slug(z)}/sign">${esc(t('goSign'))}</a><a class="btn sea" href="#/course/${slug(z)}/photo">${esc(t('goPhoto'))}</a></p>
   <div class="two"><div class="panel"><h2>${esc(t('spotsT'))}</h2>${spotsList(z.s)}</div>
   <div class="panel"><h2>${esc(t('storyT'))}</h2><p>${esc(t('storyWait'))}</p><h2 style="margin-top:14px">${esc(t('accT'))}</h2><p>${esc(t('accWait'))}</p></div></div>
   ${subs?`<div class="panel" style="margin-top:14px"><h2>${esc(t('subT'))}</h2>${subs}</div>`:''}
   ${p?`<div class="panel photo" style="margin-top:14px"><img src="${p.full}" alt="${esc(lab(z.n))}"><p class="note">${esc(t('saveTip'))}</p></div>`:''}
-  <p style="margin-top:14px"><a class="btn main" href="#/course/${slug(z)}/sign">${esc(t('goSign'))}</a><a class="btn sea" href="#/course/${slug(z)}/photo">${esc(t('goPhoto'))}</a><a class="btn line" href="#/courses">${esc(t('backList'))}</a></p>
+  <p style="margin-top:14px"><a class="btn line" href="#/courses">${esc(t('backList'))}</a></p>
   <div class="pn"><span>${pv?`<a href="#/course/${slug(pv)}">${esc(t('prev')(pv.n))}</a>`:''}</span><span>${nx?`<a href="#/course/${slug(nx)}">${esc(t('next')(nx.n))}</a>`:''}</span></div>`;
 }
 function sign(z){
   const all=[{name:null,s:z.s}].concat((z.sub||[]).map(s=>({name:lab(s.n),s:s.s})));
   const spots=all.flatMap(g=>g.s);
-  const cards=spots.length?spots.map(sp=>`<div class="panel" style="margin-top:12px"><div class="spot" style="border:0"><h2>${esc(sp)}</h2><span class="chip">${esc(t('review'))}</span></div><div class="steps">${[1,2,3].map(n=>`<div class="step"><b>${esc(t('stepN')(n))}</b>${esc(t('stepWait'))}</div>`).join('')}</div><p>${esc(t('signWait'))}</p></div>`).join(''):`<div class="empty" style="margin-top:12px">${esc(t('signWait'))}</div>`;
-  return `<h1>${esc(t('signT'))} · ${esc(lab(z.n))}</h1><p>${esc(t('signHi'))}</p>
+  const cards=`<div class="panel" style="margin-top:12px"><h2>${esc(t('signPreviewT'))}</h2><p>${esc(t('signPreview'))}</p><div class="steps">${[1,2,3].map(n=>`<div class="step"><b>${esc(t('stepN')(n))}</b>${esc(t('stepWait'))}</div>`).join('')}</div><span class="chip">${esc(t('review'))}</span></div>
+  <div class="panel" style="margin-top:12px"><h2>${esc(t('signList'))}</h2>${spots.length?spotsList(spots):''}<p>${esc(t('signWait'))}</p></div>`;
+  return crumbs([[t('mMap'),'#/'],[t('listT'),'#/courses'],[lab(z.n),'#/course/'+slug(z)],[t('signT'),'']])+`<h1>${esc(t('signT'))} · ${esc(lab(z.n))}</h1><p>${esc(t('signHi'))}</p>
   <div class="panel"><h2>${esc(t('labelT'))}</h2><p>${esc(t('labelBody'))}</p></div>${cards}
   <p style="margin-top:14px"><a class="btn sea" href="#/course/${slug(z)}/photo">${esc(t('goPhoto'))}</a><a class="btn line" href="#/course/${slug(z)}">${esc(lab(z.n))}</a></p>`;
 }
 function photoView(z){
   const p=photos[z.id];
-  return `<h1>${esc(t('photoT'))}</h1><p>${esc(lab(z.n))} · ${esc(route(z))}</p><p>${esc(t('photoHi'))}</p>
+  const mains=Z.filter(x=>!x.isle),k=mains.indexOf(z),nx=k>=0&&k<mains.length-1?mains[k+1]:null;
+  const ok=justSaved===z.id?`<div class="ok" role="status"><h2>${esc(count()===24?t('done'):t('got')(count()))}</h2><p>${esc(t('nextStep'))}</p><a class="btn main" href="#/">${esc(t('toMap'))}</a><a class="btn sea" href="#/passport">${esc(t('toPass'))}</a>${nx?`<a class="btn line" href="#/course/${slug(nx)}">${esc(t('toNext')(nx.n))}</a>`:''}</div>`:'';
+  justSaved=null;
+  return crumbs([[t('mMap'),'#/'],[t('listT'),'#/courses'],[lab(z.n),'#/course/'+slug(z)],[t('photoT'),'']])+ok+`<h1>${esc(t('photoT'))}</h1><p>${esc(lab(z.n))} · ${esc(route(z))}</p><p>${esc(t('photoHi'))}</p>
   ${p?`<div class="photo"><img src="${p.full}" alt="${esc(lab(z.n))}"><p class="note">${esc(t('saveTip'))}</p></div>`:''}
   <label for="memo" class="note">${esc(t('memoPh'))}</label><input class="memo" id="memo" maxlength="24" placeholder="${esc(t('memoPh'))}">
   <p><button class="btn main" id="cert">${esc(p?t('change'):t('pickPhoto'))}</button><button class="btn line" id="demo">${esc(t('demo'))}</button><a class="btn line" href="#/course/${slug(z)}">${esc(lab(z.n))}</a></p>`;
 }
 function passport(){
   const n=count();
-  return `<h1>${esc(t('passT'))}</h1><p>${esc(t('passHi'))}</p><div class="panel"><p><b>${n===0?esc(t('passEmpty')):esc(t('filled')(n))}</b></p><div class="bar" aria-hidden="true"><i style="width:${n/24*100}%"></i></div>${n===24?`<p>${esc(t('done'))}</p>`:''}${n===0?`<a class="btn main" href="#/courses">${esc(t('pickCourse'))}</a>`:''}</div><div class="grid">${slots()}</div>`;
+  return crumbs([[t('mMap'),'#/'],[t('passT'),'']])+`<h1>${esc(t('passT'))}</h1><p>${esc(t('passHi'))}</p><div class="panel"><p><b>${n===0?esc(t('passEmpty')):esc(t('filled')(n))}</b></p><div class="bar" aria-hidden="true"><i style="width:${n/24*100}%"></i></div>${n===24?`<p>${esc(t('done'))}</p>`:''}${n===0?`<a class="btn main" href="#/courses">${esc(t('pickCourse'))}</a>`:''}</div><div class="grid">${slots()}</div>`;
 }
 /* ---- 사진 ---- */
 function cover(ctx,img,x,y,w,h){const iw=img.width,ih=img.height,s=Math.max(w/iw,h/ih),sw=w/s,sh=h/s;ctx.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,x,y,w,h)}
@@ -266,9 +282,10 @@ function compose(z,img,memo){
   const th=document.createElement('canvas');th.width=th.height=240;cover(th.getContext('2d'),img,0,0,240,240);
   return {full:cv.toDataURL('image/jpeg',.82),thumb:th.toDataURL('image/jpeg',.78)};
 }
+let justSaved=null;
 function savePhoto(z,img,memo){
-  try{photos[z.id]=compose(z,img,memo);const ok=store.set('olle-photos',photos);
-    toast(count()===24?t('done'):(t('got')(count())+(ok?'':' '+t('noStore'))));render()}catch(e){toast(t('fail'))}
+  try{photos[z.id]=compose(z,img,memo);const ok=store.set('olle-photos',photos);justSaved=z.id;
+    if(!ok)toast(t('noStore'));render();window.scrollTo(0,0)}catch(e){toast(t('fail'))}
 }
 $('file').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';const z=cz();if(!f||!z)return;
   const m=$('memo')?$('memo').value.trim():'',u=URL.createObjectURL(f),img=new Image();
@@ -293,7 +310,7 @@ function render(){
   else if(r==='course'&&zBy(h[1])){const z=zBy(h[1]);cur='mList';
     if(h[2]==='sign'){html=sign(z);title=t('signT')+' · '+lab(z.n)}else if(h[2]==='photo'){html=photoView(z);title=t('photoT')}else{html=course(z);title=lab(z.n)}}
   else{html=home();cur='mMap'}
-  document.documentElement.lang=lang;document.title=title+' | '+t('brand');
+  document.documentElement.lang=lang;document.title=r==='home'||title===t('brand')?t('brand'):title+' | '+t('brand');
   $('brandT').textContent=t('brand');
   $('nav').innerHTML=[['mMap','#/'],['mList','#/courses'],['mPass','#/passport']].map(([k,u])=>`<a href="${u}"${k===cur?' aria-current="page"':''}>${esc(t(k))}</a>`).join('');
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
@@ -301,6 +318,7 @@ function render(){
   $('foot').textContent=t('foot');
   view.innerHTML=html;
   view.querySelectorAll('.cell').forEach(e=>{const go=()=>{location.hash='#/course/'+e.dataset.n};e.onclick=go;e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}}});
+  if($('jump'))$('jump').onchange=e=>{if(e.target.value)location.hash='#/course/'+e.target.value};
   if($('cert'))$('cert').onclick=()=>$('file').click();
   if($('demo'))$('demo').onclick=()=>{const z=cz();if(z)makeDemo(z)};
 }
