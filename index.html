@@ -167,6 +167,21 @@ h1{letter-spacing:-.01em}
 .rcard li{margin:2px 0}.rcard .pl{font-size:14px;color:var(--sub);margin:6px 0 0}
 .rcard .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 #recCount{font-weight:700;margin:12px 0 8px}
+.taste .prog,.prog{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+.prog b{font:400 22px Jua,"Noto Sans KR",sans-serif;color:var(--sea)}
+.prog .bar{flex:1;height:12px;border-radius:999px;background:#eadfcb;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,#F59A33,#F28C1B);border-radius:999px;transition:width .25s}
+.opts{display:grid;gap:10px;margin:14px 0 8px}
+.opt{position:relative;display:block}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt span{display:flex;align-items:center;min-height:58px;padding:12px 18px;border:2px solid #c9d3da;border-radius:16px;background:#fff;font:700 18px "Noto Sans KR",sans-serif;line-height:1.35}
+.opt input:checked+span{background:var(--sea);color:#fff;border-color:var(--sea);box-shadow:0 6px 14px -6px rgba(14,74,107,.55)}
+.opt input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.tmsg{min-height:24px;margin:4px 0;color:#B3261E;font-weight:700}
+.tnav{display:flex;justify-content:space-between;gap:10px;margin:6px 0}
+.tnav .btn{margin:0;flex:0 1 auto}
+.tags2{display:flex;flex-wrap:wrap;gap:6px}
+@media (prefers-reduced-motion:reduce){.prog .bar i{transition:none}}
 .photo img{border:1.5px solid var(--bd);border-radius:16px;box-shadow:var(--shadow)}
 .memo,.jump select{border:1.5px solid #c9bda6;border-radius:14px;background:#fff;transition:border-color .15s,box-shadow .15s}
 .memo:focus,.jump select:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 4px rgba(14,74,107,.18)}
@@ -405,7 +420,7 @@ function home(){
   <div class="home"><div class="panel"><div class="mapw">${mapSvg()}</div>${legend()}${jump()}<p class="note">${esc(t('mapNote'))}</p></div>
   <div class="panel side"><h2>${esc(t('mPass'))}</h2><p><b>${n===0?esc(t('empty0')):esc(t('filled')(n))}</b></p><div class="bar" aria-hidden="true"><i style="width:${n/24*100}%"></i></div>
   ${n===24?`<p>${esc(t('done'))}</p>`:''}
-  <a class="btn main" href="#/courses">${esc(t('pick'))}</a><a class="btn sea" href="#/recommend">${esc(rt('nav'))}</a><a class="btn line" href="#/passport">${esc(t('seePass'))}</a></div></div>`;
+  <a class="btn main" href="#/courses">${esc(t('pick'))}</a><a class="btn sea" href="#/taste/1">${esc(tt('crumb'))}</a><a class="btn line" href="#/passport">${esc(t('seePass'))}</a></div></div>`;
 }
 function courses(){
   return crumbs([[t('mMap'),'#/'],[t('listT'),'#/courses']])+`<h1>${esc(t('listT'))}</h1><p>${esc(t('listHi'))}</p>`+AI.map(a=>`<h2 style="margin:18px 0 8px">${esc(t('areas')[a])}</h2><div class="cards">${Z.filter(z=>z.a===a).map(z=>{const p=photos[z.id];return `<a class="card" href="#/course/${slug(z)}"><span class="tagc" style="background:${AREA[a].c};color:${AREA[a].t}">${esc(t('areas')[a])}</span>${p?` <span class="tagc" style="background:#2E7D32;color:#fff">✓</span>`:''}<h3>${esc(lab(z.n))}</h3><p>${esc(route(z))}</p></a>`}).join('')}</div>`).join('');
@@ -451,6 +466,7 @@ function recView(){
   const timeOpts=[['any',rt('any')],['short',rt('tShort')],['mid',rt('tMid')],['long',rt('tLong')]].map(([v,l])=>radio('time',v,l)).join('');
   const chk=(id,on,label)=>`<label class="rch"><input type="checkbox" id="${id}"${on?' checked':''}><span>${esc(label)}</span></label>`;
   return crumbs([[t('mMap'),'#/'],[rt('nav'),'']])+`<h1>${esc(rt('title'))}</h1><p>${esc(rt('hi'))}</p>
+  <p><a class="btn sea" href="#/taste/1">${esc(tt('crumb'))}</a></p>
   <div class="panel rec" id="recForm"><fieldset><legend>${esc(rt('area'))}</legend><div class="rrow">${areaOpts}</div></fieldset>
   <fieldset><legend>${esc(rt('time'))}</legend><div class="rrow">${timeOpts}</div></fieldset>
   <fieldset><legend>${esc(rt('dT'))}</legend><div class="rrow">${[['any',rt('any')],['1',rt('d1')],['2',rt('d2')],['3',rt('d3')]].map(([v,l])=>radio('diff',v,l)).join('')}</div></fieldset>
@@ -465,6 +481,76 @@ function bindRec(){
   $('recWheel').onchange=e=>{rec.wheel=e.target.checked;upd()};
   $('recTodo').onchange=e=>{rec.todo=e.target.checked;upd()};
   $('recReset').onclick=()=>{Object.assign(rec,{area:'any',time:'any',diff:'any',wheel:false,todo:false});render()};
+}
+/* ---- 취향 입력: 질문 4개를 한 화면에 하나씩 (#/taste/1 ~ #/taste/4, 결과 #/taste/result) ----
+   말투: docs/콘셉트.md (짧은 해요체, 권하는 말, 한 화면에 한 가지)
+   규칙: 난이도 상한 = min(누구와, 걷는 힘), 걷는 시간 상한 = 시간 질문. 풍경은 코스별 자료가 없어 추천에 쓰지 않아요. ---- */
+const TT={
+ko:{crumb:'취향으로 코스 찾기',q:['누구와 가나요?','얼마나 걸을 수 있나요?','시간은 얼마나 있나요?','어떤 풍경을 보고 싶나요?'],hint:['같이 걷는 사람에 맞는 길을 골라 볼게요.','편한 만큼만 걸어도 괜찮아요.','걷는 시간만 생각해 봐요.','마음에 드는 풍경을 골라 봐요.'],
+ o:{solo:'혼자 걸어요',friends:'친구나 연인과 걸어요',kids:'아이와 함께 걸어요',parents:'부모님과 함께 걸어요',easy:'천천히, 편하게 걸을래요',mid:'적당히 걸을 수 있어요',strong:'씩씩하게 오래 걸을 수 있어요',t4:'3~4시간쯤 있어요',t5:'반나절(5시간쯤) 있어요',tfull:'하루 종일 걸을 수 있어요',sea:'푸른 바다',oreum:'오름과 들판',town:'마을과 옛 이야기',any:'다 좋아요'},
+ next:'다음',back:'이전',home:'홈으로',rec:'추천 받기',pick:'하나를 골라 주세요.',prog:'진행',resT:'귤손이가 고른 길',resHi:'말해 준 취향에 맞는 길이에요. 한 걸음씩 골라 봐요.',found:n=>`${n}개 길을 찾았어요`,none:'맞는 길이 없어요. 취향을 한두 개 바꿔 볼까요?',again:'취향 다시 고르기',manual:'조건을 직접 고를래요',
+ viewNote:l=>`'${l}' 풍경은 코스별 풍경 정보가 아직 없어서 추천에 반영하지 못했어요. 준비되면 채울게요.`,cond:(s,h)=>`난이도 ${s} 이하 · ${h<99?h+'시간 이하':'시간 제한 없음'}`},
+en:{crumb:'Find a route by taste',q:['Who is walking with you?','How far can you walk?','How much time do you have?','What scenery would you like to see?'],hint:["I'll pick routes that suit your walking group.",'Walking only as much as feels good is fine.','Think only about the walking time.','Pick the view you like.'],
+ o:{solo:'I walk alone',friends:'With friends or a partner',kids:'With children',parents:'With my parents',easy:'Slowly and comfortably',mid:'A moderate walk',strong:'Strong and for long',t4:'About 3–4 hours',t5:'Half a day (about 5 hours)',tfull:'All day long',sea:'Blue sea',oreum:'Oreum hills and fields',town:'Villages and old stories',any:'Anything is fine'},
+ next:'Next',back:'Back',home:'Home',rec:'Get recommendations',pick:'Please choose one.',prog:'Progress',resT:'Routes Gyulsoni picked',resHi:'These routes fit what you told me. Let us choose step by step.',found:n=>`${n} route${n===1?'':'s'} found`,none:'No route matches. Shall we change one or two answers?',again:'Change my answers',manual:'I will choose conditions myself',
+ viewNote:l=>`Scenery ("${l}") is not linked to routes yet, so it was not used for this recommendation.`,cond:(s,h)=>`Difficulty up to ${s} · ${h<99?'up to '+h+' h':'no time limit'}`},
+zh:{crumb:'按喜好找路线',q:['和谁一起去?','能走多远?','有多少时间?','想看什么风景?'],hint:['我会挑选适合同行人的路线。','按自己舒服的程度走就好。','只需要考虑步行的时间。','选一个你喜欢的风景吧。'],
+ o:{solo:'我一个人走',friends:'和朋友或恋人',kids:'和孩子一起',parents:'和父母一起',easy:'慢慢走,轻松一点',mid:'适中就好',strong:'精力充沛,想走久一点',t4:'大约3~4小时',t5:'半天(约5小时)',tfull:'一整天都可以',sea:'蓝色大海',oreum:'岳(小火山)与原野',town:'村庄与往事',any:'都可以'},
+ next:'下一步',back:'上一步',home:'回首页',rec:'获取推荐',pick:'请选一个。',prog:'进度',resT:'Gyulsoni挑选的路线',resHi:'这些路线适合你说的喜好。一步一步来选吧。',found:n=>`找到${n}条路线`,none:'没有合适的路线。要不要改一两个选项?',again:'重新选择',manual:'我想自己选条件',
+ viewNote:l=>`“${l}”风景还没有和路线关联,所以这次推荐没有用到。`,cond:(s,h)=>`难度不超过${s} · ${h<99?h+'小时以内':'时间不限'}`},
+ja:{crumb:'好みでコースを探す',q:['だれと行きますか?','どのくらい歩けますか?','時間はどのくらいありますか?','どんな景色が見たいですか?'],hint:['一緒に歩く人に合う道を選びます。','楽に歩ける分だけで大丈夫です。','歩く時間だけ考えてみましょう。','気に入った景色を選んでみましょう。'],
+ o:{solo:'ひとりで歩きます',friends:'友だちや恋人と歩きます',kids:'子どもと一緒に歩きます',parents:'両親と一緒に歩きます',easy:'ゆっくり楽に歩きたい',mid:'ほどほどに歩けます',strong:'元気に長く歩けます',t4:'3〜4時間くらい',t5:'半日(5時間くらい)',tfull:'一日中歩けます',sea:'青い海',oreum:'オルムと野原',town:'村と昔の話',any:'どれでも好き'},
+ next:'次へ',back:'前へ',home:'ホームへ',rec:'おすすめを見る',pick:'ひとつ選んでください。',prog:'進み具合',resT:'Gyulsoniが選んだ道',resHi:'教えてくれた好みに合う道です。一歩ずつ選びましょう。',found:n=>`${n}コースが見つかりました`,none:'合うコースがありません。好みを1〜2つ変えてみませんか?',again:'好みを選び直す',manual:'条件を自分で選ぶ',
+ viewNote:l=>`「${l}」の景色はコースにまだ結びついていないため、今回のおすすめには使っていません。`,cond:(s,h)=>`難易度${s}まで · ${h<99?h+'時間以内':'時間制限なし'}`},
+ru:{crumb:'Подбор по вкусу',q:['С кем вы идёте?','Сколько вы можете пройти?','Сколько у вас времени?','Какой пейзаж хотите увидеть?'],hint:['Подберу маршруты для вашей компании.','Можно идти лишь столько, сколько комфортно.','Думайте только о времени в пути.','Выберите пейзаж по душе.'],
+ o:{solo:'Иду один',friends:'С друзьями или с партнёром',kids:'С детьми',parents:'С родителями',easy:'Медленно и спокойно',mid:'В умеренном темпе',strong:'Бодро и долго',t4:'Около 3–4 часов',t5:'Полдня (около 5 часов)',tfull:'Целый день',sea:'Синее море',oreum:'Холмы-орымы и поля',town:'Деревни и старые истории',any:'Всё нравится'},
+ next:'Далее',back:'Назад',home:'На главную',rec:'Получить рекомендации',pick:'Выберите один вариант.',prog:'Шаг',resT:'Маршруты, которые выбрал Gyulsoni',resHi:'Эти маршруты подходят под ваши ответы. Выбираем шаг за шагом.',found:n=>`Найдено маршрутов: ${n}`,none:'Подходящих маршрутов нет. Может, изменить один-два ответа?',again:'Выбрать заново',manual:'Выберу условия сам',
+ viewNote:l=>`Пейзаж («${l}») пока не связан с маршрутами, поэтому в рекомендации не учтён.`,cond:(s,h)=>`Сложность не выше ${s} · ${h<99?'до '+h+' ч':'без ограничения по времени'}`},
+fr:{crumb:'Trouver selon mes goûts',q:['Avec qui y allez-vous ?',"Jusqu'où pouvez-vous marcher ?",'De combien de temps disposez-vous ?','Quel paysage aimeriez-vous voir ?'],hint:["Je choisirai des parcours adaptés à vos compagnons de marche.","Marcher juste ce qui vous convient, c'est très bien.",'Pensez seulement au temps de marche.','Choisissez le paysage qui vous plaît.'],
+ o:{solo:'Je marche seul(e)',friends:'Avec des amis ou mon partenaire',kids:'Avec des enfants',parents:'Avec mes parents',easy:'Lentement et confortablement',mid:'Une marche modérée',strong:"Longtemps et d'un bon pas",t4:'Environ 3 à 4 heures',t5:'Une demi-journée (environ 5 heures)',tfull:'Toute la journée',sea:'La mer bleue',oreum:'Collines oreum et champs',town:'Villages et vieilles histoires',any:'Tout me plaît'},
+ next:'Suivant',back:'Précédent',home:'Accueil',rec:'Voir les recommandations',pick:'Choisissez une réponse.',prog:'Progression',resT:'Les parcours choisis par Gyulsoni',resHi:'Ces parcours correspondent à vos réponses. Avançons pas à pas.',found:n=>`${n} parcours trouvé${n>1?'s':''}`,none:"Aucun parcours ne correspond. Et si vous changiez une ou deux réponses ?",again:'Refaire mes choix',manual:'Je choisis moi-même les critères',
+ viewNote:l=>`Le paysage (« ${l} ») n'est pas encore relié aux parcours ; il n'a donc pas été utilisé.`,cond:(s,h)=>`Difficulté jusqu'à ${s} · ${h<99?"jusqu'à "+h+' h':'sans limite de temps'}`}
+};
+const tt=k=>(TT[lang]||TT.ko)[k];
+const TQ=[['who',['solo','friends','kids','parents']],['walk',['easy','mid','strong']],['time',['t4','t5','tfull']],['view',['sea','oreum','town','any']]];
+let taste=store.get('olle-taste',{});
+function tasteLimits(){
+  const d=Math.min({solo:3,friends:3,kids:1,parents:2}[taste.who]||3,{easy:1,mid:2,strong:3}[taste.walk]||3);
+  const h={t4:4,t5:5,tfull:99}[taste.time]||99;
+  return {d,h};
+}
+function tasteResults(){
+  const {d,h}=tasteLimits();
+  const all=Z.map(z=>{const f=(window.COURSE_FACTS||{})[z.n];if(!f)return null;const opts=f.opts.filter(o=>o.d<=d&&o.h[1]<=h);return opts.length?{z,f,opts}:null}).filter(Boolean);
+  const list=all.filter(m=>!photos[m.z.id]).concat(all.filter(m=>photos[m.z.id])); /* 아직 안 걸은 코스를 먼저 */
+  const chips=TQ.map(([k])=>`<span class="tagc" style="background:#e3eef4">${esc(tt('o')[taste[k]])}</span>`).join(' ');
+  return `<div class="prog"><b>${esc(tt('crumb'))}</b></div><h1>${esc(tt('resT'))}</h1><p>${esc(tt('resHi'))}</p>
+  <p class="tags2">${chips}</p><p class="note">${esc(tt('cond')('★'.repeat(d)+'☆'.repeat(3-d),h))}</p>
+  ${taste.view&&taste.view!=='any'?`<p class="note">${esc(tt('viewNote')(tt('o')[taste.view]))}</p>`:''}
+  <p id="recCount">${esc(list.length?tt('found')(list.length):tt('none'))}</p>${list.length?`<div class="cards">${list.map(recCard).join('')}</div>`:''}
+  <p><a class="btn sea" href="#/taste/1">${esc(tt('again'))}</a><a class="btn line" href="#/recommend">${esc(tt('manual'))}</a></p>
+  <p class="note">${esc(rt('src'))}</p><p class="note">${esc(rt('srcDiff'))}</p>`;
+}
+function tasteView(arg){
+  if(arg==='result'){
+    const miss=TQ.findIndex(([k])=>!taste[k]);
+    if(miss>=0){location.hash='#/taste/'+(miss+1);return ''}
+    return tasteResults();
+  }
+  let n=parseInt(arg,10);if(!(n>=1&&n<=4))n=1;
+  const [k,opts]=TQ[n-1];
+  const radios=opts.map(v=>`<label class="opt"><input type="radio" name="${k}" value="${v}"${taste[k]===v?' checked':''}><span>${esc(tt('o')[v])}</span></label>`).join('');
+  return `<div class="taste" data-n="${n}"><div class="prog"><b aria-label="${esc(tt('prog'))} ${n}/4">${n}/4</b><div class="bar" role="progressbar" aria-label="${esc(tt('prog'))}" aria-valuemin="1" aria-valuemax="4" aria-valuenow="${n}"><i style="width:${n/4*100}%"></i></div></div>
+  <h1>${esc(tt('q')[n-1])}</h1><p>${esc(tt('hint')[n-1])}</p>
+  <div class="opts" role="radiogroup" aria-label="${esc(tt('q')[n-1])}">${radios}</div>
+  <p class="tmsg" id="tMsg" role="alert"></p>
+  <p class="tnav"><a class="btn line" href="${n>1?'#/taste/'+(n-1):'#/'}">${esc(n>1?tt('back'):tt('home'))}</a><button type="button" class="btn main" id="tNext">${esc(n<4?tt('next'):tt('rec'))}</button></p></div>`;
+}
+function bindTaste(){
+  const box=document.querySelector('.taste');if(!box)return;
+  const n=+box.dataset.n,k=TQ[n-1][0];
+  box.querySelectorAll('input[type=radio]').forEach(i=>i.onchange=()=>{taste[k]=i.value;store.set('olle-taste',taste);$('tMsg').textContent=''});
+  $('tNext').onclick=()=>{if(!taste[k]){$('tMsg').textContent=tt('pick');return}location.hash=n<4?'#/taste/'+(n+1):'#/taste/result'};
 }
 function spotsList(s){return s.length?s.map(x=>`<div class="spot"><span>${esc(x)}</span><span class="chip">${esc(t('signSoon'))}</span></div>`).join(''):`<p>${esc(t('noSpots'))}</p>`}
 /* ---- 제주 이야기(AI 자리): 연결 안 함·실패·자료 없음이면 예전 고정 문구를 그대로 보여 줘요 ---- */
@@ -584,6 +670,7 @@ function render(){
   if(r==='courses'){html=courses();cur='mList';title=t('listT')}
   else if(r==='passport'){html=passport();cur='mPass';title=t('passT')}
   else if(r==='recommend'){html=recView();cur='mRec';title=rt('title')}
+  else if(r==='taste'){html=tasteView(h[1]);cur='mRec';title=h[1]==='result'?tt('resT'):(tt('q')[(parseInt(h[1],10)||1)-1]||tt('crumb'))}
   else if(r==='course'&&zBy(h[1])){const z=zBy(h[1]);cur='mList';
     if(h[2]==='sign'){html=sign(z);title=t('signT')+' · '+lab(z.n)}else if(h[2]==='photo'){html=photoView(z);title=t('photoT')}else{html=course(z);title=lab(z.n)}}
   else{html=home();cur='mMap'}
@@ -598,7 +685,7 @@ function render(){
   if($('jump'))$('jump').onchange=e=>{if(e.target.value)location.hash='#/course/'+e.target.value};
   if($('cert'))$('cert').onclick=()=>$('file').click();
   if($('demo'))$('demo').onclick=()=>{const z=cz();if(z)makeDemo(z)};
-  bindStory();bindRec();
+  bindStory();bindRec();bindTaste();
 }
 let last=null;
 function route_(){const k=location.hash;render();if(last!==k){window.scrollTo(0,0);if(last!==null)view.focus({preventScroll:true})}last=k}
