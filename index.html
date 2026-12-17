@@ -181,6 +181,8 @@ h1{letter-spacing:-.01em}
 .tnav{display:flex;justify-content:space-between;gap:10px;margin:6px 0}
 .tnav .btn{margin:0;flex:0 1 auto}
 .tags2{display:flex;flex-wrap:wrap;gap:6px}
+.nmh{margin:14px 0 6px}.nearw{display:flex;flex-direction:column;gap:4px}.nearw .note{margin:2px 4px 8px}
+#nmNear[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.prog .bar i{transition:none}}
 .photo img{border:1.5px solid var(--bd);border-radius:16px;box-shadow:var(--shadow)}
 .memo,.jump select{border:1.5px solid #c9bda6;border-radius:14px;background:#fff;transition:border-color .15s,box-shadow .15s}
@@ -213,6 +215,7 @@ footer{border-top:1.5px solid var(--bd);margin-top:8px}
 <script src="data/stories.js"></script>
 <script src="storyai.js"></script>
 <script src="data/course-facts.js"></script>
+<script src="reco.js"></script>
 <script>
 {
 const T={
@@ -427,12 +430,12 @@ function courses(){
 }
 /* ---- 코스 추천: 조건을 고르면 맞는 코스를 보여 줘요 (데이터: data/course-facts.js) ---- */
 const RT={
-ko:{nav:'코스 추천',title:'나에게 맞는 올레코스 찾기',hi:'원하는 조건을 고르면 귤손이가 맞는 코스를 보여 줘요.',area:'제주의 어느 쪽이 좋아요?',any:'상관없어요',isle:'섬',time:'얼마나 걸을까요?',tShort:'짧게 · 5시간 이하',tMid:'보통 · 6시간까지',tLong:'길게 · 7시간 이상',more:'함께 고를 조건',wheel:'휠체어가 갈 수 있는 구간이 있는 코스',todo:'아직 안 걸은 코스만',found:n=>`${n}개 코스를 찾았어요`,none:'조건에 맞는 코스가 없어요. 조건을 한두 개 풀어 보세요.',reset:'조건 지우기',first:'귤손이의 첫 추천',done:'걸은 코스 ✓',hu:'시간',dT:'난이도는 어느 정도가 좋아요?',d1:'쉬운 편 ★☆☆',d2:'보통 ★★☆',d3:'도전 ★★★',dLabel:'난이도',srcDiff:'난이도는 제주올레 공식 사이트 코스 페이지 기준이에요. 거리·시간은 공공데이터 기준이라, 공식 사이트 코스 페이지의 수치와 다른 코스가 많아요. 걷기 전에 공식 사이트에서 확인해 주세요.',kmNA:'거리는 확인 중',loop:'출발한 곳으로 돌아와요',wheelTag:'휠체어 구간 있음(일부)',src:'거리·시간·출발·도착: 공공데이터포털 「올레코스현황」(2026-07-31). 휠체어 정보: 제주올레 공식 사이트 코스 페이지. 코스는 바뀔 수 있으니 공식 사이트에서 최신 정보를 확인해 주세요.'},
-en:{nav:'Find a route',title:'Find an Olle route for you',hi:'Pick what you like and Gyulsoni will show matching routes.',area:'Which part of Jeju?',any:'Anywhere',isle:'Islands',time:'How long do you want to walk?',tShort:'Short · up to 5 h',tMid:'Medium · up to 6 h',tLong:'Long · 7 h or more',more:'Also',wheel:'Has wheelchair-accessible sections',todo:'Only routes I have not walked yet',found:n=>`${n} route${n===1?'':'s'} found`,none:'No route matches. Try removing one or two choices.',reset:'Clear choices',first:"Gyulsoni's first pick",done:'Walked ✓',hu:' h',dT:'How demanding?',d1:'Easy ★☆☆',d2:'Moderate ★★☆',d3:'Challenging ★★★',dLabel:'Difficulty',srcDiff:'Difficulty follows the course pages of the official Jeju Olle site. Distance and time come from open data, so many routes differ from the official pages. Please check the official site before you walk.',kmNA:'Distance being checked',loop:'returns to the start',wheelTag:'Wheelchair sections (partly)',src:'Distance, time, start and end: Public Data Portal "Olle course status" (2026-07-31). Wheelchair info: course pages on the official Jeju Olle site. Routes can change, so please check the official site.'},
-zh:{nav:'找路线',title:'找到适合我的偶来路线',hi:'选择你喜欢的条件,Gyulsoni会为你推荐合适的路线。',area:'想去济州哪一带?',any:'都可以',isle:'岛屿',time:'想走多久?',tShort:'短 · 5小时以内',tMid:'中 · 最多6小时',tLong:'长 · 7小时以上',more:'其他条件',wheel:'有轮椅可通行路段的路线',todo:'只看还没走过的路线',found:n=>`找到${n}条路线`,none:'没有符合条件的路线。请放宽一两个条件。',reset:'清除条件',first:'Gyulsoni的首选推荐',done:'已走过 ✓',hu:'小时',dT:'想要什么难度?',d1:'轻松 ★☆☆',d2:'适中 ★★☆',d3:'挑战 ★★★',dLabel:'难度',srcDiff:'难度以济州偶来官网路线页面为准。距离和时间来自公开数据,与官网页面数值不一致的路线很多。出发前请在官网确认。',kmNA:'距离确认中',loop:'回到出发地',wheelTag:'有轮椅路段(部分)',src:'距离、时间、起终点:公共数据门户“偶来路线现状”(2026-07-31)。轮椅信息:济州偶来官网路线页面。路线可能变更,请以官网为准。'},
-ja:{nav:'コースを探す',title:'あなたに合うオルレコース',hi:'好きな条件を選ぶと、Gyulsoniが合うコースを案内します。',area:'どのあたりがいい?',any:'どこでも',isle:'島',time:'どれくらい歩く?',tShort:'短め・5時間以内',tMid:'普通・6時間まで',tLong:'長め・7時間以上',more:'ほかの条件',wheel:'車いすで通れる区間があるコース',todo:'まだ歩いていないコースだけ',found:n=>`${n}コースが見つかりました`,none:'条件に合うコースがありません。条件を1〜2つ外してみてください。',reset:'条件をクリア',first:'Gyulsoniのいちおし',done:'歩いた ✓',hu:'時間',dT:'難易度はどのくらい?',d1:'やさしめ ★☆☆',d2:'普通 ★★☆',d3:'挑戦 ★★★',dLabel:'難易度',srcDiff:'難易度は済州オルレ公式サイトのコースページに基づきます。距離と時間は公共データのため、公式サイトの数値と異なるコースが多くあります。歩く前に公式サイトでご確認ください。',kmNA:'距離は確認中',loop:'出発地に戻ります',wheelTag:'車いす区間あり(一部)',src:'距離・時間・出発/到着:公共データポータル「オルレコース現況」(2026-07-31)。車いす情報:済州オルレ公式サイトのコースページ。コースは変わることがあるので、公式サイトで確認してください。'},
-ru:{nav:'Подбор маршрута',title:'Подберите маршрут Олле',hi:'Выберите условия — Gyulsoni покажет подходящие маршруты.',area:'Какая часть острова?',any:'Любая',isle:'Острова',time:'Сколько идти?',tShort:'Коротко · до 5 ч',tMid:'Средне · до 6 ч',tLong:'Долго · 7 ч и больше',more:'Ещё условия',wheel:'Есть участки для инвалидных колясок',todo:'Только маршруты, которые я ещё не прошёл',found:n=>`Найдено маршрутов: ${n}`,none:'Подходящих маршрутов нет. Попробуйте убрать одно-два условия.',reset:'Сбросить',first:'Первый выбор Gyulsoni',done:'Пройден ✓',hu:' ч',dT:'Какая сложность?',d1:'Лёгкий ★☆☆',d2:'Средний ★★☆',d3:'Сложный ★★★',dLabel:'Сложность',srcDiff:'Сложность указана по страницам маршрутов на официальном сайте Чеджу Олле. Расстояние и время взяты из открытых данных, поэтому у многих маршрутов они отличаются от официальных страниц. Перед выходом проверьте официальный сайт.',kmNA:'Расстояние уточняется',loop:'возвращается к старту',wheelTag:'Есть участки для колясок (часть)',src:'Расстояние, время, старт и финиш: портал открытых данных, «Состояние маршрутов Олле» (2026-07-31). Данные о колясках: страницы маршрутов на официальном сайте Чеджу Олле. Маршруты могут меняться — проверяйте на официальном сайте.'},
-fr:{nav:'Trouver un parcours',title:'Trouvez votre parcours Olle',hi:'Choisissez vos critères et Gyulsoni vous montre les parcours qui conviennent.',area:"Quelle partie de l'île ?",any:'Peu importe',isle:'Îles',time:'Combien de temps marcher ?',tShort:'Court · 5 h maximum',tMid:"Moyen · jusqu'à 6 h",tLong:'Long · 7 h ou plus',more:'Autres critères',wheel:'Avec des tronçons accessibles en fauteuil roulant',todo:'Seulement les parcours pas encore faits',found:n=>`${n} parcours trouvé${n>1?'s':''}`,none:'Aucun parcours ne correspond. Essayez de retirer un ou deux critères.',reset:'Effacer',first:'Premier choix de Gyulsoni',done:'Fait ✓',hu:' h',dT:'Quelle difficulté ?',d1:'Facile ★☆☆',d2:'Moyen ★★☆',d3:'Exigeant ★★★',dLabel:'Difficulté',srcDiff:"La difficulté suit les pages des parcours du site officiel de Jeju Olle. Distances et durées viennent des données ouvertes ; elles diffèrent de celles du site officiel pour beaucoup de parcours. Vérifiez le site officiel avant de partir.",kmNA:'Distance en cours de vérification',loop:'retour au point de départ',wheelTag:'Tronçons en fauteuil (en partie)',src:"Distance, durée, départ et arrivée : portail des données publiques, « État des parcours Olle » (2026-07-31). Info fauteuil : pages des parcours du site officiel de Jeju Olle. Les parcours peuvent changer ; vérifiez sur le site officiel."}
+ko:{nav:'코스 추천',title:'나에게 맞는 올레코스 찾기',hi:'원하는 조건을 고르면 귤손이가 맞는 코스를 보여 줘요.',area:'제주의 어느 쪽이 좋아요?',any:'상관없어요',isle:'섬',time:'얼마나 걸을까요?',tShort:'짧게 · 5시간 이하',tMid:'보통 · 6시간까지',tLong:'길게 · 7시간 이상',more:'함께 고를 조건',wheel:'휠체어가 갈 수 있는 구간이 있는 코스',todo:'아직 안 걸은 코스만',found:n=>`${n}개 코스를 찾았어요`,none:'조건에 맞는 코스가 없어요. 조건을 한두 개 풀어 보세요.',reset:'조건 지우기',first:'귤손이의 첫 추천',done:'걸은 코스 ✓',hu:'시간',nearT:'조건을 조금 풀면 이런 코스가 있어요',aiOff:'AI 추천은 아직 연결 전이에요. 대신 조건에 가장 가까운 코스를 보여 드려요.',aiWait:'AI가 코스를 고르는 중이에요…',aiT:'AI가 고른 코스',aiFail:'AI가 답하지 못했어요. 대신 조건에 가장 가까운 코스를 보여 드려요.',diffs:'다른 조건',mk:{area:'지역',time:'시간',diff:'난이도',wheel:'휠체어',todo:'안 걸은 코스'},dT:'난이도는 어느 정도가 좋아요?',d1:'쉬운 편 ★☆☆',d2:'보통 ★★☆',d3:'도전 ★★★',dLabel:'난이도',srcDiff:'난이도는 제주올레 공식 사이트 코스 페이지 기준이에요. 거리·시간은 공공데이터 기준이라, 공식 사이트 코스 페이지의 수치와 다른 코스가 많아요. 걷기 전에 공식 사이트에서 확인해 주세요.',kmNA:'거리는 확인 중',loop:'출발한 곳으로 돌아와요',wheelTag:'휠체어 구간 있음(일부)',src:'거리·시간·출발·도착: 공공데이터포털 「올레코스현황」(2026-07-31). 휠체어 정보: 제주올레 공식 사이트 코스 페이지. 코스는 바뀔 수 있으니 공식 사이트에서 최신 정보를 확인해 주세요.'},
+en:{nav:'Find a route',title:'Find an Olle route for you',hi:'Pick what you like and Gyulsoni will show matching routes.',area:'Which part of Jeju?',any:'Anywhere',isle:'Islands',time:'How long do you want to walk?',tShort:'Short · up to 5 h',tMid:'Medium · up to 6 h',tLong:'Long · 7 h or more',more:'Also',wheel:'Has wheelchair-accessible sections',todo:'Only routes I have not walked yet',found:n=>`${n} route${n===1?'':'s'} found`,none:'No route matches. Try removing one or two choices.',reset:'Clear choices',first:"Gyulsoni's first pick",done:'Walked ✓',hu:' h',nearT:'Routes that nearly fit',aiOff:'AI recommendations are not connected yet, so here are the routes closest to your choices.',aiWait:'AI is picking routes…',aiT:'Routes picked by AI',aiFail:'AI could not answer, so here are the routes closest to your choices.',diffs:'Differs',mk:{area:'area',time:'time',diff:'difficulty',wheel:'wheelchair',todo:'not yet walked'},dT:'How demanding?',d1:'Easy ★☆☆',d2:'Moderate ★★☆',d3:'Challenging ★★★',dLabel:'Difficulty',srcDiff:'Difficulty follows the course pages of the official Jeju Olle site. Distance and time come from open data, so many routes differ from the official pages. Please check the official site before you walk.',kmNA:'Distance being checked',loop:'returns to the start',wheelTag:'Wheelchair sections (partly)',src:'Distance, time, start and end: Public Data Portal "Olle course status" (2026-07-31). Wheelchair info: course pages on the official Jeju Olle site. Routes can change, so please check the official site.'},
+zh:{nav:'找路线',title:'找到适合我的偶来路线',hi:'选择你喜欢的条件,Gyulsoni会为你推荐合适的路线。',area:'想去济州哪一带?',any:'都可以',isle:'岛屿',time:'想走多久?',tShort:'短 · 5小时以内',tMid:'中 · 最多6小时',tLong:'长 · 7小时以上',more:'其他条件',wheel:'有轮椅可通行路段的路线',todo:'只看还没走过的路线',found:n=>`找到${n}条路线`,none:'没有符合条件的路线。请放宽一两个条件。',reset:'清除条件',first:'Gyulsoni的首选推荐',done:'已走过 ✓',hu:'小时',nearT:'放宽一点条件,有这些路线',aiOff:'AI推荐尚未连接,先为你显示最接近条件的路线。',aiWait:'AI正在挑选路线…',aiT:'AI挑选的路线',aiFail:'AI没有回答,先为你显示最接近条件的路线。',diffs:'不符合',mk:{area:'地区',time:'时间',diff:'难度',wheel:'轮椅',todo:'未走过'},dT:'想要什么难度?',d1:'轻松 ★☆☆',d2:'适中 ★★☆',d3:'挑战 ★★★',dLabel:'难度',srcDiff:'难度以济州偶来官网路线页面为准。距离和时间来自公开数据,与官网页面数值不一致的路线很多。出发前请在官网确认。',kmNA:'距离确认中',loop:'回到出发地',wheelTag:'有轮椅路段(部分)',src:'距离、时间、起终点:公共数据门户“偶来路线现状”(2026-07-31)。轮椅信息:济州偶来官网路线页面。路线可能变更,请以官网为准。'},
+ja:{nav:'コースを探す',title:'あなたに合うオルレコース',hi:'好きな条件を選ぶと、Gyulsoniが合うコースを案内します。',area:'どのあたりがいい?',any:'どこでも',isle:'島',time:'どれくらい歩く?',tShort:'短め・5時間以内',tMid:'普通・6時間まで',tLong:'長め・7時間以上',more:'ほかの条件',wheel:'車いすで通れる区間があるコース',todo:'まだ歩いていないコースだけ',found:n=>`${n}コースが見つかりました`,none:'条件に合うコースがありません。条件を1〜2つ外してみてください。',reset:'条件をクリア',first:'Gyulsoniのいちおし',done:'歩いた ✓',hu:'時間',nearT:'条件を少しゆるめると、こんなコースがあります',aiOff:'AIのおすすめはまだ接続前です。代わりに条件に最も近いコースを表示します。',aiWait:'AIがコースを選んでいます…',aiT:'AIが選んだコース',aiFail:'AIが答えられませんでした。代わりに条件に最も近いコースを表示します。',diffs:'合わない条件',mk:{area:'地域',time:'時間',diff:'難易度',wheel:'車いす',todo:'未踏のコース'},dT:'難易度はどのくらい?',d1:'やさしめ ★☆☆',d2:'普通 ★★☆',d3:'挑戦 ★★★',dLabel:'難易度',srcDiff:'難易度は済州オルレ公式サイトのコースページに基づきます。距離と時間は公共データのため、公式サイトの数値と異なるコースが多くあります。歩く前に公式サイトでご確認ください。',kmNA:'距離は確認中',loop:'出発地に戻ります',wheelTag:'車いす区間あり(一部)',src:'距離・時間・出発/到着:公共データポータル「オルレコース現況」(2026-07-31)。車いす情報:済州オルレ公式サイトのコースページ。コースは変わることがあるので、公式サイトで確認してください。'},
+ru:{nav:'Подбор маршрута',title:'Подберите маршрут Олле',hi:'Выберите условия — Gyulsoni покажет подходящие маршруты.',area:'Какая часть острова?',any:'Любая',isle:'Острова',time:'Сколько идти?',tShort:'Коротко · до 5 ч',tMid:'Средне · до 6 ч',tLong:'Долго · 7 ч и больше',more:'Ещё условия',wheel:'Есть участки для инвалидных колясок',todo:'Только маршруты, которые я ещё не прошёл',found:n=>`Найдено маршрутов: ${n}`,none:'Подходящих маршрутов нет. Попробуйте убрать одно-два условия.',reset:'Сбросить',first:'Первый выбор Gyulsoni',done:'Пройден ✓',hu:' ч',nearT:'Если немного смягчить условия',aiOff:'Рекомендации ИИ пока не подключены, поэтому показываем маршруты, ближе всего подходящие под условия.',aiWait:'ИИ подбирает маршруты…',aiT:'Маршруты, выбранные ИИ',aiFail:'ИИ не смог ответить, поэтому показываем маршруты, ближе всего подходящие под условия.',diffs:'Не совпадает',mk:{area:'район',time:'время',diff:'сложность',wheel:'коляска',todo:'не пройден'},dT:'Какая сложность?',d1:'Лёгкий ★☆☆',d2:'Средний ★★☆',d3:'Сложный ★★★',dLabel:'Сложность',srcDiff:'Сложность указана по страницам маршрутов на официальном сайте Чеджу Олле. Расстояние и время взяты из открытых данных, поэтому у многих маршрутов они отличаются от официальных страниц. Перед выходом проверьте официальный сайт.',kmNA:'Расстояние уточняется',loop:'возвращается к старту',wheelTag:'Есть участки для колясок (часть)',src:'Расстояние, время, старт и финиш: портал открытых данных, «Состояние маршрутов Олле» (2026-07-31). Данные о колясках: страницы маршрутов на официальном сайте Чеджу Олле. Маршруты могут меняться — проверяйте на официальном сайте.'},
+fr:{nav:'Trouver un parcours',title:'Trouvez votre parcours Olle',hi:'Choisissez vos critères et Gyulsoni vous montre les parcours qui conviennent.',area:"Quelle partie de l'île ?",any:'Peu importe',isle:'Îles',time:'Combien de temps marcher ?',tShort:'Court · 5 h maximum',tMid:"Moyen · jusqu'à 6 h",tLong:'Long · 7 h ou plus',more:'Autres critères',wheel:'Avec des tronçons accessibles en fauteuil roulant',todo:'Seulement les parcours pas encore faits',found:n=>`${n} parcours trouvé${n>1?'s':''}`,none:'Aucun parcours ne correspond. Essayez de retirer un ou deux critères.',reset:'Effacer',first:'Premier choix de Gyulsoni',done:'Fait ✓',hu:' h',nearT:'Des parcours presque adaptés',aiOff:"Les recommandations par IA ne sont pas encore connectées ; voici les parcours les plus proches de vos choix.",aiWait:"L'IA choisit des parcours…",aiT:"Parcours choisis par l'IA",aiFail:"L'IA n'a pas pu répondre ; voici les parcours les plus proches de vos choix.",diffs:'Différence',mk:{area:'zone',time:'durée',diff:'difficulté',wheel:'fauteuil',todo:'pas encore fait'},dT:'Quelle difficulté ?',d1:'Facile ★☆☆',d2:'Moyen ★★☆',d3:'Exigeant ★★★',dLabel:'Difficulté',srcDiff:"La difficulté suit les pages des parcours du site officiel de Jeju Olle. Distances et durées viennent des données ouvertes ; elles diffèrent de celles du site officiel pour beaucoup de parcours. Vérifiez le site officiel avant de partir.",kmNA:'Distance en cours de vérification',loop:'retour au point de départ',wheelTag:'Tronçons en fauteuil (en partie)',src:"Distance, durée, départ et arrivée : portail des données publiques, « État des parcours Olle » (2026-07-31). Info fauteuil : pages des parcours du site officiel de Jeju Olle. Les parcours peuvent changer ; vérifiez sur le site officiel."}
 };
 const rt=k=>(RT[lang]||RT.ko)[k];
 const rec={area:'any',time:'any',diff:'any',wheel:false,todo:false};
@@ -455,10 +458,61 @@ function recCard(m,i){
   const tags=`<span class="tagc" style="background:${A.c};color:${A.t}">${esc(t('areas')[z.a])}</span>${z.isle?`<span class="tagc" style="background:#e3eef4">${esc(rt('isle'))}</span>`:''}${f.wheel?`<span class="tagc" style="background:#e3eef4">♿ ${esc(rt('wheelTag'))}</span>`:''}${done?`<span class="tagc" style="background:#2E7D32;color:#fff">${esc(rt('done'))}</span>`:''}${i===0?`<span class="tagc" style="background:var(--or);color:#1B2329">★ ${esc(rt('first'))}</span>`:''}`;
   return `<a class="card rcard${i===0?' pick':''}" href="#/course/${slug(z)}"><div class="tags">${tags}</div><h3>${esc(lab(z.n))}</h3><p>${esc(route(z))}</p><ul>${lines}</ul>${place?`<p class="pl">${place}</p>`:''}</a>`;
 }
+/* ---- 조건에 맞는 코스가 하나도 없을 때: AI 추천(연결됐을 때) → 안 되면 "조건에 가장 가까운 코스" ---- */
+const RC=window.RecoAI||{enabled:()=>false,buildRequest:()=>null,get:()=>Promise.resolve({ok:false})};
+let rcTok=0;
+function nearList(kind){
+  const F=window.COURSE_FACTS||{},L=kind==='taste'?tasteLimits():null,res=[];
+  Z.forEach(z=>{
+    const f=F[z.n];if(!f)return;const cv=[];
+    if(kind==='rec'){
+      if(!(rec.area==='any'||(rec.area==='isle'?z.isle:z.a===rec.area)))cv.push('area');
+      if(rec.wheel&&!f.wheel)cv.push('wheel');
+      if(rec.todo&&photos[z.id])cv.push('todo');
+    }
+    let best=null;
+    f.opts.forEach(o=>{
+      const ov=[];
+      if(kind==='rec'){
+        if(rec.time!=='any'&&!(rec.time==='short'?o.h[1]<=5:rec.time==='mid'?o.h[1]===6:o.h[1]>=7))ov.push('time');
+        if(rec.diff!=='any'&&o.d!==+rec.diff)ov.push('diff');
+      }else{if(o.h[1]>L.h)ov.push('time');if(o.d>L.d)ov.push('diff')}
+      if(!best||ov.length<best.ov.length)best={o,ov};
+    });
+    res.push({z,f,opts:[best.o],miss:cv.concat(best.ov)});
+  });
+  /* 어긋난 정도: 휠체어 3 > 지역 2 > 시간·난이도·안 걸은 코스 1 (많이 어긋날수록 뒤로) */
+  const W={wheel:3,area:2,time:1,diff:1,todo:1},cost=m=>m.miss.reduce((s,k)=>s+W[k],0);
+  return res.sort((a,b)=>cost(a)-cost(b)||a.miss.length-b.miss.length).slice(0,3);
+}
+function nearHtml(kind){
+  return nearList(kind).map(m=>`<div class="nearw">${recCard(m,-1)}<p class="note">${esc(rt('diffs'))}: ${esc(m.miss.map(k=>rt('mk')[k]).join(', '))}</p></div>`).join('');
+}
+function noMatchHtml(kind){
+  return `<div id="noMatch" data-k="${kind}"><h2 class="nmh">${esc(rt('nearT'))}</h2><p class="note" id="nmNote">${esc(RC.enabled()?rt('aiWait'):rt('aiOff'))}</p><div id="nmAi"></div><div class="cards" id="nmNear">${nearHtml(kind)}</div></div>`;
+}
+function rcRequest(kind){
+  const F=window.COURSE_FACTS||{};
+  const conds=kind==='taste'?(()=>{const L=tasteLimits();return {maxDifficulty:L.d,maxHours:L.h}})():{area:rec.area,time:rec.time,difficulty:rec.diff,wheelchair:rec.wheel,notYetWalked:rec.todo};
+  const catalog=Z.filter(z=>F[z.n]&&!(kind==='rec'&&rec.todo&&photos[z.id])).map(z=>({id:z.n,name:route(z),area:z.a,isle:!!z.isle,wheel:F[z.n].wheel,opts:F[z.n].opts.map(o=>({l:o.l||null,km:o.km,h:o.h,d:o.d}))}));
+  return RC.buildRequest(conds,catalog,lang);
+}
+async function noMatchRun(kind){
+  const box=$('noMatch');if(!box||box.dataset.k!==kind||!RC.enabled())return;
+  const tok=++rcTok,req=rcRequest(kind);
+  let r;try{r=await RC.get(req)}catch(e){r={ok:false}}
+  if(tok!==rcTok||!$('noMatch'))return; /* 그 사이 조건·화면이 바뀌었으면 쓰지 않아요 */
+  if(r&&r.ok){
+    const F=window.COURSE_FACTS||{};
+    const items=r.picks.map((p,i)=>{const z=Z.find(x=>x.n===p.course),f=F[p.course];return z&&f?`<div class="nearw">${recCard({z,f,opts:f.opts},i)}<p class="note"><span class="chip">${esc(t('aiLabel'))}</span> ${esc(p.reason)}</p></div>`:''}).join('');
+    box.querySelector('.nmh').textContent=rt('aiT');$('nmNote').textContent='';
+    $('nmAi').innerHTML=`<div class="cards">${items}</div>`;$('nmNear').hidden=true;
+  }else{$('nmNote').textContent=rt('aiFail')}
+}
 function recResults(){
   const all=Z.map(recMatch).filter(Boolean);
   const list=all.filter(m=>!photos[m.z.id]).concat(all.filter(m=>photos[m.z.id])); /* 아직 안 걸은 코스를 먼저 */
-  return `<p id="recCount">${esc(list.length?rt('found')(list.length):rt('none'))}</p>`+(list.length?`<div class="cards">${list.map(recCard).join('')}</div>`:'');
+  return `<p id="recCount">${esc(list.length?rt('found')(list.length):rt('none'))}</p>`+(list.length?`<div class="cards">${list.map(recCard).join('')}</div>`:noMatchHtml('rec'));
 }
 function recView(){
   const radio=(name,val,label)=>`<label class="rch"><input type="radio" name="${name}" value="${val}"${rec[name]===val?' checked':''}><span>${esc(label)}</span></label>`;
@@ -476,7 +530,8 @@ function recView(){
 }
 function bindRec(){
   if(!$('recForm'))return;
-  const upd=()=>{$('recOut').innerHTML=recResults()};
+  noMatchRun('rec');
+  const upd=()=>{rcTok++;$('recOut').innerHTML=recResults();noMatchRun('rec')};
   $('recForm').querySelectorAll('input[type=radio]').forEach(i=>i.onchange=()=>{rec[i.name]=i.value;upd()});
   $('recWheel').onchange=e=>{rec.wheel=e.target.checked;upd()};
   $('recTodo').onchange=e=>{rec.todo=e.target.checked;upd()};
@@ -527,7 +582,7 @@ function tasteResults(){
   return `<div class="prog"><b>${esc(tt('crumb'))}</b></div><h1>${esc(tt('resT'))}</h1><p>${esc(tt('resHi'))}</p>
   <p class="tags2">${chips}</p><p class="note">${esc(tt('cond')('★'.repeat(d)+'☆'.repeat(3-d),h))}</p>
   ${taste.view&&taste.view!=='any'?`<p class="note">${esc(tt('viewNote')(tt('o')[taste.view]))}</p>`:''}
-  <p id="recCount">${esc(list.length?tt('found')(list.length):tt('none'))}</p>${list.length?`<div class="cards">${list.map(recCard).join('')}</div>`:''}
+  <p id="recCount">${esc(list.length?tt('found')(list.length):tt('none'))}</p>${list.length?`<div class="cards">${list.map(recCard).join('')}</div>`:noMatchHtml('taste')}
   <p><a class="btn sea" href="#/taste/1">${esc(tt('again'))}</a><a class="btn line" href="#/recommend">${esc(tt('manual'))}</a></p>
   <p class="note">${esc(rt('src'))}</p><p class="note">${esc(rt('srcDiff'))}</p>`;
 }
@@ -547,6 +602,7 @@ function tasteView(arg){
   <p class="tnav"><a class="btn line" href="${n>1?'#/taste/'+(n-1):'#/'}">${esc(n>1?tt('back'):tt('home'))}</a><button type="button" class="btn main" id="tNext">${esc(n<4?tt('next'):tt('rec'))}</button></p></div>`;
 }
 function bindTaste(){
+  noMatchRun('taste');
   const box=document.querySelector('.taste');if(!box)return;
   const n=+box.dataset.n,k=TQ[n-1][0];
   box.querySelectorAll('input[type=radio]').forEach(i=>i.onchange=()=>{taste[k]=i.value;store.set('olle-taste',taste);$('tMsg').textContent=''});
