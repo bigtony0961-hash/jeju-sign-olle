@@ -14,7 +14,7 @@ window.STORIES = {
 
   /* ---------- 7코스 (사실 1·2·3·4) ---------- */
   '7|ko': { usedFacts: [1, 2, 3, 4], reviewed: false,
-    text: "7코스에서는 먼저 외돌개를 만나요. 서귀포 바다에 홀로 선 바위섬인데, 약 150만 년 전 화산 폭발로 생겼어요. 돔베낭길의 '돔베'는 제주어로 도마라는 뜻이고, 속골에서는 깊은 계곡이 바다까지 이어져요." },
+    text: "7코스에서는 먼저 외돌개를 만나요. 서귀포 바다에 홀로 선 바위섬인데 약 150만 년 전 화산 폭발로 생겼어요. 돔베낭길의 '돔베'는 제주어로 도마라는 뜻이고 속골에서는 깊은 계곡이 바다까지 이어져요." },
   '7|en': { usedFacts: [1, 2, 3, 4], reviewed: false,
     text: "On Route 7, you will first meet Oedolgae(외돌개), a rock island standing alone in the sea off Seogwipo. It was formed by a volcanic eruption about 1.5 million years ago. In Doembenanggil(돔베낭길), 'doembe' means a chopping board in the Jeju dialect, and at Sokgol(속골) a deep valley runs all the way to the sea." },
   '7|zh': { usedFacts: [1, 2, 3, 4], reviewed: false,
@@ -28,7 +28,7 @@ window.STORIES = {
 
   /* ---------- 1코스 (사실 1·2·6·4) ---------- */
   '1|ko': { usedFacts: [1, 2, 6, 4], reviewed: false,
-    text: "1코스는 제주올레에서 가장 먼저 열린 길이에요. 말미오름은 말 머리를 닮아 두산봉이라고도 하고, 정상에서 성산일출봉과 우도가 보여요. 성산일출봉은 약 5천 년 전 바다에서 일어난 화산 활동으로 생겼어요. 종달리 옛 소금밭에서는 바닷물을 가마솥에 끓여 소금을 만들었어요." },
+    text: "1코스는 제주올레에서 가장 먼저 열린 길이에요. 말미오름은 말 머리를 닮아 두산봉이라고도 하고 정상에서 성산일출봉과 우도가 보여요. 성산일출봉은 약 5천 년 전 바다에서 일어난 화산 활동으로 생겼어요. 종달리 옛 소금밭에서는 바닷물을 가마솥에 끓여 소금을 만들었어요." },
   '1|en': { usedFacts: [1, 2, 6, 4], reviewed: false,
     text: "Route 1 is the very first path that Jeju Olle opened. Malmi Oreum(말미오름) looks like a horse's head, so it is also called Dusanbong, and from its top you can see Seongsan Ilchulbong and Udo. Seongsan Ilchulbong was formed by volcanic activity under the sea about 5,000 years ago. At the old salt fields of Jongdal-ri(종달리), people boiled seawater in iron pots to make salt." },
   '1|zh': { usedFacts: [1, 2, 6, 4], reviewed: false,
@@ -42,7 +42,7 @@ window.STORIES = {
 
   /* ---------- 1-1코스 우도 (사실 1·2·3·4) ---------- */
   '1-1|ko': { usedFacts: [1, 2, 3, 4], reviewed: false,
-    text: "우도는 소가 누운 모습을 닮은 섬이에요. 우도봉은 소의 머리, 세비코지는 소의 꼬리로 여겨요. 홍조단괴해변은 우리나라에서 이곳에서만 볼 수 있는 하얀 백사장이고, 2004년에 천연기념물 제438호가 되었어요. 우도등대공원은 한국 최초의 등대 테마 공원이에요." },
+    text: "우도는 소가 누운 모습을 닮은 섬이에요. 우도봉은 소의 머리, 세비코지는 소의 꼬리로 여겨요. 홍조단괴해변은 우리나라에서 이곳에서만 볼 수 있는 하얀 백사장이고 2004년에 천연기념물 제438호가 되었어요. 우도등대공원은 한국 최초의 등대 테마 공원이에요." },
   '1-1|en': { usedFacts: [1, 2, 3, 4], reviewed: false,
     text: "Udo is an island shaped like a lying cow. Udobong(우도봉) is seen as the cow's head and Sebikoji(세비코지) as its tail. Hongjodangoe Beach(홍조단괴해변) is made of white red-algae deposits and shells, can be seen only here in Korea, and became Natural Monument No. 438 in 2004. Udo Lighthouse Park(우도등대공원) is Korea's first lighthouse theme park." },
   '1-1|zh': { usedFacts: [1, 2, 3, 4], reviewed: false,
