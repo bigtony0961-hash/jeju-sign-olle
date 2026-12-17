@@ -166,6 +166,11 @@ h1{letter-spacing:-.01em}
 .rcard ul{list-style:none;margin:8px 0 0;padding:0;font-size:15px}
 .rcard li{margin:2px 0}.rcard .pl{font-size:14px;color:var(--sub);margin:6px 0 0}
 .rcard .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.rimg{position:relative;aspect-ratio:1/1;max-width:340px;overflow:hidden;border-radius:12px;border:2px solid var(--ink);background:#FFF8EE;margin:-4px -4px 10px}
+.rimg img,.rimg svg{display:block;width:100%;height:100%;object-fit:cover}
+.rimg.noimg img{display:none}
+.rimg.noimg{background:#FFF8EE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 460'%3E%3Crect width='460' height='460' fill='%23FFF8EE'/%3E%3Ccircle cx='330' cy='120' r='46' fill='%23F28C1B'/%3E%3Cpath d='M0 300 Q80 250 160 285 T320 280 T460 262 V460 H0Z' fill='%232E7D32'/%3E%3Cpath d='M0 360 Q60 335 120 358 T240 356 T360 352 T460 346 V460 H0Z' fill='%230E4A6B'/%3E%3C/svg%3E") center/cover}
+.aiTag{position:absolute;right:6px;bottom:6px;font-size:12px;line-height:1;padding:4px 7px;border-radius:999px;background:rgba(255,248,238,.92);color:var(--ink);border:1px solid var(--ink)}
 #recCount{font-weight:700;margin:12px 0 8px}
 .taste .prog,.prog{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
 .prog b{font:400 22px Jua,"Noto Sans KR",sans-serif;color:var(--sea)}
@@ -216,6 +221,7 @@ footer{border-top:1.5px solid var(--bd);margin-top:8px}
 <script src="storyai.js"></script>
 <script src="data/course-facts.js"></script>
 <script src="reco.js"></script>
+<script src="data/course-images.js"></script>
 <script>
 {
 const T={
@@ -450,13 +456,29 @@ function recMatch(z){
   if(rec.todo&&photos[z.id])return null;
   return {z,f,opts};
 }
+/* ---- 코스 그림: images/ 의 AI 그림을 보여 주고, 없으면 프로젝트 색의 기본 그림 ---- */
+const IT={
+ko:{ai:'AI로 만든 이미지',def:'기본 그림',alt:n=>`${n} 예시 그림`,note:'코스 그림은 AI가 만든 예시이고 실제 풍경과 다를 수 있어요. 그림이 없는 코스는 기본 그림을 보여 드려요.'},
+en:{ai:'AI-made image',def:'Default picture',alt:n=>`Sample picture for ${n}`,note:'Route pictures are AI-made examples and may differ from the real scenery. Routes without a picture show a default one.'},
+zh:{ai:'AI生成的图片',def:'默认图片',alt:n=>`${n} 示例图`,note:'路线图片是AI生成的示例,可能与真实风景不同。没有图片的路线显示默认图片。'},
+ja:{ai:'AIが作った画像',def:'基本の絵',alt:n=>`${n} のイメージ画像`,note:'コースの絵はAIが作った例で、実際の景色と異なる場合があります。絵がないコースは基本の絵を表示します。'},
+ru:{ai:'Изображение создано ИИ',def:'Картинка по умолчанию',alt:n=>`Пример картинки: ${n}`,note:'Картинки маршрутов — примеры, созданные ИИ; они могут отличаться от реальных пейзажей. Для маршрутов без картинки показана стандартная.'},
+fr:{ai:"Image créée par l'IA",def:'Image par défaut',alt:n=>`Image d'exemple : ${n}`,note:"Les images des parcours sont des exemples créés par l'IA et peuvent différer des paysages réels. Les parcours sans image affichent une image par défaut."}
+};
+const it=k=>(IT[lang]||IT.ko)[k];
+const DEF_ART=`<svg viewBox="0 0 460 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="460" height="460" fill="#FFF8EE"/><circle cx="330" cy="120" r="46" fill="#F28C1B"/><path d="M0 300 Q80 250 160 285 T320 280 T460 262 V460 H0Z" fill="#2E7D32"/><path d="M0 360 Q60 335 120 358 T240 356 T360 352 T460 346 V460 H0Z" fill="#0E4A6B"/><path d="M0 400 Q60 385 120 398 T240 396 T360 394 T460 390" fill="none" stroke="#FFF8EE" stroke-width="4" stroke-linecap="round"/></svg>`;
+function courseImg(z){
+  const src=(window.COURSE_IMAGES||{})[z.n];
+  if(src)return `<div class="rimg"><img src="${esc(src)}" alt="${esc(it('alt')(lab(z.n)))}" width="460" height="460" onerror="this.parentNode.classList.add('noimg')"><span class="aiTag">${esc(it('ai'))}</span></div>`;
+  return `<div class="rimg def">${DEF_ART}<span class="aiTag">${esc(it('def'))}</span></div>`;
+}
 function recCard(m,i){
   const {z,f,opts}=m,A=AREA[z.a],done=!!photos[z.id];
   const lines=opts.map(o=>`<li>${o.l?`<b>${esc(o.l)}</b> · `:''}${o.km?`${o.km}km`:esc(rt('kmNA'))} · ${o.h[0]}~${o.h[1]}${esc(rt('hu'))} · ${esc(rt('dLabel'))} ${'★'.repeat(o.d)}${'☆'.repeat(3-o.d)}</li>`).join('');
   const o=opts.find(x=>x.from);
   const place=o?(o.from===o.to?`${esc(o.from)} (${esc(rt('loop'))})`:`${esc(o.from)} → ${esc(o.to)}`):'';
   const tags=`<span class="tagc" style="background:${A.c};color:${A.t}">${esc(t('areas')[z.a])}</span>${z.isle?`<span class="tagc" style="background:#e3eef4">${esc(rt('isle'))}</span>`:''}${f.wheel?`<span class="tagc" style="background:#e3eef4">♿ ${esc(rt('wheelTag'))}</span>`:''}${done?`<span class="tagc" style="background:#2E7D32;color:#fff">${esc(rt('done'))}</span>`:''}${i===0?`<span class="tagc" style="background:var(--or);color:#1B2329">★ ${esc(rt('first'))}</span>`:''}`;
-  return `<a class="card rcard${i===0?' pick':''}" href="#/course/${slug(z)}"><div class="tags">${tags}</div><h3>${esc(lab(z.n))}</h3><p>${esc(route(z))}</p><ul>${lines}</ul>${place?`<p class="pl">${place}</p>`:''}</a>`;
+  return `<a class="card rcard${i===0?' pick':''}" href="#/course/${slug(z)}">${courseImg(z)}<div class="tags">${tags}</div><h3>${esc(lab(z.n))}</h3><p>${esc(route(z))}</p><ul>${lines}</ul>${place?`<p class="pl">${place}</p>`:''}</a>`;
 }
 /* ---- 조건에 맞는 코스가 하나도 없을 때: AI 추천(연결됐을 때) → 안 되면 "조건에 가장 가까운 코스" ---- */
 const RC=window.RecoAI||{enabled:()=>false,buildRequest:()=>null,get:()=>Promise.resolve({ok:false})};
@@ -526,7 +548,7 @@ function recView(){
   <fieldset><legend>${esc(rt('dT'))}</legend><div class="rrow">${[['any',rt('any')],['1',rt('d1')],['2',rt('d2')],['3',rt('d3')]].map(([v,l])=>radio('diff',v,l)).join('')}</div></fieldset>
   <fieldset><legend>${esc(rt('more'))}</legend><div class="rrow">${chk('recWheel',rec.wheel,rt('wheel'))}${chk('recTodo',rec.todo,rt('todo'))}</div></fieldset>
   <button type="button" class="btn line" id="recReset">${esc(rt('reset'))}</button></div>
-  <div id="recOut" aria-live="polite">${recResults()}</div><p class="note">${esc(rt('src'))}</p><p class="note">${esc(rt('srcDiff'))}</p>`;
+  <div id="recOut" aria-live="polite">${recResults()}</div><p class="note">${esc(it('note'))}</p><p class="note">${esc(rt('src'))}</p><p class="note">${esc(rt('srcDiff'))}</p>`;
 }
 function bindRec(){
   if(!$('recForm'))return;
@@ -584,7 +606,7 @@ function tasteResults(){
   ${taste.view&&taste.view!=='any'?`<p class="note">${esc(tt('viewNote')(tt('o')[taste.view]))}</p>`:''}
   <p id="recCount">${esc(list.length?tt('found')(list.length):tt('none'))}</p>${list.length?`<div class="cards">${list.map(recCard).join('')}</div>`:noMatchHtml('taste')}
   <p><a class="btn sea" href="#/taste/1">${esc(tt('again'))}</a><a class="btn line" href="#/recommend">${esc(tt('manual'))}</a></p>
-  <p class="note">${esc(rt('src'))}</p><p class="note">${esc(rt('srcDiff'))}</p>`;
+  <p class="note">${esc(it('note'))}</p><p class="note">${esc(rt('src'))}</p><p class="note">${esc(rt('srcDiff'))}</p>`;
 }
 function tasteView(arg){
   if(arg==='result'){
