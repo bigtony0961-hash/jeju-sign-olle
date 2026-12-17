@@ -33,7 +33,8 @@ p{margin:6px 0}
 .lang button{font:700 14px "Noto Sans KR",sans-serif;border:0;background:transparent;color:#fff;border-radius:16px;padding:4px 10px;cursor:pointer}
 .lang button[aria-pressed=true]{background:#fff;color:var(--sea)}
 .nav a,.lang button{min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:700px){.nav{order:3;width:100%;overflow-x:auto}.nav a{white-space:nowrap}.hero svg{width:64px;height:70px}.hero h1{font-size:clamp(20px,5.6vw,28px)}.home .side{order:-1;padding:12px 14px}.home .side h2{font-size:18px;margin:0}.home .side p{margin:2px 0}.home .side .bar{margin:6px 0}.home .side .btn{min-height:44px;padding:0 16px;margin-top:4px}.top{position:static}.top .in{padding:6px 12px}.hero{align-items:flex-start}.num,.nb{font-size:16px}.num.isl{font-size:16px}}
+.brand{min-width:0}.brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){.brand{flex:1;font-size:17px}.nav{order:3;width:100%;flex-wrap:wrap}.nav a{padding:8px 12px}.hero svg{width:64px;height:70px}.hero h1{font-size:clamp(20px,5.6vw,28px)}.home .side{order:-1;padding:12px 14px}.home .side h2{font-size:18px;margin:0}.home .side p{margin:2px 0}.home .side .bar{margin:6px 0}.home .side .btn{min-height:44px;padding:0 16px;margin-top:4px}.top{position:static}.top .in{padding:6px 12px}.hero{align-items:flex-start}.num,.nb{font-size:16px}.num.isl{font-size:16px}}
 .num.isl{font-size:14px}
 .crumb{font-size:14px;margin:0 0 10px}.crumb a{display:inline-block;padding:10px 0}.crumb span[aria-current]{font-weight:700}
 .jump{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 2px}
@@ -102,7 +103,10 @@ h1{letter-spacing:-.01em}
 .brand{letter-spacing:-.01em}
 .nav a{transition:background .15s}
 .nav a[aria-current=page]{box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.lang{border:1.5px solid rgba(255,255,255,.7);padding:3px}
+.lang{border:0;padding:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#langSel{min-height:44px;border:1.5px solid rgba(255,255,255,.75);border-radius:999px;background:#fff;color:var(--sea);font:700 14px "Noto Sans KR",sans-serif;padding:0 12px;cursor:pointer}
+#langSel:focus-visible{outline:4px solid #fff;outline-offset:2px}
 .bubble{border:1.5px solid var(--bd);border-radius:24px;box-shadow:var(--shadow);position:relative;padding:16px 20px}
 .bubble::before{content:"";position:absolute;left:-9px;top:34px;width:16px;height:16px;background:#fff;border-left:1.5px solid var(--bd);border-bottom:1.5px solid var(--bd);transform:rotate(45deg)}
 @media(max-width:700px){.bubble{padding:12px 14px}.bubble::before{top:26px}}
@@ -159,7 +163,7 @@ footer{border-top:1.5px solid var(--bd);margin-top:8px}
 <header class="top"><div class="in">
   <a class="brand" href="#/"><svg viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="122" r="70" fill="#F28C1B"/><path d="M102 44 q26 -22 48 -6 q-24 18 -48 6z" fill="#4f9a3a"/><path d="M100 46 q-22 -20 -42 -4 q20 16 42 4z" fill="#2E7D32"/><ellipse cx="80" cy="118" rx="9" ry="11" fill="#fff"/><ellipse cx="122" cy="118" rx="9" ry="11" fill="#fff"/><circle cx="82" cy="120" r="5.5" fill="#1d1d1d"/><circle cx="124" cy="120" r="5.5" fill="#1d1d1d"/><path d="M90 140 q11 12 22 0" stroke="#3a2412" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span id="brandT"></span></a>
   <nav class="nav" id="nav" aria-label="주 메뉴"></nav>
-  <div class="lang" role="group" aria-label="언어"><button data-l="ko" aria-pressed="true">한국어</button><button data-l="en" aria-pressed="false">English</button></div>
+  <div class="lang"><label class="vh" for="langSel">언어 / Language</label><select id="langSel"></select></div>
 </div></header>
 <main id="view" tabindex="-1"></main>
 <footer id="foot"></footer>
@@ -188,7 +192,7 @@ ko:{brand:'손끝으로 만나는 제주',mMap:'올레 지도',mList:'코스 목
  jumpT:'코스 번호로 바로 가기',jumpPh:'코스를 고르세요',crumbT:'현재 위치',signPreviewT:'수어는 이렇게 보여 드려요',signPreview:'아래 3단계 그림과 글 설명이 명소마다 채워져요.',signList:'수어를 준비 중인 명소',
  nextStep:'다음엔 뭘 할까요?',toMap:'지도에서 보기',toPass:'내 올레 수첩 보기',toNext:n=>`${n}코스 열어 보기`,
  close:'닫기',ext:'제주여행수어에서 올레 수어 보기 ↗',
- foot:'이 화면은 시험 버전이에요. 코스 이름·명소·수어는 확인 중이고, 사진은 이 브라우저에만 저장돼요. 중국어·일본어·러시아어는 준비 중이에요.',tag:'손끝으로 만나는 제주',skipped:'본문으로 바로 가기'},
+ foot:'이 화면은 시험 버전이에요. 코스 이름·명소·수어는 확인 중이고, 사진은 이 브라우저에만 저장돼요. 중국어·일본어·러시아어·프랑스어는 AI가 만든 초안이라 검수 전이에요.',tag:'손끝으로 만나는 제주',skipped:'본문으로 바로 가기'},
 en:{brand:'Meet Jeju at Your Fingertips',mMap:'Olle map',mList:'Routes',mPass:'My Olle notebook',
  hiT:"Hi, I'm Gyulsoni",hi:"Pick the route you're walking today. Add a photo from the trail and that square fills with your picture.",
  empty0:'Still empty. Shall we fill the first square?',filled:n=>`${n}/24 squares filled`,pick:'Choose a route',seePass:'See my notebook',
@@ -209,8 +213,93 @@ en:{brand:'Meet Jeju at Your Fingertips',mMap:'Olle map',mList:'Routes',mPass:'M
  jumpT:'Jump to a route number',jumpPh:'Choose a route',crumbT:'You are here',signPreviewT:'How signs will look',signPreview:'These 3 steps with a picture and text will be filled in for each spot.',signList:'Spots with signs in preparation',
  nextStep:'What next?',toMap:'See it on the map',toPass:'See my notebook',toNext:n=>`Open Route ${n}`,
  close:'Close',ext:'See Olle signs on Jeju Travel Sign ↗',
- foot:'This is a test version. Route names, spots and signs are being checked, and photos are saved only in this browser. Chinese, Japanese and Russian are coming soon.',tag:'Meet Jeju at Your Fingertips',skipped:'Skip to content'}};
-const LAB={ko:n=>`올레 ${n}코스`,en:n=>`Olle Route ${n}`};
+ foot:'This is a test version. Route names, spots and signs are being checked, and photos are saved only in this browser. The Chinese, Japanese, Russian and French texts are AI drafts and not yet reviewed.',tag:'Meet Jeju at Your Fingertips',skipped:'Skip to content'},
+zh:{brand:'指尖上的济州',mMap:'偶来地图',mList:'路线列表',mPass:'我的偶来手册',
+ hiT:'你好,我是橘手手 Gyulsoni',hi:'请选择今天要走的路线。上传在路上拍的照片,这一格就会变成你的照片。',
+ empty0:'还是空的。要不要填满第一格?',filled:n=>`已填 ${n}/24 格`,pick:'选择路线',seePass:'查看我的手册',
+ mapAria:'济州偶来小路地图(示意图)',hall:'汉拿山',mapNote:'这张地图只是示意图,并非真实地形和距离。路线名称和景点确认后才会定稿。',
+ areas:{e:'东部',s:'南部',w:'西部',n:'北部'},
+ listT:'路线列表',listHi:'请选择你想走的路线。',
+ course:n=>`偶来 ${n}号路线`,spotsT:'代表景点',noSpots:'这条路线的代表景点即将上线。',
+ storyT:'济州故事',storyWait:'这条路线的济州故事还在准备中。',accT:'听障人士便利信息',accWait:'手语导览、文字标识等便利信息也在准备中。',
+ subT:'相连路线',detailHi:'这是这条路线的代表景点。济州故事准备好后会陆续补上。',
+ goSign:'学今天的手语',goPhoto:'上传我的照片',backList:'返回路线列表',prev:n=>`← ${n}号路线`,next:n=>`${n}号路线 →`,
+ signT:'今天的手语',signHi:'请按第1步、第2步、第3步依次跟着做。图片下方还有文字说明。',
+ labelT:'手语标签',labelBody:'[国际手语]是许多国家通用的手语。[韩国手语]用来表示济州的地名。',
+ signWait:'这个景点的手语还在准备中。先去看看同一路线的其他景点好吗?',stepN:n=>`第${n}步`,stepWait:'图片和文字说明会放在这里',review:'审核中',signSoon:'手语准备中',
+ photoT:'把今天走过的路留在手册里',photoHi:'请从这条路线拍的照片中选一张上传。照片只保存在这部手机里,不会发送到服务器。',
+ memoPh:'一句话备注(可选),例如:风很舒服',pickPhoto:'选择照片',demo:'用示例照片试试',change:'换一张照片',
+ got:n=>`又填了一格!目前 ${n}/24 格。`,saveTip:'长按照片即可保存。',fail:'无法载入照片。要换一张再试试吗?',done:'偶来手册完成!24 格全部填满。真是一段精彩的旅程。',noStore:'这个浏览器无法保存照片。',
+ passT:'我的偶来手册',passHi:'已填的格子显示我的照片,空的格子显示编号。不需要全部填满,只填想走的路线也很好。',passEmpty:'还没有填满的格子。要选第一条路线吗?',pickCourse:'选择路线',
+ jumpT:'按路线编号快速跳转',jumpPh:'请选择路线',crumbT:'当前位置',signPreviewT:'手语会这样呈现',signPreview:'每个景点都会补上下面的3步图片和文字说明。',signList:'手语准备中的景点',
+ nextStep:'接下来做什么?',toMap:'在地图上查看',toPass:'查看我的手册',toNext:n=>`打开 ${n}号路线`,
+ close:'关闭',ext:'在济州旅行手语查看偶来手语 ↗',
+ foot:'这是试用版本。路线名称、景点和手语仍在确认中,照片只保存在此浏览器。翻译为 AI 草稿,尚未经过审校。',tag:'指尖上的济州',skipped:'跳到正文'},
+ja:{brand:'指先で出会う済州',mMap:'オルレ地図',mList:'コース一覧',mPass:'マイ・オルレ手帳',
+ hiT:'こんにちは、ギュルソニです',hi:'今日歩くコースを選んでください。歩いた道の写真をのせると、そのマスがあなたの写真で埋まります。',
+ empty0:'まだ空っぽです。最初のマスを埋めてみませんか?',filled:n=>`${n}/24マス埋まりました`,pick:'コースを選ぶ',seePass:'マイ手帳を見る',
+ mapAria:'済州オルレ道の地図(イラスト)',hall:'漢拏山',mapNote:'この地図はイラストで、実際の地形や距離を表すものではありません。コース名と見どころは確認後に確定します。',
+ areas:{e:'東部',s:'南部',w:'西部',n:'北部'},
+ listT:'コース一覧',listHi:'歩きたいコースを選んでください。',
+ course:n=>`オルレ ${n}コース`,spotsT:'代表的な見どころ',noSpots:'このコースの見どころはまもなく追加されます。',
+ storyT:'済州のお話',storyWait:'このコースの済州のお話は準備中です。',accT:'ろう者向けの情報',accWait:'手話案内や文字の案内板などの情報も準備中です。',
+ subT:'つながるコース',detailHi:'このコースの代表的な見どころです。済州のお話は準備ができ次第追加されます。',
+ goSign:'今日の手話を学ぶ',goPhoto:'自分の写真をのせる',backList:'コース一覧へ',prev:n=>`← ${n}コース`,next:n=>`${n}コース →`,
+ signT:'今日の手話',signHi:'ステップ1、2、3の順にまねしてみましょう。絵の下に文章の説明もあります。',
+ labelT:'手話ラベル',labelBody:'[国際手話]は多くの国で使われる手話です。[韓国手話]は済州の地名に使います。',
+ signWait:'この見どころの手話はまだ準備中です。同じコースの別の見どころを先に見てみませんか?',stepN:n=>`ステップ${n}`,stepWait:'ここに絵と文章の説明が入ります',review:'確認中',signSoon:'手話は準備中',
+ photoT:'今日歩いた道を手帳に残しましょう',photoHi:'このコースで撮った写真から1枚選んでください。写真はこのスマートフォンにだけ保存され、サーバーには送られません。',
+ memoPh:'ひとことメモ(任意) 例:風が気持ちよかった',pickPhoto:'写真を選ぶ',demo:'サンプル写真で試す',change:'別の写真に変える',
+ got:n=>`1マス埋まりました!これまでに${n}/24マスです。`,saveTip:'写真を長押しすると保存できます。',fail:'写真を読み込めませんでした。別の写真で試してみませんか?',done:'オルレ手帳が完成!24マスすべて埋まりました。素敵な旅でした。',noStore:'このブラウザでは写真を保存できませんでした。',
+ passT:'マイ・オルレ手帳',passHi:'埋めたマスは自分の写真、空のマスは番号で表示されます。すべて埋める必要はありません。歩きたいコースだけでも大丈夫です。',passEmpty:'まだ埋まったマスはありません。最初のコースを選んでみませんか?',pickCourse:'コースを選ぶ',
+ jumpT:'コース番号で移動',jumpPh:'コースを選んでください',crumbT:'現在位置',signPreviewT:'手話はこんなふうに表示されます',signPreview:'下の3ステップの絵と文章が見どころごとに入ります。',signList:'手話を準備中の見どころ',
+ nextStep:'次はどうしますか?',toMap:'地図で見る',toPass:'マイ手帳を見る',toNext:n=>`${n}コースを開く`,
+ close:'閉じる',ext:'済州旅行手話でオルレの手話を見る ↗',
+ foot:'これはテスト版です。コース名・見どころ・手話は確認中で、写真はこのブラウザにだけ保存されます。翻訳はAIによる下書きで、校閲前です。',tag:'指先で出会う済州',skipped:'本文へスキップ'},
+ru:{brand:'Чеджу на кончиках пальцев',mMap:'Карта Олле',mList:'Маршруты',mPass:'Мой блокнот Олле',
+ hiT:'Привет, я Gyulsoni',hi:'Выберите маршрут, по которому пойдёте сегодня. Добавьте фото с тропы, и эта клетка заполнится вашим снимком.',
+ empty0:'Пока пусто. Заполним первую клетку?',filled:n=>`Заполнено ${n} из 24 клеток`,pick:'Выбрать маршрут',seePass:'Открыть мой блокнот',
+ mapAria:'Карта троп Олле на Чеджу (иллюстрация)',hall:'Халласан',mapNote:'Это иллюстрация, а не реальный рельеф и расстояния. Названия маршрутов и места будут подтверждены.',
+ areas:{e:'Восток',s:'Юг',w:'Запад',n:'Север'},
+ listT:'Маршруты',listHi:'Выберите маршрут, по которому хотите пройти.',
+ course:n=>`Олле, маршрут ${n}`,spotsT:'Известные места',noSpots:'Известные места этого маршрута скоро появятся.',
+ storyT:'История Чеджу',storyWait:'История Чеджу для этого маршрута ещё готовится.',accT:'Информация для глухих',accWait:'Сурдоперевод, текстовые указатели и другая информация тоже готовятся.',
+ subT:'Связанные маршруты',detailHi:'Это известные места маршрута. Истории Чеджу добавим по мере готовности.',
+ goSign:'Выучить жест дня',goPhoto:'Добавить моё фото',backList:'К списку маршрутов',prev:n=>`← Маршрут ${n}`,next:n=>`Маршрут ${n} →`,
+ signT:'Жест дня',signHi:'Повторяйте шаги 1, 2 и 3 по порядку. Под каждой картинкой есть текстовое описание.',
+ labelT:'Метки жестов',labelBody:'[Международный жестовый язык] используется во многих странах. [Корейский жестовый язык] — для географических названий Чеджу.',
+ signWait:'Жест для этого места ещё готовится. Может, сначала посмотрим другое место на этом маршруте?',stepN:n=>`Шаг ${n}`,stepWait:'Здесь будут картинка и описание',review:'На проверке',signSoon:'Жест скоро',
+ photoT:'Сохраните сегодняшнюю прогулку в блокноте',photoHi:'Выберите одно фото, сделанное на этом маршруте. Оно хранится только на этом телефоне и не отправляется на сервер.',
+ memoPh:'Короткая заметка (необязательно), например: приятный ветер',pickPhoto:'Выбрать фото',demo:'Попробовать с примером фото',change:'Заменить фото',
+ got:n=>`Ещё одна клетка! Пока ${n} из 24.`,saveTip:'Чтобы сохранить фото, нажмите на него и удерживайте.',fail:'Не удалось загрузить фото. Попробуем другое?',done:'Блокнот Олле готов! Все 24 клетки заполнены. Отличная прогулка.',noStore:'Этот браузер не смог сохранить фото.',
+ passT:'Мой блокнот Олле',passHi:'Заполненные клетки показывают ваше фото, пустые — номер. Заполнять все не обязательно — достаточно тех маршрутов, по которым вы хотите пройти.',passEmpty:'Пока нет заполненных клеток. Выберем первый маршрут?',pickCourse:'Выбрать маршрут',
+ jumpT:'Перейти по номеру маршрута',jumpPh:'Выберите маршрут',crumbT:'Вы здесь',signPreviewT:'Как будут выглядеть жесты',signPreview:'Эти 3 шага с картинкой и текстом появятся для каждого места.',signList:'Места, для которых жесты готовятся',
+ nextStep:'Что дальше?',toMap:'Показать на карте',toPass:'Открыть мой блокнот',toNext:n=>`Открыть маршрут ${n}`,
+ close:'Закрыть',ext:'Жесты Олле на сайте Jeju Travel Sign ↗',
+ foot:'Это тестовая версия. Названия маршрутов, места и жесты проверяются, а фото хранятся только в этом браузере. Перевод — черновик ИИ, ещё не проверен.',tag:'Чеджу на кончиках пальцев',skipped:'Перейти к содержимому'},
+fr:{brand:'Jeju du bout des doigts',mMap:'Carte Olle',mList:'Parcours',mPass:'Mon carnet Olle',
+ hiT:'Bonjour, je suis Gyulsoni',hi:'Choisissez le parcours du jour. Ajoutez une photo prise sur le sentier et cette case se remplit avec votre image.',
+ empty0:'Encore vide. On remplit la première case ?',filled:n=>`${n}/24 cases remplies`,pick:'Choisir un parcours',seePass:'Voir mon carnet',
+ mapAria:'Carte des sentiers Olle de Jeju (illustration)',hall:'Hallasan',mapNote:"Cette carte est une illustration, pas le relief ni les distances réels. Les noms de parcours et les sites seront confirmés.",
+ areas:{e:'Est',s:'Sud',w:'Ouest',n:'Nord'},
+ listT:'Parcours',listHi:'Choisissez le parcours que vous voulez faire.',
+ course:n=>`Olle – parcours ${n}`,spotsT:'Sites à voir',noSpots:'Les sites à voir de ce parcours arrivent bientôt.',
+ storyT:"L'histoire de Jeju",storyWait:"L'histoire de Jeju pour ce parcours est encore en préparation.",accT:'Infos pour les personnes sourdes',accWait:"L'aide en langue des signes, les panneaux écrits et d'autres informations sont aussi en préparation.",
+ subT:'Parcours liés',detailHi:"Voici les sites à voir de ce parcours. Les histoires de Jeju seront ajoutées au fur et à mesure.",
+ goSign:"Apprendre le signe du jour",goPhoto:'Ajouter ma photo',backList:'Retour aux parcours',prev:n=>`← Parcours ${n}`,next:n=>`Parcours ${n} →`,
+ signT:'Le signe du jour',signHi:"Suivez les étapes 1, 2 et 3 dans l'ordre. Chaque image est accompagnée d'une description écrite.",
+ labelT:'Étiquettes de signes',labelBody:'[Langue des signes internationale] est utilisée dans de nombreux pays. [Langue des signes coréenne] sert pour les noms de lieux de Jeju.',
+ signWait:"Le signe de ce site est encore en préparation. Et si on découvrait d'abord un autre site du parcours ?",stepN:n=>`Étape ${n}`,stepWait:"L'image et la description viendront ici",review:'En relecture',signSoon:'Signe bientôt disponible',
+ photoT:"Gardez la marche du jour dans votre carnet",photoHi:"Choisissez une photo prise sur ce parcours. Elle reste uniquement sur ce téléphone et n'est pas envoyée à un serveur.",
+ memoPh:'Une ligne de note (facultatif), p. ex. : le vent était agréable',pickPhoto:'Choisir une photo',demo:'Essayer avec une photo exemple',change:'Utiliser une autre photo',
+ got:n=>`Une case de plus ! ${n}/24 pour l'instant.`,saveTip:'Appuyez longuement sur la photo pour l’enregistrer.',fail:"Impossible de charger la photo. On en essaie une autre ?",done:'Carnet Olle terminé ! Les 24 cases sont remplies. Quelle belle marche.',noStore:"Ce navigateur n'a pas pu enregistrer la photo.",
+ passT:'Mon carnet Olle',passHi:"Les cases remplies montrent votre photo, les cases vides un numéro. Inutile de tout remplir : seuls les parcours que vous voulez faire comptent.",passEmpty:'Aucune case remplie pour le moment. On choisit votre premier parcours ?',pickCourse:'Choisir un parcours',
+ jumpT:'Aller directement à un numéro de parcours',jumpPh:'Choisissez un parcours',crumbT:'Vous êtes ici',signPreviewT:'Voici à quoi ressembleront les signes',signPreview:"Ces 3 étapes avec image et texte seront ajoutées pour chaque site.",signList:'Sites dont les signes sont en préparation',
+ nextStep:'Et ensuite ?',toMap:'Voir sur la carte',toPass:'Voir mon carnet',toNext:n=>`Ouvrir le parcours ${n}`,
+ close:'Fermer',ext:'Voir les signes Olle sur Jeju Travel Sign ↗',
+ foot:"Ceci est une version de test. Les noms de parcours, les sites et les signes sont en cours de vérification, et les photos ne sont enregistrées que dans ce navigateur. La traduction est un brouillon d'IA, pas encore relu.",tag:'Jeju du bout des doigts',skipped:'Aller au contenu'}};
+const LAB={ko:n=>`올레 ${n}코스`,en:n=>`Olle Route ${n}`,zh:n=>`偶来 ${n}号路线`,ja:n=>`オルレ ${n}コース`,ru:n=>`Олле, маршрут ${n}`,fr:n=>`Olle – parcours ${n}`};
+const LANGS=[['ko','한국어'],['en','English'],['zh','中文'],['ja','日本語'],['ru','Русский'],['fr','Français']];
 const AREA={e:{c:'#F28C1B',t:'#1B2329'},s:{c:'#0E4A6B',t:'#FFFFFF'},w:{c:'#2E7D32',t:'#FFFFFF'},n:{c:'#D9C28A',t:'#1B2329'}};
 const AI=['e','s','w','n'];
 const CO=[
@@ -244,7 +333,7 @@ let lang=store.get('olle-lang','ko');if(!T[lang])lang='ko';
 let photos=store.get('olle-photos',{});
 const t=k=>T[lang][k];
 const lab=n=>LAB[lang](n);
-const route=z=>lang==='ko'?z.ko:z.en;
+const route=z=>lang==='ko'?z.ko:z.en; /* 구간 이름은 영문 표기를 함께 사용 */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const view=$('view');
@@ -382,7 +471,7 @@ function render(){
   document.documentElement.lang=lang;document.title=r==='home'||title===t('brand')?t('brand'):title+' | '+t('brand');
   $('brandT').textContent=t('brand');
   $('nav').innerHTML=[['mMap','#/'],['mList','#/courses'],['mPass','#/passport']].map(([k,u])=>`<a href="${u}"${k===cur?' aria-current="page"':''}>${esc(t(k))}</a>`).join('');
-  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
+  $('langSel').value=lang;
   document.querySelector('.skip').textContent=t('skipped');
   $('foot').textContent=t('foot');
   view.innerHTML=html;
@@ -394,7 +483,8 @@ function render(){
 let last=null;
 function route_(){const k=location.hash;render();if(last!==k){window.scrollTo(0,0);if(last!==null)view.focus({preventScroll:true})}last=k}
 window.addEventListener('hashchange',route_);
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('olle-lang',lang);render()});
+$('langSel').innerHTML=LANGS.map(([c,n])=>`<option value="${c}" lang="${c}">${n}</option>`).join('');
+$('langSel').onchange=e=>{lang=e.target.value;store.set('olle-lang',lang);render()};
 route_();
 }
 </script>
