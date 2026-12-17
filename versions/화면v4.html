@@ -154,6 +154,19 @@ h1{letter-spacing:-.01em}
 .storybox{background:#fff7e6;border:1.5px solid #f0d9a8;border-radius:16px;padding:12px 14px}
 .storybox p{margin:6px 0}.storybox .note{font-size:14px;color:var(--sub)}.storybox a{color:var(--sea)}
 #storyOut{margin-top:10px;font-size:15px}
+.rec fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
+.rec legend{font:400 19px Jua,"Noto Sans KR",sans-serif;margin-bottom:8px;padding:0}
+.rrow{display:flex;flex-wrap:wrap;gap:8px}
+.rch{position:relative;display:inline-block}
+.rch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.rch span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #c9d3da;border-radius:999px;background:#fff;font-weight:500;font-size:16px}
+.rch input:checked+span{background:var(--sea);color:#fff;border-color:var(--sea);font-weight:700}
+.rch input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.rcard.pick{border-color:var(--or);box-shadow:0 8px 20px -10px rgba(242,140,27,.7)}
+.rcard ul{list-style:none;margin:8px 0 0;padding:0;font-size:15px}
+.rcard li{margin:2px 0}.rcard .pl{font-size:14px;color:var(--sub);margin:6px 0 0}
+.rcard .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+#recCount{font-weight:700;margin:12px 0 8px}
 .photo img{border:1.5px solid var(--bd);border-radius:16px;box-shadow:var(--shadow)}
 .memo,.jump select{border:1.5px solid #c9bda6;border-radius:14px;background:#fff;transition:border-color .15s,box-shadow .15s}
 .memo:focus,.jump select:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 4px rgba(14,74,107,.18)}
@@ -184,6 +197,7 @@ footer{border-top:1.5px solid var(--bd);margin-top:8px}
 <script src="data/story-cards.js"></script>
 <script src="data/stories.js"></script>
 <script src="storyai.js"></script>
+<script src="data/course-facts.js"></script>
 <script>
 {
 const T={
@@ -391,10 +405,64 @@ function home(){
   <div class="home"><div class="panel"><div class="mapw">${mapSvg()}</div>${legend()}${jump()}<p class="note">${esc(t('mapNote'))}</p></div>
   <div class="panel side"><h2>${esc(t('mPass'))}</h2><p><b>${n===0?esc(t('empty0')):esc(t('filled')(n))}</b></p><div class="bar" aria-hidden="true"><i style="width:${n/24*100}%"></i></div>
   ${n===24?`<p>${esc(t('done'))}</p>`:''}
-  <a class="btn main" href="#/courses">${esc(t('pick'))}</a><a class="btn line" href="#/passport">${esc(t('seePass'))}</a></div></div>`;
+  <a class="btn main" href="#/courses">${esc(t('pick'))}</a><a class="btn sea" href="#/recommend">${esc(rt('nav'))}</a><a class="btn line" href="#/passport">${esc(t('seePass'))}</a></div></div>`;
 }
 function courses(){
   return crumbs([[t('mMap'),'#/'],[t('listT'),'#/courses']])+`<h1>${esc(t('listT'))}</h1><p>${esc(t('listHi'))}</p>`+AI.map(a=>`<h2 style="margin:18px 0 8px">${esc(t('areas')[a])}</h2><div class="cards">${Z.filter(z=>z.a===a).map(z=>{const p=photos[z.id];return `<a class="card" href="#/course/${slug(z)}"><span class="tagc" style="background:${AREA[a].c};color:${AREA[a].t}">${esc(t('areas')[a])}</span>${p?` <span class="tagc" style="background:#2E7D32;color:#fff">✓</span>`:''}<h3>${esc(lab(z.n))}</h3><p>${esc(route(z))}</p></a>`}).join('')}</div>`).join('');
+}
+/* ---- 코스 추천: 조건을 고르면 맞는 코스를 보여 줘요 (데이터: data/course-facts.js) ---- */
+const RT={
+ko:{nav:'코스 추천',title:'나에게 맞는 올레코스 찾기',hi:'원하는 조건을 고르면 귤손이가 맞는 코스를 보여 줘요.',area:'제주의 어느 쪽이 좋아요?',any:'상관없어요',isle:'섬',time:'얼마나 걸을까요?',tShort:'짧게 · 5시간 이하',tMid:'보통 · 6시간까지',tLong:'길게 · 7시간 이상',more:'함께 고를 조건',wheel:'휠체어가 갈 수 있는 구간이 있는 코스',todo:'아직 안 걸은 코스만',found:n=>`${n}개 코스를 찾았어요`,none:'조건에 맞는 코스가 없어요. 조건을 한두 개 풀어 보세요.',reset:'조건 지우기',first:'귤손이의 첫 추천',done:'걸은 코스 ✓',hu:'시간',kmNA:'거리는 확인 중',loop:'출발한 곳으로 돌아와요',wheelTag:'휠체어 구간 있음(일부)',src:'거리·시간·출발·도착: 공공데이터포털 「올레코스현황」(2026-07-31). 휠체어 정보: 제주올레 공식 사이트 코스 페이지. 코스는 바뀔 수 있으니 공식 사이트에서 최신 정보를 확인해 주세요.'},
+en:{nav:'Find a route',title:'Find an Olle route for you',hi:'Pick what you like and Gyulsoni will show matching routes.',area:'Which part of Jeju?',any:'Anywhere',isle:'Islands',time:'How long do you want to walk?',tShort:'Short · up to 5 h',tMid:'Medium · up to 6 h',tLong:'Long · 7 h or more',more:'Also',wheel:'Has wheelchair-accessible sections',todo:'Only routes I have not walked yet',found:n=>`${n} route${n===1?'':'s'} found`,none:'No route matches. Try removing one or two choices.',reset:'Clear choices',first:"Gyulsoni's first pick",done:'Walked ✓',hu:' h',kmNA:'Distance being checked',loop:'returns to the start',wheelTag:'Wheelchair sections (partly)',src:'Distance, time, start and end: Public Data Portal "Olle course status" (2026-07-31). Wheelchair info: course pages on the official Jeju Olle site. Routes can change, so please check the official site.'},
+zh:{nav:'找路线',title:'找到适合我的偶来路线',hi:'选择你喜欢的条件,Gyulsoni会为你推荐合适的路线。',area:'想去济州哪一带?',any:'都可以',isle:'岛屿',time:'想走多久?',tShort:'短 · 5小时以内',tMid:'中 · 最多6小时',tLong:'长 · 7小时以上',more:'其他条件',wheel:'有轮椅可通行路段的路线',todo:'只看还没走过的路线',found:n=>`找到${n}条路线`,none:'没有符合条件的路线。请放宽一两个条件。',reset:'清除条件',first:'Gyulsoni的首选推荐',done:'已走过 ✓',hu:'小时',kmNA:'距离确认中',loop:'回到出发地',wheelTag:'有轮椅路段(部分)',src:'距离、时间、起终点:公共数据门户“偶来路线现状”(2026-07-31)。轮椅信息:济州偶来官网路线页面。路线可能变更,请以官网为准。'},
+ja:{nav:'コースを探す',title:'あなたに合うオルレコース',hi:'好きな条件を選ぶと、Gyulsoniが合うコースを案内します。',area:'どのあたりがいい?',any:'どこでも',isle:'島',time:'どれくらい歩く?',tShort:'短め・5時間以内',tMid:'普通・6時間まで',tLong:'長め・7時間以上',more:'ほかの条件',wheel:'車いすで通れる区間があるコース',todo:'まだ歩いていないコースだけ',found:n=>`${n}コースが見つかりました`,none:'条件に合うコースがありません。条件を1〜2つ外してみてください。',reset:'条件をクリア',first:'Gyulsoniのいちおし',done:'歩いた ✓',hu:'時間',kmNA:'距離は確認中',loop:'出発地に戻ります',wheelTag:'車いす区間あり(一部)',src:'距離・時間・出発/到着:公共データポータル「オルレコース現況」(2026-07-31)。車いす情報:済州オルレ公式サイトのコースページ。コースは変わることがあるので、公式サイトで確認してください。'},
+ru:{nav:'Подбор маршрута',title:'Подберите маршрут Олле',hi:'Выберите условия — Gyulsoni покажет подходящие маршруты.',area:'Какая часть острова?',any:'Любая',isle:'Острова',time:'Сколько идти?',tShort:'Коротко · до 5 ч',tMid:'Средне · до 6 ч',tLong:'Долго · 7 ч и больше',more:'Ещё условия',wheel:'Есть участки для инвалидных колясок',todo:'Только маршруты, которые я ещё не прошёл',found:n=>`Найдено маршрутов: ${n}`,none:'Подходящих маршрутов нет. Попробуйте убрать одно-два условия.',reset:'Сбросить',first:'Первый выбор Gyulsoni',done:'Пройден ✓',hu:' ч',kmNA:'Расстояние уточняется',loop:'возвращается к старту',wheelTag:'Есть участки для колясок (часть)',src:'Расстояние, время, старт и финиш: портал открытых данных, «Состояние маршрутов Олле» (2026-07-31). Данные о колясках: страницы маршрутов на официальном сайте Чеджу Олле. Маршруты могут меняться — проверяйте на официальном сайте.'},
+fr:{nav:'Trouver un parcours',title:'Trouvez votre parcours Olle',hi:'Choisissez vos critères et Gyulsoni vous montre les parcours qui conviennent.',area:"Quelle partie de l'île ?",any:'Peu importe',isle:'Îles',time:'Combien de temps marcher ?',tShort:'Court · 5 h maximum',tMid:"Moyen · jusqu'à 6 h",tLong:'Long · 7 h ou plus',more:'Autres critères',wheel:'Avec des tronçons accessibles en fauteuil roulant',todo:'Seulement les parcours pas encore faits',found:n=>`${n} parcours trouvé${n>1?'s':''}`,none:'Aucun parcours ne correspond. Essayez de retirer un ou deux critères.',reset:'Effacer',first:'Premier choix de Gyulsoni',done:'Fait ✓',hu:' h',kmNA:'Distance en cours de vérification',loop:'retour au point de départ',wheelTag:'Tronçons en fauteuil (en partie)',src:"Distance, durée, départ et arrivée : portail des données publiques, « État des parcours Olle » (2026-07-31). Info fauteuil : pages des parcours du site officiel de Jeju Olle. Les parcours peuvent changer ; vérifiez sur le site officiel."}
+};
+const rt=k=>(RT[lang]||RT.ko)[k];
+const rec={area:'any',time:'any',wheel:false,todo:false};
+function recMatch(z){
+  const f=(window.COURSE_FACTS||{})[z.n];if(!f)return null;
+  if(rec.area==='isle'){if(!z.isle)return null}else if(rec.area!=='any'&&z.a!==rec.area)return null;
+  let opts=f.opts;
+  if(rec.time!=='any')opts=opts.filter(o=>rec.time==='short'?o.h[1]<=5:rec.time==='mid'?o.h[1]===6:o.h[1]>=7);
+  if(!opts.length)return null;
+  if(rec.wheel&&!f.wheel)return null;
+  if(rec.todo&&photos[z.id])return null;
+  return {z,f,opts};
+}
+function recCard(m,i){
+  const {z,f,opts}=m,A=AREA[z.a],done=!!photos[z.id];
+  const lines=opts.map(o=>`<li>${o.l?`<b>${esc(o.l)}</b> · `:''}${o.km?`${o.km}km`:esc(rt('kmNA'))} · ${o.h[0]}~${o.h[1]}${esc(rt('hu'))}</li>`).join('');
+  const o=opts.find(x=>x.from);
+  const place=o?(o.from===o.to?`${esc(o.from)} (${esc(rt('loop'))})`:`${esc(o.from)} → ${esc(o.to)}`):'';
+  const tags=`<span class="tagc" style="background:${A.c};color:${A.t}">${esc(t('areas')[z.a])}</span>${z.isle?`<span class="tagc" style="background:#e3eef4">${esc(rt('isle'))}</span>`:''}${f.wheel?`<span class="tagc" style="background:#e3eef4">♿ ${esc(rt('wheelTag'))}</span>`:''}${done?`<span class="tagc" style="background:#2E7D32;color:#fff">${esc(rt('done'))}</span>`:''}${i===0?`<span class="tagc" style="background:var(--or);color:#1B2329">★ ${esc(rt('first'))}</span>`:''}`;
+  return `<a class="card rcard${i===0?' pick':''}" href="#/course/${slug(z)}"><div class="tags">${tags}</div><h3>${esc(lab(z.n))}</h3><p>${esc(route(z))}</p><ul>${lines}</ul>${place?`<p class="pl">${place}</p>`:''}</a>`;
+}
+function recResults(){
+  const all=Z.map(recMatch).filter(Boolean);
+  const list=all.filter(m=>!photos[m.z.id]).concat(all.filter(m=>photos[m.z.id])); /* 아직 안 걸은 코스를 먼저 */
+  return `<p id="recCount">${esc(list.length?rt('found')(list.length):rt('none'))}</p>`+(list.length?`<div class="cards">${list.map(recCard).join('')}</div>`:'');
+}
+function recView(){
+  const radio=(name,val,label)=>`<label class="rch"><input type="radio" name="${name}" value="${val}"${rec[name]===val?' checked':''}><span>${esc(label)}</span></label>`;
+  const areaOpts=['any','e','s','w','n','isle'].map(a=>radio('area',a,a==='any'?rt('any'):a==='isle'?rt('isle'):t('areas')[a])).join('');
+  const timeOpts=[['any',rt('any')],['short',rt('tShort')],['mid',rt('tMid')],['long',rt('tLong')]].map(([v,l])=>radio('time',v,l)).join('');
+  const chk=(id,on,label)=>`<label class="rch"><input type="checkbox" id="${id}"${on?' checked':''}><span>${esc(label)}</span></label>`;
+  return crumbs([[t('mMap'),'#/'],[rt('nav'),'']])+`<h1>${esc(rt('title'))}</h1><p>${esc(rt('hi'))}</p>
+  <div class="panel rec" id="recForm"><fieldset><legend>${esc(rt('area'))}</legend><div class="rrow">${areaOpts}</div></fieldset>
+  <fieldset><legend>${esc(rt('time'))}</legend><div class="rrow">${timeOpts}</div></fieldset>
+  <fieldset><legend>${esc(rt('more'))}</legend><div class="rrow">${chk('recWheel',rec.wheel,rt('wheel'))}${chk('recTodo',rec.todo,rt('todo'))}</div></fieldset>
+  <button type="button" class="btn line" id="recReset">${esc(rt('reset'))}</button></div>
+  <div id="recOut" aria-live="polite">${recResults()}</div><p class="note">${esc(rt('src'))}</p>`;
+}
+function bindRec(){
+  if(!$('recForm'))return;
+  const upd=()=>{$('recOut').innerHTML=recResults()};
+  $('recForm').querySelectorAll('input[type=radio]').forEach(i=>i.onchange=()=>{rec[i.name]=i.value;upd()});
+  $('recWheel').onchange=e=>{rec.wheel=e.target.checked;upd()};
+  $('recTodo').onchange=e=>{rec.todo=e.target.checked;upd()};
+  $('recReset').onclick=()=>{Object.assign(rec,{area:'any',time:'any',wheel:false,todo:false});render()};
 }
 function spotsList(s){return s.length?s.map(x=>`<div class="spot"><span>${esc(x)}</span><span class="chip">${esc(t('signSoon'))}</span></div>`).join(''):`<p>${esc(t('noSpots'))}</p>`}
 /* ---- 제주 이야기(AI 자리): 연결 안 함·실패·자료 없음이면 예전 고정 문구를 그대로 보여 줘요 ---- */
@@ -513,12 +581,13 @@ function render(){
   const h=parse(),r=h[0]||'home';let html,title=t('brand'),cur='mMap';
   if(r==='courses'){html=courses();cur='mList';title=t('listT')}
   else if(r==='passport'){html=passport();cur='mPass';title=t('passT')}
+  else if(r==='recommend'){html=recView();cur='mRec';title=rt('title')}
   else if(r==='course'&&zBy(h[1])){const z=zBy(h[1]);cur='mList';
     if(h[2]==='sign'){html=sign(z);title=t('signT')+' · '+lab(z.n)}else if(h[2]==='photo'){html=photoView(z);title=t('photoT')}else{html=course(z);title=lab(z.n)}}
   else{html=home();cur='mMap'}
   document.documentElement.lang=lang;document.title=r==='home'||title===t('brand')?t('brand'):title+' | '+t('brand');
   $('brandT').textContent=t('brand');
-  $('nav').innerHTML=[['mMap','#/'],['mList','#/courses'],['mPass','#/passport']].map(([k,u])=>`<a href="${u}"${k===cur?' aria-current="page"':''}>${esc(t(k))}</a>`).join('');
+  $('nav').innerHTML=[['mMap','#/'],['mList','#/courses'],['mRec','#/recommend'],['mPass','#/passport']].map(([k,u])=>`<a href="${u}"${k===cur?' aria-current="page"':''}>${esc(k==='mRec'?rt('nav'):t(k))}</a>`).join('');
   $('langSel').value=lang;
   document.querySelector('.skip').textContent=t('skipped');
   $('foot').textContent=t('foot');
@@ -527,7 +596,7 @@ function render(){
   if($('jump'))$('jump').onchange=e=>{if(e.target.value)location.hash='#/course/'+e.target.value};
   if($('cert'))$('cert').onclick=()=>$('file').click();
   if($('demo'))$('demo').onclick=()=>{const z=cz();if(z)makeDemo(z)};
-  bindStory();
+  bindStory();bindRec();
 }
 let last=null;
 function route_(){const k=location.hash;render();if(last!==k){window.scrollTo(0,0);if(last!==null)view.focus({preventScroll:true})}last=k}
