@@ -1,13 +1,315 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>손끝으로 만나는 제주</title>
-<meta http-equiv="refresh" content="0; url=손끝으로만나는제주-기획서/">
-<style>body{font:18px/1.8 system-ui,"Noto Sans KR",sans-serif;max-width:640px;margin:40px auto;padding:0 18px}</style></head>
-<body><h1>손끝으로 만나는 제주</h1>
-<ul>
-<li><a href="손끝으로만나는제주-기획서/">기획서</a></li>
-<li><a href="docs/설문-미리보기/">설문 미리보기</a></li>
-<li><a href="docs/report.html">설문 리포트 (시험용 가상 데이터)</a></li>
-<li><a href="손끝으로만나는제주-올레샘플/">올레 샘플</a></li>
-<li><a href="손끝으로만나는제주-지도샘플/">지도 샘플</a></li>
-</ul></body></html>
+<meta name="description" content="귤손이와 함께 올레길 코스마다 수어를 배우고, 걸은 길의 사진으로 제주 지도를 채우는 웹사이트예요.">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--or:#F28C1B;--sea:#0E4A6B;--leaf:#2E7D32;--cream:#FFF8EE;--ink:#1B2329;--sub:#5B6670;--line:#E8DFCF;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 "Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+a{color:var(--sea)}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.3;margin:0}
+h1{font-size:clamp(26px,5vw,36px)}
+h2{font-size:22px}
+h3{font-size:18px}
+p{margin:6px 0}
+.skip{position:absolute;left:8px;top:-60px;background:#fff;padding:8px 14px;border-radius:8px;z-index:50}
+.skip:focus{top:8px}
+/* 위쪽 메뉴 */
+.top{background:var(--sea);color:#fff;position:sticky;top:0;z-index:20}
+.top .in{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font:400 20px Jua,"Noto Sans KR",sans-serif;margin-right:auto}
+.brand svg{width:34px;height:38px}
+.nav{display:flex;gap:4px}
+.nav a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:20px;font-weight:700;font-size:15px}
+.nav a[aria-current=page]{background:var(--or);color:var(--ink)}
+.nav a:hover{background:rgba(255,255,255,.18)}
+.lang{display:flex;gap:2px;border:2px solid #fff;border-radius:20px;padding:2px}
+.lang button{font:700 14px "Noto Sans KR",sans-serif;border:0;background:transparent;color:#fff;border-radius:16px;padding:4px 10px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--sea)}
+@media(max-width:700px){.nav{order:3;width:100%;overflow-x:auto}.nav a{white-space:nowrap}}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 40px;outline:none}
+.hero{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.hero svg{width:96px;height:106px;flex:none}
+.bubble{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:12px 16px}
+.home{display:grid;gap:18px}
+@media(min-width:900px){.home{grid-template-columns:1.5fr 1fr;align-items:start}}
+.panel{background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:14px 16px}
+.mapw{background:#d8ecf4;border-radius:14px;padding:6px}
+.map{width:100%;height:auto;display:block}
+.cell{cursor:pointer}
+.cell:focus{outline:none}
+.cell:focus .shape{stroke:#1B2329;stroke-width:4}
+.cell:hover .shape{stroke:#1B2329;stroke-width:3}
+.num,.nb{font:700 15px "Noto Sans KR",sans-serif;text-anchor:middle;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:8px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid #0003}
+.bar{height:14px;background:#eadfca;border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--leaf)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:24px;border:3px solid var(--ink);font:700 16px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;margin:4px 6px 4px 0}
+.btn.main{background:var(--or);color:var(--ink)}
+.btn.sea{background:var(--sea);color:#fff;border-color:var(--sea)}
+.btn.line{background:#fff;color:var(--sea);border-color:var(--sea)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:4px solid var(--sea);outline-offset:3px}
+.note{font-size:13px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
+.slot{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:6px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.slot .im{aspect-ratio:1;border-radius:8px;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font:700 22px "Noto Sans KR",sans-serif}
+.slot .nm{font-size:13px;margin-top:4px;line-height:1.35}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 14px;box-shadow:4px 4px 0 var(--or);text-decoration:none;color:var(--ink);display:block}
+.tagc{display:inline-block;border-radius:12px;padding:0 10px;font-size:13px;font-weight:700}
+.band{border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.band .cat{font-size:14px;font-weight:700}
+.spot{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.chip{border:2px dashed var(--ink);border-radius:12px;padding:0 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.two{display:grid;gap:14px}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.step{border:2px dashed var(--sub);border-radius:12px;padding:10px;text-align:center;font-size:13px;color:var(--sub);min-height:96px;display:flex;flex-direction:column;justify-content:center}
+.step b{font-size:16px;color:var(--ink)}
+.photo img{max-width:320px;width:100%;border-radius:12px;border:2px solid var(--ink);display:block}
+.memo{width:100%;min-height:44px;border:2px solid var(--ink);border-radius:12px;padding:0 12px;font:inherit;margin:6px 0}
+.pn{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
+.empty{background:#fff;border:2px dashed var(--sub);border-radius:14px;padding:14px;text-align:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:22px;font-weight:700;transition:transform .25s;z-index:40;max-width:90vw}
+.toast.on{transform:translateX(-50%) translateY(0)}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-size:13px}
+</style>
+</head>
+<body>
+<a class="skip" href="#view">본문으로 바로 가기</a>
+<header class="top"><div class="in">
+  <a class="brand" href="#/"><svg viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="122" r="70" fill="#F28C1B"/><path d="M102 44 q26 -22 48 -6 q-24 18 -48 6z" fill="#4f9a3a"/><path d="M100 46 q-22 -20 -42 -4 q20 16 42 4z" fill="#2E7D32"/><ellipse cx="80" cy="118" rx="9" ry="11" fill="#fff"/><ellipse cx="122" cy="118" rx="9" ry="11" fill="#fff"/><circle cx="82" cy="120" r="5.5" fill="#1d1d1d"/><circle cx="124" cy="120" r="5.5" fill="#1d1d1d"/><path d="M90 140 q11 12 22 0" stroke="#3a2412" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span id="brandT"></span></a>
+  <nav class="nav" id="nav" aria-label="주 메뉴"></nav>
+  <div class="lang" role="group" aria-label="언어"><button data-l="ko" aria-pressed="true">한국어</button><button data-l="en" aria-pressed="false">English</button></div>
+</div></header>
+<main id="view" tabindex="-1"></main>
+<footer id="foot"></footer>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const T={
+ko:{brand:'손끝으로 만나는 제주',mMap:'올레 지도',mList:'코스 목록',mPass:'내 올레 수첩',
+ hiT:'안녕하세요, 귤손이예요',hi:'오늘 걷는 코스를 골라 주세요. 걸은 길의 사진을 올리면 그 칸이 내 사진으로 채워져요.',
+ empty0:'아직 비어 있어요. 첫 칸을 채워 볼까요?',filled:n=>`${n}/24칸을 채웠어요`,pick:'코스 골라 보기',seePass:'내 올레 수첩 보기',
+ mapAria:'제주 올레길 지도 (그림)',hall:'한라산',mapNote:'이 지도는 실제 지형과 거리를 나타내지 않는 그림이에요. 코스 이름과 명소는 확인한 뒤 확정돼요.',
+ areas:{e:'동부',s:'남부',w:'서부',n:'북부'},
+ listT:'코스 목록',listHi:'걷고 싶은 코스를 골라 주세요.',
+ course:n=>`올레 ${n}코스`,spotsT:'대표 명소',noSpots:'이 코스의 대표 명소는 곧 올라와요.',
+ storyT:'제주 이야기',storyWait:'이 코스의 제주 이야기는 아직 준비 중이에요.',accT:'농인 이용 편의',accWait:'수어 안내, 글자 안내판 같은 편의 정보도 준비 중이에요.',
+ subT:'연결 코스',detailHi:'이 코스의 대표 명소예요. 제주 이야기는 준비되는 대로 채워져요.',
+ goSign:'오늘의 수어 배우기',goPhoto:'내 사진 올리기',backList:'코스 목록으로',prev:n=>`← ${n}코스`,next:n=>`${n}코스 →`,
+ signT:'오늘의 수어',signHi:'1단계, 2단계, 3단계를 차례로 따라 해 보세요. 그림 아래에 글 설명도 있어요.',
+ labelT:'수어 라벨',labelBody:'[국제 수어] 여러 나라에서 쓰는 수어예요. [한국 수어] 제주의 이름은 한국 수어로 보여 줘요.',
+ signWait:'이 명소의 수어는 아직 준비 중이에요. 같은 코스의 다른 명소를 먼저 만나 볼까요?',stepN:n=>`${n}단계`,stepWait:'그림과 글 설명이 여기에 들어가요',review:'검토 중',signSoon:'수어 준비 중',
+ photoT:'오늘 걸은 길을 수첩에 남겨요',photoHi:'이 코스에서 찍은 사진 중 올리고 싶은 한 장을 골라 주세요. 사진은 이 휴대폰에만 저장되고 서버로 보내지 않아요.',
+ memoPh:'한 줄 메모 (선택) 예: 바람이 시원했어요',pickPhoto:'사진 고르기',demo:'예시 사진으로 해 보기',change:'다른 사진으로 바꾸기',
+ got:n=>`한 칸 채웠어요! 지금까지 ${n}/24칸이에요.`,saveTip:'사진을 길게 누르면 저장할 수 있어요.',fail:'사진을 불러오지 못했어요. 다른 사진으로 다시 해 볼까요?',done:'올레 수첩 완성! 24칸을 모두 채웠어요. 정말 멋진 걸음이었어요.',noStore:'이 브라우저에서는 사진을 저장하지 못했어요.',
+ passT:'내 올레 수첩',passHi:'채운 칸은 내 사진으로, 비어 있는 칸은 번호로 보여요. 모든 칸을 채울 필요는 없어요. 걷고 싶은 코스만 채워도 좋아요.',passEmpty:'아직 채운 칸이 없어요. 첫 코스를 골라 볼까요?',pickCourse:'코스 고르기',
+ close:'닫기',ext:'제주여행수어에서 올레 수어 보기 ↗',
+ foot:'이 화면은 시험 버전이에요. 코스 이름·명소·수어는 확인 중이고, 사진은 이 브라우저에만 저장돼요. 중국어·일본어·러시아어는 준비 중이에요.',tag:'손끝으로 만나는 제주',skipped:'본문으로 바로 가기'},
+en:{brand:'Meet Jeju at Your Fingertips',mMap:'Olle map',mList:'Routes',mPass:'My Olle notebook',
+ hiT:"Hi, I'm Gyulsoni",hi:"Pick the route you're walking today. Add a photo from the trail and that square fills with your picture.",
+ empty0:'Still empty. Shall we fill the first square?',filled:n=>`${n}/24 squares filled`,pick:'Choose a route',seePass:'See my notebook',
+ mapAria:'Jeju Olle Trail map (illustration)',hall:'Hallasan',mapNote:'This map is an illustration, not real terrain or distance. Route names and spots will be confirmed.',
+ areas:{e:'East',s:'South',w:'West',n:'North'},
+ listT:'Routes',listHi:'Choose a route you want to walk.',
+ course:n=>`Olle Route ${n}`,spotsT:'Famous spots',noSpots:"This route's famous spots are coming soon.",
+ storyT:'Jeju story',storyWait:"This route's Jeju story is still being prepared.",accT:'Deaf-friendly info',accWait:'Sign-language help and text signs info are being prepared too.',
+ subT:'Linked routes',detailHi:"These are this route's famous spots. Jeju stories will be added as they are ready.",
+ goSign:"Learn today's sign",goPhoto:'Add my photo',backList:'Back to routes',prev:n=>`← Route ${n}`,next:n=>`Route ${n} →`,
+ signT:"Today's sign",signHi:'Follow step 1, 2 and 3 in order. Each picture has a text description below it.',
+ labelT:'Sign labels',labelBody:'[International Sign] is used in many countries. [Korean Sign] is used for Jeju place names.',
+ signWait:"This spot's sign is still being prepared. Shall we meet another spot on this route first?",stepN:n=>`Step ${n}`,stepWait:'Picture and description go here',review:'Under review',signSoon:'Sign coming soon',
+ photoT:"Keep today's walk in your notebook",photoHi:"Choose one photo you took on this route. It stays on this phone only and isn't sent to a server.",
+ memoPh:'One-line note (optional), e.g. The wind felt great',pickPhoto:'Choose a photo',demo:'Try with a sample photo',change:'Use a different photo',
+ got:n=>`One more square! ${n}/24 so far.`,saveTip:'Press and hold the photo to save it.',fail:"Couldn't load the photo. Shall we try another one?",done:"Olle notebook complete! All 24 squares are filled. What a walk.",noStore:"This browser couldn't save the photo.",
+ passT:'My Olle notebook',passHi:"Filled squares show your photo; empty ones show a number. You don't need to fill them all — just the routes you want to walk.",passEmpty:'Nothing filled yet. Shall we pick your first route?',pickCourse:'Choose a route',
+ close:'Close',ext:'See Olle signs on Jeju Travel Sign ↗',
+ foot:'This is a test version. Route names, spots and signs are being checked, and photos are saved only in this browser. Chinese, Japanese and Russian are coming soon.',tag:'Meet Jeju at Your Fingertips',skipped:'Skip to content'}};
+const LAB={ko:n=>`올레 ${n}코스`,en:n=>`Olle Route ${n}`};
+const AREA={e:{c:'#F28C1B',t:'#1B2329'},s:{c:'#0E4A6B',t:'#FFFFFF'},w:{c:'#2E7D32',t:'#FFFFFF'},n:{c:'#D9C28A',t:'#1B2329'}};
+const AI=['e','s','w','n'];
+const CO=[
+{n:'1',ko:'시흥~광치기',en:'Siheung–Gwangchigi',a:'e',s:['광치기해변','알오름']},
+{n:'2',ko:'광치기~온평',en:'Gwangchigi–Onpyeong',a:'e',s:['대수산봉','혼인지','폭낭']},
+{n:'3',ko:'온평~표선',en:'Onpyeong–Pyoseon',a:'e',s:['독자봉','통오름']},
+{n:'4',ko:'표선~남원',en:'Pyoseon–Namwon',a:'s',s:['벌포연대','덕돌포구','당케포구']},
+{n:'5',ko:'남원~쇠소깍',en:'Namwon–Soesokkak',a:'s',s:['넙빌레','조배머들코지']},
+{n:'6',ko:'쇠소깍~서귀포',en:'Soesokkak–Seogwipo',a:'s',s:['소천지','구두미포구','제지기오름','게우지코지']},
+{n:'7',ko:'서귀포~월평',en:'Seogwipo–Wolpyeong',a:'s',s:['일냉이','배염줄이','돔베낭길','속골'],sub:[{n:'7-1',ko:'서귀포~월드컵경기장',en:'Seogwipo–World Cup Stadium',s:['걸매생태공원','틀낭숲길']}]},
+{n:'8',ko:'월평~대평',en:'Wolpyeong–Daepyeong',a:'s',s:['베릿내오름','하얏트호텔','약천사']},
+{n:'9',ko:'대평~화순',en:'Daepyeong–Hwasun',a:'s',s:['월라봉','몰질','볼레낭길','박수기정']},
+{n:'10',ko:'화순~모슬포',en:'Hwasun–Moseulpo',a:'w',s:[]},
+{n:'11',ko:'모슬포~무릉',en:'Moseulpo–Mureung',a:'w',s:[]},
+{n:'12',ko:'무릉~용수',en:'Mureung–Yongsu',a:'w',s:[]},
+{n:'13',ko:'용수~저지',en:'Yongsu–Jeoji',a:'w',s:[]},
+{n:'14',ko:'저지~한림',en:'Jeoji–Hallim',a:'w',s:[],sub:[{n:'14-1',ko:'저지~오라',en:'Jeoji–Ora',s:[]}]},
+{n:'15',ko:'한림~고내',en:'Hallim–Gonae',a:'n',s:[]},
+{n:'16',ko:'고내~광령',en:'Gonae–Gwangnyeong',a:'n',s:[]},
+{n:'17',ko:'광령~제주 원도심',en:'Gwangnyeong–Jeju old town',a:'n',s:[]},
+{n:'18',ko:'제주 원도심~조천',en:'Jeju old town–Jocheon',a:'n',s:[]},
+{n:'19',ko:'조천~김녕',en:'Jocheon–Gimnyeong',a:'e',s:[]},
+{n:'20',ko:'김녕~하도',en:'Gimnyeong–Hado',a:'e',s:[]},
+{n:'21',ko:'하도~종달',en:'Hado–Jongdal',a:'e',s:[]}];
+const ISLES=[{n:'1-1',ko:'우도',en:'Udo',a:'e',s:['우도등대'],p:[364,96]},{n:'10-1',ko:'가파도',en:'Gapado',a:'w',s:[],p:[92,222]},{n:'18-1',ko:'추자도',en:'Chujado',a:'n',s:[],p:[200,22]}];
+const Z=CO.map(c=>({...c,id:'c'+c.n,isle:false})).concat(ISLES.map(c=>({...c,id:'c'+c.n.replace('-','_'),isle:true})));
+const ISL='M20,128 C30,80 90,50 150,48 C210,42 270,58 320,90 C345,105 350,130 330,148 C300,175 240,198 180,198 C110,200 50,185 28,155 C20,145 18,136 20,128Z';
+const GT='translate(24 16) scale(.9)';
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+let lang=store.get('olle-lang','ko');if(!T[lang])lang='ko';
+let photos=store.get('olle-photos',{});
+const t=k=>T[lang][k];
+const lab=n=>LAB[lang](n);
+const route=z=>lang==='ko'?z.ko:z.en;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const view=$('view');
+const count=()=>Z.filter(z=>photos[z.id]).length;
+const slug=z=>z.n;
+const zBy=s=>Z.find(z=>z.n===s);
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600)}
+function gg(){return `<svg viewBox="0 0 200 220" role="img" aria-label="${lang==='ko'?'귤손이':'Gyulsoni'}"><ellipse cx="100" cy="208" rx="58" ry="9" fill="#000" opacity=".15"/><path d="M74 186 l-4 18 h14z M126 186 l4 18 h-14z" fill="#c46a0a"/><circle cx="100" cy="122" r="70" fill="#F28C1B"/><circle cx="82" cy="98" r="26" fill="#ffb347" opacity=".6"/><path d="M100 54 q-4 -10 2 -18" stroke="#6b4a1f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M102 44 q26 -22 48 -6 q-24 18 -48 6z" fill="#4f9a3a"/><path d="M100 46 q-22 -20 -42 -4 q20 16 42 4z" fill="#2E7D32"/><path d="M68 100 q10 -8 20 -2 M112 98 q10 -6 20 2" stroke="#3a2412" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="80" cy="118" rx="9" ry="11" fill="#fff"/><ellipse cx="122" cy="118" rx="9" ry="11" fill="#fff"/><circle cx="82" cy="120" r="5.5" fill="#1d1d1d"/><circle cx="124" cy="120" r="5.5" fill="#1d1d1d"/><circle cx="84" cy="117" r="1.8" fill="#fff"/><circle cx="126" cy="117" r="1.8" fill="#fff"/><ellipse cx="66" cy="138" rx="9" ry="6" fill="#ff7a6b" opacity=".55"/><ellipse cx="136" cy="138" rx="9" ry="6" fill="#ff7a6b" opacity=".55"/><path d="M90 140 q11 12 22 0" stroke="#3a2412" stroke-width="4" fill="#b8321f" stroke-linecap="round"/><path d="M40 156 q60 26 120 0 l2 16 q-62 26 -124 0z" fill="#d9472b"/><g transform="translate(176 90) rotate(18)"><ellipse rx="17" ry="15" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/>${[-11,-4,3,10].map(f=>`<rect x="${f-3.5}" y="-31" width="8" height="20" rx="4" fill="#fff" stroke="#2b2b2b" stroke-width="2.5"/>`).join('')}</g></svg>`}
+/* ---- 지도 ---- */
+let CELLS=null;
+function cut(poly,d,k){const o=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];const fa=a[0]*d[0]+a[1]*d[1]-k,fb=b[0]*d[0]+b[1]*d[1]-k;if(fa<=0)o.push(a);if((fa<0&&fb>0)||(fa>0&&fb<0)){const s=fa/(fa-fb);o.push([a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s])}}return o}
+function cells(){
+  if(CELLS)return CELLS;
+  const sites=CO.map((c,i)=>{const th=i*2*Math.PI/CO.length;return [185+122*Math.cos(th),124+56*Math.sin(th)]});
+  CELLS=sites.map((s,i)=>{let p=[[0,0],[360,0],[360,250],[0,250]];
+    sites.forEach((q,j)=>{if(j!==i)p=cut(p,[q[0]-s[0],q[1]-s[1]],(q[0]*q[0]+q[1]*q[1]-s[0]*s[0]-s[1]*s[1])/2)});
+    const xs=p.map(a=>a[0]),ys=p.map(a=>a[1]),x0=Math.min(...xs),y0=Math.min(...ys);
+    return {s,pts:p.map(a=>a[0].toFixed(1)+','+a[1].toFixed(1)).join(' '),x:x0,y:y0,w:Math.max(...xs)-x0,h:Math.max(...ys)-y0}});
+  return CELLS;
+}
+function mapSvg(){
+  const cl=cells();
+  const main=CO.map((c,i)=>{const z=Z[i],g=cl[i],p=photos[z.id],A=AREA[c.a],a=`${lab(c.n)} ${route(c)}`;
+    const head=`<g class="cell" data-n="${c.n}" tabindex="0" role="link" aria-label="${esc(a)}"><clipPath id="cl-${z.id}"><polygon points="${g.pts}"/></clipPath>`;
+    if(p)return head+`<image href="${p.thumb}" x="${g.x.toFixed(1)}" y="${g.y.toFixed(1)}" width="${g.w.toFixed(1)}" height="${g.h.toFixed(1)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cl-${z.id})"/><polygon class="shape" points="${g.pts}" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="${g.s[0].toFixed(1)}" cy="${g.s[1].toFixed(1)}" r="9" fill="#fff"/><text class="nb" x="${g.s[0].toFixed(1)}" y="${(g.s[1]+5).toFixed(1)}" style="fill:#2E7D32">&#10003;</text></g>`;
+    return head+`<polygon class="shape" points="${g.pts}" fill="${A.c}" stroke="#fff" stroke-width="2.5"/><text class="num" x="${g.s[0].toFixed(1)}" y="${(g.s[1]+6).toFixed(1)}" style="fill:${A.t}">${c.n}</text></g>`}).join('');
+  const isl=Z.filter(z=>z.isle).map(z=>{const p=photos[z.id],[x,y]=z.p,A=AREA[z.a],a=`${lab(z.n)} ${route(z)}`;
+    const head=`<g class="cell" data-n="${z.n}" tabindex="0" role="link" aria-label="${esc(a)}"><clipPath id="cl-${z.id}"><ellipse cx="${x}" cy="${y}" rx="22" ry="14"/></clipPath>`;
+    if(p)return head+`<image href="${p.thumb}" x="${x-22}" y="${y-14}" width="44" height="28" preserveAspectRatio="xMidYMid slice" clip-path="url(#cl-${z.id})"/><ellipse class="shape" cx="${x}" cy="${y}" rx="22" ry="14" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="8" fill="#fff"/><text class="nb" x="${x}" y="${y+4}" style="fill:#2E7D32">&#10003;</text></g>`;
+    return head+`<ellipse class="shape" cx="${x}" cy="${y}" rx="22" ry="14" fill="${A.c}" stroke="#fff" stroke-width="2.5"/><text class="num" x="${x}" y="${y+5}" style="fill:${A.t};font-size:12px">${z.n}</text></g>`}).join('');
+  return `<svg class="map" viewBox="0 0 400 250" role="group" aria-label="${esc(t('mapAria'))}"><g transform="${GT}"><path d="${ISL}" fill="#F3EBDD"/><g clip-path="url(#isl)">${main}</g><path d="${ISL}" fill="none" stroke="#8c7a5b" stroke-width="3.5" stroke-linejoin="round" pointer-events="none"/><ellipse cx="185" cy="124" rx="62" ry="24" fill="#F3EBDD" stroke="#8c7a5b" stroke-width="2" pointer-events="none"/><path d="M168 134 L185 106 L202 134Z" fill="#8c7a5b" pointer-events="none"/><text x="185" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#1B2329" pointer-events="none">${esc(t('hall'))}</text></g><defs><clipPath id="isl"><path d="${ISL}"/></clipPath></defs>${isl}</svg>`}
+function legend(){return `<div class="legend">${AI.map(a=>`<span><i style="background:${AREA[a].c}"></i>${esc(t('areas')[a])}</span>`).join('')}</div>`}
+function slots(){return Z.map(z=>{const p=photos[z.id],A=AREA[z.a];return `<a class="slot" href="#/course/${slug(z)}" aria-label="${esc(lab(z.n))}"><div class="im" style="${p?`background-image:url(${p.thumb})`:`background:${A.c};color:${A.t}`}">${p?'':z.n}</div><div class="nm">${esc(route(z))}</div></a>`}).join('')}
+/* ---- 화면 ---- */
+function home(){
+  const n=count();
+  return `<div class="hero">${gg()}<div class="bubble"><h1>${esc(t('hiT'))}</h1><p>${esc(t('hi'))}</p></div></div>
+  <div class="home"><div class="panel"><div class="mapw">${mapSvg()}</div>${legend()}<p class="note">${esc(t('mapNote'))}</p></div>
+  <div class="panel"><h2>${esc(t('mPass'))}</h2><p><b>${n===0?esc(t('empty0')):esc(t('filled')(n))}</b></p><div class="bar" aria-hidden="true"><i style="width:${n/24*100}%"></i></div>
+  ${n===24?`<p>${esc(t('done'))}</p>`:''}
+  <a class="btn main" href="#/courses">${esc(t('pick'))}</a><a class="btn line" href="#/passport">${esc(t('seePass'))}</a></div></div>`;
+}
+function courses(){
+  return `<h1>${esc(t('listT'))}</h1><p>${esc(t('listHi'))}</p>`+AI.map(a=>`<h2 style="margin:18px 0 8px">${esc(t('areas')[a])}</h2><div class="cards">${Z.filter(z=>z.a===a).map(z=>{const p=photos[z.id];return `<a class="card" href="#/course/${slug(z)}"><span class="tagc" style="background:${AREA[a].c};color:${AREA[a].t}">${esc(t('areas')[a])}</span>${p?` <span class="tagc" style="background:#2E7D32;color:#fff">✓</span>`:''}<h3>${esc(lab(z.n))}</h3><p>${esc(route(z))}</p></a>`}).join('')}</div>`).join('');
+}
+function spotsList(s){return s.length?s.map(x=>`<div class="spot"><span>${esc(x)}</span><span class="chip">${esc(t('signSoon'))}</span></div>`).join(''):`<p>${esc(t('noSpots'))}</p>`}
+function course(z){
+  const A=AREA[z.a],i=Z.indexOf(z),p=photos[z.id];
+  const mains=Z.filter(x=>!x.isle),k=mains.indexOf(z),pv=k>0?mains[k-1]:null,nx=k>=0&&k<mains.length-1?mains[k+1]:null;
+  const subs=(z.sub||[]).map(s=>`<div style="margin-top:8px"><b>${esc(lab(s.n))}</b> ${esc(route(s))}${spotsList(s.s)}</div>`).join('');
+  return `<div class="band" style="background:${A.c};color:${A.t}"><div class="cat">${esc(t('areas')[z.a])}</div><h1>${esc(lab(z.n))}</h1><p>${esc(route(z))}</p></div>
+  <p>${esc(t('detailHi'))}</p>
+  <div class="two"><div class="panel"><h2>${esc(t('spotsT'))}</h2>${spotsList(z.s)}</div>
+  <div class="panel"><h2>${esc(t('storyT'))}</h2><p>${esc(t('storyWait'))}</p><h2 style="margin-top:14px">${esc(t('accT'))}</h2><p>${esc(t('accWait'))}</p></div></div>
+  ${subs?`<div class="panel" style="margin-top:14px"><h2>${esc(t('subT'))}</h2>${subs}</div>`:''}
+  ${p?`<div class="panel photo" style="margin-top:14px"><img src="${p.full}" alt="${esc(lab(z.n))}"><p class="note">${esc(t('saveTip'))}</p></div>`:''}
+  <p style="margin-top:14px"><a class="btn main" href="#/course/${slug(z)}/sign">${esc(t('goSign'))}</a><a class="btn sea" href="#/course/${slug(z)}/photo">${esc(t('goPhoto'))}</a><a class="btn line" href="#/courses">${esc(t('backList'))}</a></p>
+  <div class="pn"><span>${pv?`<a href="#/course/${slug(pv)}">${esc(t('prev')(pv.n))}</a>`:''}</span><span>${nx?`<a href="#/course/${slug(nx)}">${esc(t('next')(nx.n))}</a>`:''}</span></div>`;
+}
+function sign(z){
+  const all=[{name:null,s:z.s}].concat((z.sub||[]).map(s=>({name:lab(s.n),s:s.s})));
+  const spots=all.flatMap(g=>g.s);
+  const cards=spots.length?spots.map(sp=>`<div class="panel" style="margin-top:12px"><div class="spot" style="border:0"><h2>${esc(sp)}</h2><span class="chip">${esc(t('review'))}</span></div><div class="steps">${[1,2,3].map(n=>`<div class="step"><b>${esc(t('stepN')(n))}</b>${esc(t('stepWait'))}</div>`).join('')}</div><p>${esc(t('signWait'))}</p></div>`).join(''):`<div class="empty" style="margin-top:12px">${esc(t('signWait'))}</div>`;
+  return `<h1>${esc(t('signT'))} · ${esc(lab(z.n))}</h1><p>${esc(t('signHi'))}</p>
+  <div class="panel"><h2>${esc(t('labelT'))}</h2><p>${esc(t('labelBody'))}</p></div>${cards}
+  <p style="margin-top:14px"><a class="btn sea" href="#/course/${slug(z)}/photo">${esc(t('goPhoto'))}</a><a class="btn line" href="#/course/${slug(z)}">${esc(lab(z.n))}</a></p>`;
+}
+function photoView(z){
+  const p=photos[z.id];
+  return `<h1>${esc(t('photoT'))}</h1><p>${esc(lab(z.n))} · ${esc(route(z))}</p><p>${esc(t('photoHi'))}</p>
+  ${p?`<div class="photo"><img src="${p.full}" alt="${esc(lab(z.n))}"><p class="note">${esc(t('saveTip'))}</p></div>`:''}
+  <label for="memo" class="note">${esc(t('memoPh'))}</label><input class="memo" id="memo" maxlength="24" placeholder="${esc(t('memoPh'))}">
+  <p><button class="btn main" id="cert">${esc(p?t('change'):t('pickPhoto'))}</button><button class="btn line" id="demo">${esc(t('demo'))}</button><a class="btn line" href="#/course/${slug(z)}">${esc(lab(z.n))}</a></p>`;
+}
+function passport(){
+  const n=count();
+  return `<h1>${esc(t('passT'))}</h1><p>${esc(t('passHi'))}</p><div class="panel"><p><b>${n===0?esc(t('passEmpty')):esc(t('filled')(n))}</b></p><div class="bar" aria-hidden="true"><i style="width:${n/24*100}%"></i></div>${n===24?`<p>${esc(t('done'))}</p>`:''}${n===0?`<a class="btn main" href="#/courses">${esc(t('pickCourse'))}</a>`:''}</div><div class="grid">${slots()}</div>`;
+}
+/* ---- 사진 ---- */
+function cover(ctx,img,x,y,w,h){const iw=img.width,ih=img.height,s=Math.max(w/iw,h/ih),sw=w/s,sh=h/s;ctx.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,x,y,w,h)}
+function compose(z,img,memo){
+  const cv=document.createElement('canvas');cv.width=600;cv.height=780;const x=cv.getContext('2d');
+  x.fillStyle='#F28C1B';x.fillRect(0,0,600,780);x.fillStyle='#FFF8EE';x.fillRect(14,14,572,752);
+  cover(x,img,30,30,540,540);
+  x.fillStyle='#fff';x.beginPath();x.arc(512,540,50,0,7);x.fill();
+  x.fillStyle='#F28C1B';x.beginPath();x.arc(512,544,42,0,7);x.fill();
+  x.fillStyle='#2E7D32';x.beginPath();x.ellipse(528,490,18,9,-.5,0,7);x.fill();
+  x.fillStyle='#fff';x.beginPath();x.arc(497,538,8,0,7);x.arc(527,538,8,0,7);x.fill();
+  x.fillStyle='#1d1d1d';x.beginPath();x.arc(499,540,4,0,7);x.arc(529,540,4,0,7);x.fill();
+  x.strokeStyle='#3a2412';x.lineWidth=3;x.beginPath();x.arc(513,552,9,.2,2.9);x.stroke();
+  x.fillStyle='#1B2329';let name=lab(z.n),sz=38;x.font=`700 ${sz}px Jua,"Noto Sans KR",sans-serif`;
+  while(x.measureText(name).width>540&&sz>18){sz-=2;x.font=`700 ${sz}px Jua,"Noto Sans KR",sans-serif`}
+  x.fillText(name,34,626);x.font='700 24px "Noto Sans KR",sans-serif';x.fillStyle='#5B6670';x.fillText(route(z),34,662);
+  if(memo){const bw=Math.min(540,x.measureText(memo).width+32);x.fillStyle='#F28C1B';x.beginPath();x.roundRect?x.roundRect(34,680,bw,44,22):x.rect(34,680,bw,44);x.fill();x.fillStyle='#1B2329';x.fillText(memo,50,711)}
+  const d=new Date(),ds=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+  x.fillStyle='#5B6670';x.font='400 22px "Noto Sans KR",sans-serif';x.fillText(ds+'  ·  '+t('tag'),34,752);
+  const th=document.createElement('canvas');th.width=th.height=240;cover(th.getContext('2d'),img,0,0,240,240);
+  return {full:cv.toDataURL('image/jpeg',.82),thumb:th.toDataURL('image/jpeg',.78)};
+}
+function savePhoto(z,img,memo){
+  try{photos[z.id]=compose(z,img,memo);const ok=store.set('olle-photos',photos);
+    toast(count()===24?t('done'):(t('got')(count())+(ok?'':' '+t('noStore'))));render()}catch(e){toast(t('fail'))}
+}
+$('file').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';const z=cz();if(!f||!z)return;
+  const m=$('memo')?$('memo').value.trim():'',u=URL.createObjectURL(f),img=new Image();
+  img.onload=()=>{URL.revokeObjectURL(u);savePhoto(z,img,m)};img.onerror=()=>{URL.revokeObjectURL(u);toast(t('fail'))};img.src=u};
+function makeDemo(z){
+  const cv=document.createElement('canvas');cv.width=cv.height=800;const x=cv.getContext('2d');
+  const hue={e:['#ffd3a8','#c4452c'],s:['#9fd6f2','#1f6f9f'],w:['#cfe8b0','#4f8a35'],n:['#ffe2a0','#c96a0a']}[z.a];
+  const g=x.createLinearGradient(0,0,0,800);g.addColorStop(0,hue[0]);g.addColorStop(1,'#fff4e6');x.fillStyle=g;x.fillRect(0,0,800,800);
+  x.fillStyle=hue[1];x.globalAlpha=.85;x.beginPath();x.moveTo(0,640);x.quadraticCurveTo(200,470,420,600);x.quadraticCurveTo(620,480,800,620);x.lineTo(800,800);x.lineTo(0,800);x.fill();x.globalAlpha=1;
+  x.fillStyle='#fff';x.beginPath();x.arc(620,170,64,0,7);x.fill();
+  x.fillStyle='#1B2329';x.font='700 64px Jua,"Noto Sans KR",sans-serif';x.textAlign='center';x.fillText(lab(z.n),400,380);
+  x.font='700 30px "Noto Sans KR",sans-serif';x.fillText('SAMPLE PHOTO',400,440);
+  const m=$('memo')?$('memo').value.trim():'',img=new Image();img.onload=()=>savePhoto(z,img,m);img.src=cv.toDataURL();
+}
+/* ---- 라우터 ---- */
+function parse(){const h=(location.hash||'#/').replace(/^#\/?/,'').split('/').filter(Boolean);return h}
+function cz(){const h=parse();return h[0]==='course'?zBy(h[1]):null}
+function render(){
+  const h=parse(),r=h[0]||'home';let html,title=t('brand'),cur='mMap';
+  if(r==='courses'){html=courses();cur='mList';title=t('listT')}
+  else if(r==='passport'){html=passport();cur='mPass';title=t('passT')}
+  else if(r==='course'&&zBy(h[1])){const z=zBy(h[1]);cur='mList';
+    if(h[2]==='sign'){html=sign(z);title=t('signT')+' · '+lab(z.n)}else if(h[2]==='photo'){html=photoView(z);title=t('photoT')}else{html=course(z);title=lab(z.n)}}
+  else{html=home();cur='mMap'}
+  document.documentElement.lang=lang;document.title=title+' | '+t('brand');
+  $('brandT').textContent=t('brand');
+  $('nav').innerHTML=[['mMap','#/'],['mList','#/courses'],['mPass','#/passport']].map(([k,u])=>`<a href="${u}"${k===cur?' aria-current="page"':''}>${esc(t(k))}</a>`).join('');
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
+  document.querySelector('.skip').textContent=t('skipped');
+  $('foot').textContent=t('foot');
+  view.innerHTML=html;
+  view.querySelectorAll('.cell').forEach(e=>{const go=()=>{location.hash='#/course/'+e.dataset.n};e.onclick=go;e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}}});
+  if($('cert'))$('cert').onclick=()=>$('file').click();
+  if($('demo'))$('demo').onclick=()=>{const z=cz();if(z)makeDemo(z)};
+}
+let last=null;
+function route_(){const k=location.hash;render();if(last!==k){window.scrollTo(0,0);if(last!==null)view.focus({preventScroll:true})}last=k}
+window.addEventListener('hashchange',route_);
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('olle-lang',lang);render()});
+route_();
+}
+</script>
+</body>
+</html>
